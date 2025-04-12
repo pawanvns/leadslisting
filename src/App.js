@@ -1,25 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import BusinessList from './components/BusinessList';
+import AddBusiness from './components/AddBusiness'; // Import the AddBusiness component
+import Header from './components/Header'; // Import the Header component
+import Footer from './components/Footer'; // Import the Header component
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const App = () => {
+    return (
+        <Router>
+            <div className="App">
+                <Header /> {/* Display the Header on all pages */}
+                <Routes>
+                    <Route path="/" element={<BusinessList />} />
+                    <Route path="/add-business" element={<AddBusiness />} /> {/* New route for AddBusiness page */}
+                </Routes>
+                <Footer />
+                
+            </div>
+        </Router>
+    );
+};
 
 export default App;
