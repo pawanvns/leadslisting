@@ -1,61 +1,21 @@
-import React, { useState } from "react";
-import { createFFmpeg, fetchFile } from "@ffmpeg/ffmpeg";
+import React from 'react';
 
-const ffmpeg = createFFmpeg({ log: true });
-
-const Mp4ToWebpConverter = () => {
-  const [ready, setReady] = useState(false);
-  const [video, setVideo] = useState(null);
-  const [webpUrl, setWebpUrl] = useState(null);
-  const [converting, setConverting] = useState(false);
-
-  const loadFFmpeg = async () => {
-    if (!ffmpeg.isLoaded()) {
-      await ffmpeg.load();
-      setReady(true);
-    }
-  };
-
-  const convertToWebp = async () => {
-    setConverting(true);
-    await loadFFmpeg();
-
-    ffmpeg.FS("writeFile", "input.mp4", await fetchFile(video));
-
-    await ffmpeg.run(
-      "-i",
-      "input.mp4",
-      "-ss",
-      "00:00:01",
-      "-vframes",
-      "1",
-      "-vf",
-      "scale=320:-1",
-      "output.webp"
-    );
-
-    const data = ffmpeg.FS("readFile", "output.webp");
-    const url = URL.createObjectURL(new Blob([data.buffer], { type: "image/webp" }));
-    setWebpUrl(url);
-    setConverting(false);
-  };
-
+const About = () => {
   return (
-    <div style={{ padding: 20 }}>
-      <h2>Convert MP4 to WEBP</h2>
-      <input type="file" accept="video/mp4" onChange={(e) => setVideo(e.target.files[0])} />
-      {video && <button onClick={convertToWebp}>Convert</button>}
-      {converting && <p>Converting...</p>}
-      {webpUrl && (
-        <div>
-          <p>Download your WEBP:</p>
-          <a href={webpUrl} download="converted.webp">Download WEBP</a>
-          <br />
-          <img src={webpUrl} alt="webp result" width={200} />
-        </div>
-      )}
+    <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
+      <h1>About Us</h1>
+      <p>
+        Welcome to our business listings platform! We are dedicated to helping
+        you find the best businesses in your area. Our mission is to connect
+        customers with reliable and trustworthy services.
+      </p>
+      <p>
+        Whether you're looking for a local restaurant, a repair service, or any
+        other type of business, we've got you covered. Thank you for choosing
+        us!
+      </p>
     </div>
   );
 };
 
-export default Mp4ToWebpConverter;
+export default About;

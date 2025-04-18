@@ -136,20 +136,20 @@ const AddBusiness = () => {
           <Form.Control type="text" name="city" value={business.city} onChange={handleChange} required />
         </Form.Group>
 
-        <Form.Group controlId="formState">
+        {/* <Form.Group controlId="formState">
           <Form.Label>State</Form.Label>
           <Form.Control type="text" name="state" value={business.state} onChange={handleChange} required />
-        </Form.Group>
+        </Form.Group> */}
 
-        <Form.Group controlId="formCountry">
+        {/* <Form.Group controlId="formCountry">
           <Form.Label>Country</Form.Label>
           <Form.Control type="text" name="country" value={business.country} onChange={handleChange} required />
-        </Form.Group>
+        </Form.Group> */}
 
-        <Form.Group controlId="formZipCode">
+        {/* <Form.Group controlId="formZipCode">
           <Form.Label>Zip Code</Form.Label>
           <Form.Control type="text" name="zip_code" value={business.zip_code} onChange={handleChange} required />
-        </Form.Group>
+        </Form.Group> */}
 
         <Form.Group controlId="formPhone">
           <Form.Label>Phone</Form.Label>
