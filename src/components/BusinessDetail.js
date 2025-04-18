@@ -39,10 +39,10 @@ const BusinessDetail = () => {
       <h2>{business.name}</h2>
       
       <img
-        src={business.profile_photo}
-        alt={business.name}
-        style={{ width: '200px', height: 'auto', marginBottom: '20px' }}
-      />
+  src={`https://blistbackend.aihelth.com/blistserver/api/${business.profile_photo}`}
+  alt={business.name}
+  style={{ width: '200px', height: 'auto', marginBottom: '20px' }}
+/>
 
       <p><strong>Description:</strong> {business.description}</p>
       <p><strong>Address:</strong> {business.address}, {business.city}, {business.state}, {business.country} - {business.zip_code}</p>
