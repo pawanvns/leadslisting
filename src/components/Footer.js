@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
     return (
-        <footer className="bg-dark text-light py-3">
+        <footer className="bg-dark text-light py-3 bluebg">
             <Container>
                 <Row>
                     <Col md={6}>

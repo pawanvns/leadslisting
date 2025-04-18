@@ -1,0 +1,8 @@
+
+  .bg-dark {
+    --bs-bg-opacity: 1;
+    background-color: #144684 !important;
+}
+.custom-navbar, .bluebg {
+  background-color: #144684; /* replace with your desired color */
+}
