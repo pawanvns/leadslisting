@@ -8,6 +8,9 @@ import Login from './pages/login';
 import SignUp from './pages/signup';
 import Header from './components/Header'; // Import the Header component
 import Footer from './components/Footer'; // Import the Header component
+import BusinessDetail from './components/BusinessDetail'; // Import the BusinessDetail component
+
+
 
 const App = () => {
     return (
@@ -21,6 +24,8 @@ const App = () => {
                      <Route path="/contact" element={<Contact />} />
                      <Route path="/login" element={<Login />} />
                      <Route path="/signup" element={<SignUp />} />
+                     <Route path="/business/:id" element={<BusinessDetail />} />
+                    {/* <Route path="/business/:id" element={<BusinessDetail />} /> Route for BusinessDetail page */}
                 </Routes>
                 <Footer />
                 

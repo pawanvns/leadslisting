@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Button, Dropdown } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { useNavigate } from 'react-router-dom';
+
+
 
 // Update API URL if necessary
 const API_URL = process.env.REACT_APP_API_URL || 'https://blistbackend.aihelth.com/blistserver/api/businesses.php';
 
 
 const BusinessList = () => {
+    // Inside BusinessList component
+const navigate = useNavigate();
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -153,6 +158,12 @@ const BusinessList = () => {
                                     <Button variant="primary" href={business.website} target="_blank">
                                         Visit Website
                                     </Button>
+                                    <Button 
+    variant="primary" 
+    onClick={() => navigate(`/business/${business.id}`)}
+>
+    View more
+</Button>
                                     <Button 
     variant="primary" 
     href={`https://wa.me/${business.phone}`} 

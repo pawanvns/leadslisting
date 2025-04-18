@@ -39,6 +39,7 @@ const Header = () => {
                             <Nav.Link as={Link} to="/add-business">Add Business</Nav.Link>
                     <Nav.Link as={Link} to="/about">About</Nav.Link>
                     <Nav.Link as={Link} to="/contact">Contact</Nav.Link>
+                            <Nav.Link as={Link} to="/business/:id">Business Detail</Nav.Link>
                         </>
                     )}
                 </Nav>
