@@ -8,7 +8,7 @@ import Login from './pages/login';
 import SignUp from './pages/signup';
 import Header from './components/Header'; // Import the Header component
 import Footer from './components/Footer'; // Import the Header component
-import BusinessDetail from './components/BusinessDetail'; // Import the BusinessDetail component
+import BusinessDetail from './pages/BusinessDetail'; // Import the BusinessDetail component
 
 
 
