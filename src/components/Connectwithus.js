@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Location = ({ address }) => {
+const Connectwithus = ({ address }) => {
   return (
     <div>
       <h3>Connect with us</h3>
@@ -13,4 +13,4 @@ const Location = ({ address }) => {
   );
 };
 
-export default Location;
+export default Connectwithus;

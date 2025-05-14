@@ -1,78 +1,60 @@
-import React, { useState, useCallback } from 'react';
-import { Form, Button, Container, Modal } from 'react-bootstrap';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import Cropper from 'react-easy-crop';
-import getCroppedImg from './cropImage';
-
-const API_URL = process.env.REACT_APP_ADD_BUSINESS_API || 'https://blistbackend.aihelth.com/blistserver/api/addBusiness.php';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ADD_BUSINESS_API } from '../constants/Constants';
+import { Alert, Form, Button, Container, Row, Col } from 'react-bootstrap';
+import { FaBars } from 'react-icons/fa';
 
 const AddBusiness = () => {
+  const navigate = useNavigate();
+
   const [business, setBusiness] = useState({
     name: '',
     description: '',
     address: '',
     city: '',
-    state: '',
-    country: '',
-    zip_code: '',
     phone: '',
     email: '',
-    website: '',
     category: '',
   });
 
-  const [imageSrc, setImageSrc] = useState(null);
-  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
-  const [zoom, setZoom] = useState(1);
-  const [showModal, setShowModal] = useState(false);
   const [profilePhoto, setProfilePhoto] = useState(null);
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
+  const [validated, setValidated] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [collapsed, setCollapsed] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setBusiness((prev) => ({ ...prev, [name]: value }));
+    setBusiness((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImageSrc(reader.result);
-        setShowModal(true);
-      };
-      reader.readAsDataURL(file);
-    }
+    setProfilePhoto(e.target.files[0]);
   };
 
-  const onCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setCroppedAreaPixels(croppedAreaPixels);
-  }, []);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
 
-  const handleCropSave = async () => {
-    try {
-      const croppedImage = await getCroppedImg(imageSrc, croppedAreaPixels);
-      setProfilePhoto(croppedImage);
-      setShowModal(false);
-    } catch (err) {
-      console.error('Crop error:', err);
+    if (!form.checkValidity()) {
+      setValidated(true);
+      return;
     }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
 
     const formData = new FormData();
-    Object.keys(business).forEach((key) => formData.append(key, business[key]));
+    Object.entries(business).forEach(([key, value]) => {
+      formData.append(key, value);
+    });
 
     if (profilePhoto) {
       formData.append('profile_photo', profilePhoto);
     }
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(ADD_BUSINESS_API, {
         method: 'POST',
         body: formData,
       });
@@ -80,120 +62,139 @@ const AddBusiness = () => {
       const data = await response.json();
 
       if (data.success) {
-        setSuccess('Business added successfully!');
-        setBusiness({
-          name: '',
-          description: '',
-          address: '',
-          city: '',
-          state: '',
-          country: '',
-          zip_code: '',
-          phone: '',
-          email: '',
-          website: '',
-          category: '',
-        });
-        setProfilePhoto(null);
+        setSuccessMessage('Business added successfully!');
+        setErrorMessage('');
+        setTimeout(() => navigate('/business-list'), 2000);
       } else {
-        setError(data.message || 'Failed to add business.');
+        setErrorMessage(data.message || 'Failed to add business.');
+        setSuccessMessage('');
       }
     } catch (err) {
-      setError('Error occurred while adding the business');
       console.error('Error:', err);
+      setErrorMessage('Something went wrong while adding the business.');
+      setSuccessMessage('');
     }
   };
 
   return (
-    <Container className="mt-4">
-      <h1 className="text-center mb-4">Add New Business</h1>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      {success && <p style={{ color: 'green' }}>{success}</p>}
-
-      <Form onSubmit={handleSubmit}>
-        <Form.Group controlId="formBusinessName">
-          <Form.Label>Business Name</Form.Label>
-          <Form.Control type="text" name="name" value={business.name} onChange={handleChange} required />
-        </Form.Group>
-
-        <Form.Group controlId="formDescription">
-          <Form.Label>Description</Form.Label>
-          <Form.Control as="textarea" rows={3} name="description" value={business.description} onChange={handleChange} required />
-        </Form.Group>
-
-        <Form.Group controlId="formProfilePhoto">
-          <Form.Label>Profile Photo</Form.Label>
-          <Form.Control type="file" accept="image/*" onChange={handleFileChange} required />
-        </Form.Group>
-
-        <Form.Group controlId="formAddress">
-          <Form.Label>Address</Form.Label>
-          <Form.Control type="text" name="address" value={business.address} onChange={handleChange} required />
-        </Form.Group>
-
-        <Form.Group controlId="formCity">
-          <Form.Label>City</Form.Label>
-          <Form.Control type="text" name="city" value={business.city} onChange={handleChange} required />
-        </Form.Group>
-
-        {/* <Form.Group controlId="formState">
-          <Form.Label>State</Form.Label>
-          <Form.Control type="text" name="state" value={business.state} onChange={handleChange} required />
-        </Form.Group> */}
-
-        {/* <Form.Group controlId="formCountry">
-          <Form.Label>Country</Form.Label>
-          <Form.Control type="text" name="country" value={business.country} onChange={handleChange} required />
-        </Form.Group> */}
-
-        {/* <Form.Group controlId="formZipCode">
-          <Form.Label>Zip Code</Form.Label>
-          <Form.Control type="text" name="zip_code" value={business.zip_code} onChange={handleChange} required />
-        </Form.Group> */}
-
-        <Form.Group controlId="formPhone">
-          <Form.Label>Phone</Form.Label>
-          <Form.Control type="text" name="phone" value={business.phone} onChange={handleChange} required />
-        </Form.Group>
-
-        <Form.Group controlId="formEmail">
-          <Form.Label>Email</Form.Label>
-          <Form.Control type="email" name="email" value={business.email} onChange={handleChange} required />
-        </Form.Group>
-
-        <Form.Group controlId="formWebsite">
-          <Form.Label>Website</Form.Label>
-          <Form.Control type="url" name="website" value={business.website} onChange={handleChange} />
-        </Form.Group>
-
-        <Form.Group controlId="formCategory">
-          <Form.Label>Category</Form.Label>
-          <Form.Control type="text" name="category" value={business.category} onChange={handleChange} required />
-        </Form.Group>
-
-        <Button variant="primary" type="submit">Add Business</Button>
-      </Form>
-
-      {/* Modal for cropping image */}
-      <Modal show={showModal} onHide={() => setShowModal(false)} size="lg" centered>
-        <Modal.Body>
-          <div style={{ position: 'relative', width: '100%', height: 400 }}>
-            <Cropper
-              image={imageSrc}
-              crop={crop}
-              zoom={zoom}
-              aspect={1}
-              onCropChange={setCrop}
-              onZoomChange={setZoom}
-              onCropComplete={onCropComplete}
-            />
+    <Container fluid>
+      <Row>
+        {/* Sidebar */}
+        <Col md={collapsed ? 1 : 2} className="bg-dark text-white vh-100 p-3 transition-all">
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <h5>{!collapsed && 'Dashboard'}</h5>
+            <FaBars onClick={() => setCollapsed(!collapsed)} style={{ cursor: 'pointer' }} />
           </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={() => setShowModal(false)}>Cancel</Button>
-          <Button variant="primary" onClick={handleCropSave}>Crop & Save</Button>
-        </Modal.Footer>
-      </Modal>
+          {!collapsed && (
+            <ul className="list-unstyled">
+              <li className="mb-2"><a href="/add-business" className="text-white">Add Business</a></li>
+              <li className="mb-2"><a href="/edit-business/:id" className="text-white"> Edit Business List</a></li>
+              {/* More items can go here */}
+            </ul>
+          )}
+        </Col>
+
+        {/* Main Content */}
+        <Col md={collapsed ? 11 : 10} className="p-4">
+          <h2 className="mb-4">Add New Business</h2>
+
+          {successMessage && <Alert variant="success">{successMessage}</Alert>}
+          {errorMessage && <Alert variant="danger">{errorMessage}</Alert>}
+
+          <Form noValidate validated={validated} onSubmit={handleSubmit} encType="multipart/form-data">
+            <Form.Group className="mb-3" controlId="formBusinessName">
+              <Form.Label>Business Name</Form.Label>
+              <Form.Control
+                required
+                type="text"
+                name="name"
+                value={business.name}
+                onChange={handleChange}
+                placeholder="Enter business name"
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formDescription">
+              <Form.Label>Description</Form.Label>
+              <Form.Control
+                as="textarea"
+                name="description"
+                value={business.description}
+                onChange={handleChange}
+                rows={3}
+                placeholder="Enter description"
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formAddress">
+              <Form.Label>Address</Form.Label>
+              <Form.Control
+                type="text"
+                name="address"
+                value={business.address}
+                onChange={handleChange}
+                placeholder="Enter address"
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formCity">
+              <Form.Label>City</Form.Label>
+              <Form.Control
+                required
+                type="text"
+                name="city"
+                value={business.city}
+                onChange={handleChange}
+                placeholder="Enter city"
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formPhone">
+              <Form.Label>Phone</Form.Label>
+              <Form.Control
+                required
+                type="text"
+                name="phone"
+                value={business.phone}
+                onChange={handleChange}
+                placeholder="Enter phone number"
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formEmail">
+              <Form.Label>Email</Form.Label>
+              <Form.Control
+                required
+                type="email"
+                name="email"
+                value={business.email}
+                onChange={handleChange}
+                placeholder="Enter email"
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formCategory">
+              <Form.Label>Category</Form.Label>
+              <Form.Control
+                type="text"
+                name="category"
+                value={business.category}
+                onChange={handleChange}
+                placeholder="Enter category"
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formFile">
+              <Form.Label>Profile Photo</Form.Label>
+              <Form.Control type="file" onChange={handleFileChange} />
+            </Form.Group>
+
+            <Button type="submit" variant="primary">
+              Add Business
+            </Button>
+          </Form>
+        </Col>
+      </Row>
     </Container>
   );
 };

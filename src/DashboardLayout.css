@@ -1,0 +1,15 @@
+.sidebar {
+  background-color: #343a40;
+  color: white;
+  height: 100vh;
+}
+
+.sidebar a {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.sidebar a:hover {
+  color: #17a2b8;
+  text-decoration: none;
+}

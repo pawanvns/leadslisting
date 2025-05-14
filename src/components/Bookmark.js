@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Location = ({ address }) => {
+const Bookmark = ({ address }) => {
   return (
     <div>
       <h3>Location</h3>
@@ -17,4 +17,4 @@ const Location = ({ address }) => {
   );
 };
 
-export default Location;
+export default Bookmark;

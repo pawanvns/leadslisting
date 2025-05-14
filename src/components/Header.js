@@ -2,10 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Navbar, Nav } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import './Header.css'; // Custom CSS for styling
-import './App.css'; // Custom CSS for styling
-import './index.css'; // Custom CSS for styling
-import './Footer.css'; // Custom CSS for styling
+
 
 
 const Header = () => {
@@ -38,8 +35,9 @@ const Header = () => {
                             <Nav.Link as={Link} to="/signup">Sign Up</Nav.Link>
                             <Nav.Link as={Link} to="/add-business">Add Business</Nav.Link>
                     <Nav.Link as={Link} to="/about">About</Nav.Link>
+                    <Nav.Link as={Link} to="/dashboard">Dashboard</Nav.Link>
                     <Nav.Link as={Link} to="/contact">Contact</Nav.Link>
-                            <Nav.Link as={Link} to="/business/:id">Business Detail</Nav.Link>
+                           
                         </>
                     )}
                 </Nav>

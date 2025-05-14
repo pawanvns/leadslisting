@@ -1,20 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Button, Spinner, Card, Container } from 'react-bootstrap';
-//import PhotoGallery        from '../components/PhotoGallery';
-//import ReviewForm         from '../components/ReviewForm';
+ //import PhotoGallery from '../components/PhotoGallery';
 import LeaveReview from '../components/LeaveaReview';
+// 🚫 You used <ReviewForm /> but it's not imported
+// If you meant to include it, make sure it's defined or imported:
+import ContactThisBusiness from '../components/ContactThisBusiness'; // <-- Make sure this path is correct
 
- 
+
+
 const BusinessDetail = () => {
   const { id } = useParams();
   const [business, setBusiness] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  // local review/photo state
   const [reviews, setReviews] = useState([]);
-  const [photos, setPhotos] = useState([]);    // renamed and initialized
+  const [loading, setLoading] = useState(true); // ✅ Un-commented
+  const [error, setError] = useState(null);
+  const [photos, setPhotos] = useState([]);
 
   useEffect(() => {
     if (!id) return;
@@ -38,19 +39,19 @@ const BusinessDetail = () => {
   }, [id]);
 
   const handleBookmark = () => {
-    localStorage.setItem(`bookmark-${business.id}`, JSON.stringify(business));
-    alert('Business bookmarked!');
+    if (business) {
+      localStorage.setItem(`bookmark-${business.id}`, JSON.stringify(business));
+      alert('Business bookmarked!');
+    }
   };
 
   const handlePhotoUpload = (e) => {
-    const newFiles = Array.from(e.target.files).map((f) =>
-      URL.createObjectURL(f)
-    );
+    const newFiles = Array.from(e.target.files).map((f) => URL.createObjectURL(f));
     setPhotos((prev) => [...prev, ...newFiles]);
   };
 
   if (loading) return <Spinner animation="border" />;
-  if (error)   return <div className="alert alert-danger">{error}</div>;
+  if (error) return <div className="alert alert-danger">{error}</div>;
   if (!business) return <div>No business found.</div>;
 
   const avgRating = reviews.length
@@ -84,13 +85,9 @@ const BusinessDetail = () => {
           <Card.Text><strong>Description:</strong> {business.description}</Card.Text>
           <Card.Text>
             <strong>Address:</strong>{' '}
-            {[
-              business.address,
-              business.city,
-              business.state,
-              business.country,
-              business.zip_code,
-            ].filter(Boolean).join(', ')}
+            {[business.address, business.city, business.state, business.country, business.zip_code]
+              .filter(Boolean)
+              .join(', ')}
           </Card.Text>
           <Card.Text><strong>Phone:</strong> {business.phone}</Card.Text>
           <Card.Text><strong>Email:</strong> {business.email}</Card.Text>
@@ -108,28 +105,29 @@ const BusinessDetail = () => {
           <Button variant="outline-secondary" className="me-2" onClick={() => window.print()}>
             🖨️ Print
           </Button>
-          <Button
-            variant="outline-info"
-            onClick={() =>
-              navigator.share?.({ title: business.name, url: window.location.href })
-            }
-          >
-            📤 Share
-          </Button>
+          {navigator.share && (
+            <Button
+              variant="outline-info"
+              onClick={() =>
+                navigator.share({ title: business.name, url: window.location.href })
+              }
+            >
+              📤 Share
+            </Button>
+          )}
         </Card.Body>
       </Card>
 
-  
-     
+      {/* Optional: Photo upload UI if needed */}
+      {/* <input type="file" multiple onChange={handlePhotoUpload} /> */}
 
-      {/* <PhotoGallery  /> */}
-    
-      <LeaveReview address="Cafe Mocha" business_id={5} />
+       {/* <PhotoGallery photos={photos} />  */}
 
-  
-
-      
+      <LeaveReview address={business.address} business_id={business.id} />
+      <ContactThisBusiness /> 
+      {/* <ReviewForm /> */}
     </Container>
+   
   );
 };
 
