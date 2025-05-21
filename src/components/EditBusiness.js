@@ -6,7 +6,7 @@ import { FaBars } from 'react-icons/fa';
 
 const EditBusiness = () => {
   const navigate = useNavigate();
-  const { id } = useParams(); // URL should be /edit-business/:id
+  const { id } = useParams();
 
   const [business, setBusiness] = useState({
     name: '',
@@ -31,26 +31,31 @@ const EditBusiness = () => {
     }
   }, [id, navigate]);
 
+  // Fetch business details using the ID
   useEffect(() => {
-   const fetchBusinessDetails = async () => {
-  try {
-    const response = await fetch(`${GET_SINGLE_BUSINESS_API}?id=${id}`);
-    const data = await response.json();
-    console.log(data); // Log the response to check what you are getting from the API
-    if (data.success && data.business) {
-      setBusiness(data.business);
-    } else {
-      setErrorMessage('Failed to fetch business details.');
-    }
-  } catch (err) {
-    console.error('Error:', err);
-    setErrorMessage('Something went wrong while fetching the business details.');
-  }
-};
+    const fetchBusinessDetails = async () => {
+      try {
+        const url = `${GET_SINGLE_BUSINESS_API}?id=${id}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        console.log("Fetch response:", data);
+
+        if (data.success && data.business) {
+          setBusiness(data.business);
+        } else {
+          setErrorMessage('Failed to fetch business details.');
+        }
+      } catch (err) {
+        console.error('Fetch error:', err);
+        setErrorMessage('Something went wrong while fetching business details.');
+      }
+    };
 
     fetchBusinessDetails();
   }, [id]);
 
+  // Handle form field changes
   const handleChange = (e) => {
     const { name, value } = e.target;
     setBusiness((prev) => ({
@@ -81,9 +86,13 @@ const EditBusiness = () => {
       formData.append('profile_photo', profilePhoto);
     }
 
+    // Assuming the backend supports PUT via POST with _method override (common with PHP)
+    formData.append('id', id); // pass ID to backend
+    formData.append('_method', 'PUT');
+
     try {
-      const response = await fetch(`${ADD_BUSINESS_API}/${id}`, {
-        method: 'PUT',
+      const response = await fetch(ADD_BUSINESS_API, {
+        method: 'POST',
         body: formData,
       });
 
@@ -98,7 +107,7 @@ const EditBusiness = () => {
         setSuccessMessage('');
       }
     } catch (err) {
-      console.error('Error:', err);
+      console.error('Submit error:', err);
       setErrorMessage('Something went wrong while updating the business.');
       setSuccessMessage('');
     }
@@ -114,9 +123,12 @@ const EditBusiness = () => {
           </div>
           {!collapsed && (
             <ul className="list-unstyled">
-              <li className="mb-2"><Link to="/add-business" className="text-white">Add Business</Link></li>
-              {/* Use Link to dynamically route to the Edit Business page */}
-              <li className="mb-2"><Link to={`/edit-business/${id}`} className="text-white">Edit Business</Link></li>
+              <li className="mb-2">
+                <Link to="/add-business" className="text-white">Add Business</Link>
+              </li>
+              <li className="mb-2">
+                <Link to={`/edit-business/${id}`} className="text-white">Edit Business</Link>
+              </li>
             </ul>
           )}
         </Col>

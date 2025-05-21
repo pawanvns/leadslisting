@@ -64,7 +64,7 @@ const AddBusiness = () => {
       if (data.success) {
         setSuccessMessage('Business added successfully!');
         setErrorMessage('');
-        setTimeout(() => navigate('/business-list'), 2000);
+        setTimeout(() => navigate('/'), 2000);
       } else {
         setErrorMessage(data.message || 'Failed to add business.');
         setSuccessMessage('');
@@ -77,31 +77,32 @@ const AddBusiness = () => {
   };
 
   return (
-    <Container fluid>
-      <Row>
-        {/* Sidebar */}
-        <Col md={collapsed ? 1 : 2} className="bg-dark text-white vh-100 p-3 transition-all">
-          <div className="d-flex justify-content-between align-items-center mb-4">
-            <h5>{!collapsed && 'Dashboard'}</h5>
-            <FaBars onClick={() => setCollapsed(!collapsed)} style={{ cursor: 'pointer' }} />
-          </div>
-          {!collapsed && (
-            <ul className="list-unstyled">
-              <li className="mb-2"><a href="/add-business" className="text-white">Add Business</a></li>
-              <li className="mb-2"><a href="/edit-business/:id" className="text-white"> Edit Business List</a></li>
-              {/* More items can go here */}
-            </ul>
-          )}
-        </Col>
+   <Container fluid>
+  <Row>
+    {/* Sidebar */}
+    <Col md={collapsed ? 1 : 2} className="bg-dark text-white vh-100 p-3 transition-all">
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <h5>{!collapsed && 'Dashboard'}</h5>
+        <FaBars onClick={() => setCollapsed(!collapsed)} style={{ cursor: 'pointer' }} />
+      </div>
+      {!collapsed && (
+        <ul className="list-unstyled">
+          <li className="mb-2"><a href="/add-business" className="text-white">Add Business</a></li>
+          <li className="mb-2"><a href="/edit-business/:id" className="text-white"> Edit Business List</a></li>
+        </ul>
+      )}
+    </Col>
 
-        {/* Main Content */}
-        <Col md={collapsed ? 11 : 10} className="p-4">
-          <h2 className="mb-4">Add New Business</h2>
+    {/* Main Content */}
+    <Col md={collapsed ? 11 : 10} className="p-4">
+      <h2 className="mb-4">Add New Business</h2>
 
-          {successMessage && <Alert variant="success">{successMessage}</Alert>}
-          {errorMessage && <Alert variant="danger">{errorMessage}</Alert>}
+      {successMessage && <Alert variant="success">{successMessage}</Alert>}
+      {errorMessage && <Alert variant="danger">{errorMessage}</Alert>}
 
-          <Form noValidate validated={validated} onSubmit={handleSubmit} encType="multipart/form-data">
+      <Form noValidate validated={validated} onSubmit={handleSubmit} encType="multipart/form-data">
+        <Row>
+          <Col md={6}>
             <Form.Group className="mb-3" controlId="formBusinessName">
               <Form.Label>Business Name</Form.Label>
               <Form.Control
@@ -113,42 +114,8 @@ const AddBusiness = () => {
                 placeholder="Enter business name"
               />
             </Form.Group>
-
-            <Form.Group className="mb-3" controlId="formDescription">
-              <Form.Label>Description</Form.Label>
-              <Form.Control
-                as="textarea"
-                name="description"
-                value={business.description}
-                onChange={handleChange}
-                rows={3}
-                placeholder="Enter description"
-              />
-            </Form.Group>
-
-            <Form.Group className="mb-3" controlId="formAddress">
-              <Form.Label>Address</Form.Label>
-              <Form.Control
-                type="text"
-                name="address"
-                value={business.address}
-                onChange={handleChange}
-                placeholder="Enter address"
-              />
-            </Form.Group>
-
-            <Form.Group className="mb-3" controlId="formCity">
-              <Form.Label>City</Form.Label>
-              <Form.Control
-                required
-                type="text"
-                name="city"
-                value={business.city}
-                onChange={handleChange}
-                placeholder="Enter city"
-              />
-            </Form.Group>
-
+          </Col>
+          <Col md={6}>
             <Form.Group className="mb-3" controlId="formPhone">
               <Form.Label>Phone</Form.Label>
               <Form.Control
@@ -160,7 +127,11 @@ const AddBusiness = () => {
                 placeholder="Enter phone number"
               />
             </Form.Group>
+          </Col>
+        </Row>
 
+        <Row>
+          <Col md={6}>
             <Form.Group className="mb-3" controlId="formEmail">
               <Form.Label>Email</Form.Label>
               <Form.Control
@@ -172,7 +143,8 @@ const AddBusiness = () => {
                 placeholder="Enter email"
               />
             </Form.Group>
-
+          </Col>
+          <Col md={6}>
             <Form.Group className="mb-3" controlId="formCategory">
               <Form.Label>Category</Form.Label>
               <Form.Control
@@ -183,19 +155,62 @@ const AddBusiness = () => {
                 placeholder="Enter category"
               />
             </Form.Group>
+          </Col>
+        </Row>
 
-            <Form.Group className="mb-3" controlId="formFile">
-              <Form.Label>Profile Photo</Form.Label>
-              <Form.Control type="file" onChange={handleFileChange} />
+        <Row>
+          <Col md={6}>
+            <Form.Group className="mb-3" controlId="formCity">
+              <Form.Label>City</Form.Label>
+              <Form.Control
+                required
+                type="text"
+                name="city"
+                value={business.city}
+                onChange={handleChange}
+                placeholder="Enter city"
+              />
             </Form.Group>
+          </Col>
+          <Col md={6}>
+            <Form.Group className="mb-3" controlId="formAddress">
+              <Form.Label>Address</Form.Label>
+              <Form.Control
+                type="text"
+                name="address"
+                value={business.address}
+                onChange={handleChange}
+                placeholder="Enter address"
+              />
+            </Form.Group>
+          </Col>
+        </Row>
 
-            <Button type="submit" variant="primary">
-              Add Business
-            </Button>
-          </Form>
-        </Col>
-      </Row>
-    </Container>
+        <Form.Group className="mb-3" controlId="formDescription">
+          <Form.Label>Description</Form.Label>
+          <Form.Control
+            as="textarea"
+            name="description"
+            value={business.description}
+            onChange={handleChange}
+            rows={3}
+            placeholder="Enter description"
+          />
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="formFile">
+          <Form.Label>Profile Photo</Form.Label>
+          <Form.Control type="file" onChange={handleFileChange} />
+        </Form.Group>
+
+        <Button type="submit" variant="primary">
+          Add Business
+        </Button>
+      </Form>
+    </Col>
+  </Row>
+</Container>
+
   );
 };
 

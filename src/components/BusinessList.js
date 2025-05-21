@@ -95,7 +95,7 @@ const BusinessList = () => {
             {filteredBusinesses.length > 0 ? (
                 <div className="row">
                     {filteredBusinesses.map((b) => (
-                        <div className="col-12 col-md-4 mb-4" key={b.id}>
+                        <div className="col-12 col-md-3 mb-4" key={b.id}>
                             <Card>
                                 {b.profile_photo && (
                                     <Card.Img
@@ -110,7 +110,7 @@ const BusinessList = () => {
                                     <Card.Text><strong>Address:</strong> {b.address}</Card.Text>
                                     <Card.Text><strong>Email:</strong> {b.email}</Card.Text>
                                     <Card.Text><strong>Category:</strong> {b.category}</Card.Text>
-                                    <Button variant="primary" href={b.website} target="_blank">Visit Website</Button>{' '}
+                                    {/* <Button variant="primary" href={b.website} target="_blank">Visit Website</Button>{' '} */}
                                     <Button variant="primary" onClick={() => navigate(`/business/${b.id}`)}>View More</Button>{' '}
                                     <Button variant="primary" href={`https://wa.me/${b.phone}`} target="_blank" rel="noopener noreferrer">WhatsApp</Button>
                                 </Card.Body>

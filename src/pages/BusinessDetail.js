@@ -1,19 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Button, Spinner, Card, Container } from 'react-bootstrap';
- //import PhotoGallery from '../components/PhotoGallery';
-import LeaveReview from '../components/LeaveaReview';
-// 🚫 You used <ReviewForm /> but it's not imported
-// If you meant to include it, make sure it's defined or imported:
-import ContactThisBusiness from '../components/ContactThisBusiness'; // <-- Make sure this path is correct
-
-
+import PhotoGallery from '../components/PhotoGallery';
+import LeaveReview from '../components/LeaveReview';
+import ContactThisBusiness from '../components/ContactThisBusiness';
 
 const BusinessDetail = () => {
   const { id } = useParams();
   const [business, setBusiness] = useState(null);
   const [reviews, setReviews] = useState([]);
-  const [loading, setLoading] = useState(true); // ✅ Un-commented
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [photos, setPhotos] = useState([]);
 
@@ -121,13 +117,12 @@ const BusinessDetail = () => {
       {/* Optional: Photo upload UI if needed */}
       {/* <input type="file" multiple onChange={handlePhotoUpload} /> */}
 
-       {/* <PhotoGallery photos={photos} />  */}
+      <PhotoGallery photos={photos} />
 
       <LeaveReview address={business.address} business_id={business.id} />
-      <ContactThisBusiness /> 
-      {/* <ReviewForm /> */}
+      <ContactThisBusiness />
     </Container>
-   
+    
   );
 };
 
