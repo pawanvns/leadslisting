@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Button, Spinner, Card, Container } from 'react-bootstrap';
 import PhotoGallery from '../components/PhotoGallery';
-import LeaveReview from '../components/LeaveReview';
+import LeaveReview from '../components/LeaveaReview';
 import ContactThisBusiness from '../components/ContactThisBusiness';
 
 const BusinessDetail = () => {
@@ -119,7 +119,7 @@ const BusinessDetail = () => {
 
       <PhotoGallery photos={photos} />
 
-      <LeaveReview address={business.address} business_id={business.id} />
+       <LeaveReview address={business.address} business_id={business.id} /> 
       <ContactThisBusiness />
     </Container>
     
