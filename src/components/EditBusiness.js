@@ -37,6 +37,11 @@ const EditBusiness = () => {
       try {
         const url = `${GET_SINGLE_BUSINESS_API}?id=${id}`;
         const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch business details. Status: ${response.status}`);
+        }
+
         const data = await response.json();
 
         console.log("Fetch response:", data);
@@ -44,11 +49,11 @@ const EditBusiness = () => {
         if (data.success && data.business) {
           setBusiness(data.business);
         } else {
-          setErrorMessage('Failed to fetch business details.');
+          throw new Error(data.message || 'Failed to fetch business details.');
         }
       } catch (err) {
         console.error('Fetch error:', err);
-        setErrorMessage('Something went wrong while fetching business details.');
+        setErrorMessage(err.message || 'Something went wrong while fetching business details.');
       }
     };
 
@@ -90,9 +95,14 @@ const EditBusiness = () => {
     formData.append('id', id); // pass ID to backend
     formData.append('_method', 'PUT');
 
+    // Debug: Log the form data
+    for (let [key, value] of formData.entries()) {
+      console.log(`${key}: ${value}`);
+    }
+
     try {
       const response = await fetch(ADD_BUSINESS_API, {
-        method: 'POST',
+        method: 'POST', // Change to 'PUT' if the backend expects it
         body: formData,
       });
 
@@ -101,7 +111,7 @@ const EditBusiness = () => {
       if (data.success) {
         setSuccessMessage('Business updated successfully!');
         setErrorMessage('');
-        setTimeout(() => navigate('/'), 2000);
+        setTimeout(() => navigate('/view-business'), 2000); // Redirect to the business list
       } else {
         setErrorMessage(data.message || 'Failed to update business.');
         setSuccessMessage('');

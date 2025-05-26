@@ -4,6 +4,7 @@ import { Button, Spinner, Card, Container } from 'react-bootstrap';
 import PhotoGallery from '../components/PhotoGallery';
 import LeaveReview from '../components/LeaveaReview';
 import ContactThisBusiness from '../components/ContactThisBusiness';
+import BusinessHours from '../components/BusinessHours';
 
 const BusinessDetail = () => {
   const { id } = useParams();
@@ -21,18 +22,20 @@ const BusinessDetail = () => {
         const res = await fetch(
           `https://blistbackend.aihelth.com/blistserver/api/businesses.php?id=${id}`
         );
-        if (!res.ok) throw new Error('Business not found');
+        if (!res.ok) {
+          throw new Error(`Failed to fetch business details. Status: ${res.status}`);
+        }
         const data = await res.json();
         setBusiness(Array.isArray(data) ? data[0] : data);
       } catch (e) {
-        setError(e.message);
+        setError(e.message || 'An unknown error occurred while fetching business details.');
       } finally {
         setLoading(false);
       }
     };
 
     fetchBusiness();
-  }, [id]);
+  }, [id]); // Ensure `id` is included in the dependency array
 
   const handleBookmark = () => {
     if (business) {
@@ -73,7 +76,7 @@ const BusinessDetail = () => {
           <Card.Img
             variant="top"
             src={`https://blistbackend.aihelth.com/blistserver/api/${business.profile_photo}`}
-            alt={business.name}
+            alt={business.name || 'Business Profile'} // Ensure alt attribute is provided
             className="mb-3"
             style={{ width: '200px' }}
           />
@@ -114,15 +117,19 @@ const BusinessDetail = () => {
         </Card.Body>
       </Card>
 
-      {/* Optional: Photo upload UI if needed */}
-      {/* <input type="file" multiple onChange={handlePhotoUpload} /> */}
-
       <PhotoGallery photos={photos} />
 
-       <LeaveReview address={business.address} business_id={business.id} /> 
+      <LeaveReview address={business.address} business_id={business.id} />
+
       <ContactThisBusiness />
+
+      <BusinessHours
+        hours={business.hours || {}} // Ensure hours is an object
+      />
+
+
+      
     </Container>
-    
   );
 };
 

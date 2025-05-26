@@ -1,20 +1,20 @@
 import React from 'react';
 
-const BusinessHours = ({ address }) => {
+const BusinessHours = ({ hours }) => {
+  if (!hours || Object.keys(hours).length === 0) {
+    return <p>No business hours available.</p>;
+  }
+
   return (
     <div>
-       <BusinessHours
-        hours={{
-          Monday: '9am - 6pm',
-          Tuesday: '9am - 6pm',
-          Wednesday: '9am - 6pm',
-          Thursday: '9am - 6pm',
-          Friday: '9am - 6pm',
-          Saturday: '10am - 4pm',
-          Sunday: 'Closed',
-        }}
-      />
-
+      <h3>Business Hours</h3>
+      <ul>
+        {Object.entries(hours).map(([day, time]) => (
+          <li key={day}>
+            <strong>{day}:</strong> {time}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

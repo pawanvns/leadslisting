@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import { jsPDF } from 'jspdf';
 import html2pdf from 'html2pdf.js';
 
 const About = () => {
@@ -21,7 +20,6 @@ const About = () => {
   const handleDownload = () => {
     const element = printRef.current;
 
-    // Configure the options for html2pdf
     const opt = {
       margin: 1,
       filename: 'quotation.pdf',
@@ -30,7 +28,6 @@ const About = () => {
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
     };
 
-    // Use html2pdf to generate and download the PDF
     html2pdf().from(element).set(opt).save();
   };
 
@@ -38,6 +35,7 @@ const About = () => {
     <div ref={printRef} className="bg-white p-4 border rounded shadow-sm">
       <h4 className="text-center mb-4">Quotation - <strong>STAR UNISAFE</strong></h4>
 
+      {/* Address and Contact Information */}
       <div className="row mb-3">
         <div className="col-md-6">
           <h6>From:</h6>
@@ -53,6 +51,7 @@ const About = () => {
         </div>
       </div>
 
+      {/* Quotation Details */}
       <div className="row mb-3">
         <div className="col-md-6">
           <p><strong>Quotation No.:</strong> 38659</p>
@@ -66,10 +65,12 @@ const About = () => {
         </div>
       </div>
 
+      {/* Note Section */}
       <div className="mb-3">
         <p><strong>Note:</strong> Thank you for this opportunity. We are pleased to provide this quotation with the best rates and services. Any products purchased from our shop will include <strong>one year of free service</strong>.</p>
       </div>
 
+      {/* Items Table */}
       <h5 className="mt-4 mb-3">Items & Pricing</h5>
       <div className="table-responsive">
         <table className="table table-bordered table-striped align-middle">
@@ -130,6 +131,7 @@ const About = () => {
         </table>
       </div>
 
+      {/* Add Item Button */}
       <div className="text-end mb-3">
         <button
           className="btn btn-primary"
@@ -139,6 +141,7 @@ const About = () => {
         </button>
       </div>
 
+      {/* Terms & Conditions */}
       <div className="row mt-4">
         <div className="col-md-6">
           <h5>Terms & Conditions</h5>
@@ -154,10 +157,12 @@ const About = () => {
         </div>
       </div>
 
+      {/* Footer Note */}
       <p className="text-center mt-4">
         <strong>Thank you for doing business with us! We look forward to serving you again.</strong>
       </p>
 
+      {/* Download Button */}
       <div className="text-center mt-4">
         <button className="btn btn-success" onClick={handleDownload}>Download PDF</button>
       </div>

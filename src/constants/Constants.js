@@ -1,7 +1,7 @@
 // src/constants.js
 
 // Root URL - Set only the active one
-export const ROOT_URL = 'https://blistbackend.aihelth.com/blistserver';
+export const ROOT_URL = 'http://localhost/blist/backend/';
 // export const ROOT_URL = 'http://15.206.160.97';
 // export const ROOT_URL = 'http://localhost:8000';
 
@@ -12,7 +12,7 @@ export const API_PATH = `${ROOT_URL}/api`;
 export const GET_BUSINESSES_API = `${API_PATH}/businesses.php`;
 export const ADD_BUSINESS_API = `${API_PATH}/addBusiness.php`; // Handles both add & edit based on condition
 //export const GET_SINGLE_BUSINESS_API = `${API_PATH}/getBusiness.php`;
-export const GET_SINGLE_BUSINESS_API = 'https://blistbackend.aihelth.com/blistserver/api/getBusiness.php';
+export const GET_SINGLE_BUSINESS_API = 'http://localhost/blist/backend/getBusiness.php';
 
 
 // Common messages

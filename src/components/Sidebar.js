@@ -1,16 +1,16 @@
 import React from 'react';
 import { Nav } from 'react-bootstrap';
-//import './Sidebar.css'; // optional: for custom styles
+import { Link } from 'react-router-dom'; // Use Link for client-side navigation
 
 const Sidebar = ({ collapsed }) => {
   return (
-    <div className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
+    <div className={`sidebar ${collapsed ? 'collapsed' : ''} bg-dark text-white vh-100`}>
       <Nav className="flex-column p-3">
-        <Nav.Link href="/dashboard">Dashboard</Nav.Link>
-        <Nav.Link href="/add-business">Add Business</Nav.Link>
-        <Nav.Link href="/">Business List</Nav.Link>
-        <a href="/edit-business/:id" className="text-white">Edit Business</a>
-        
+        <Nav.Link as={Link} to="/dashboard" className="text-white">Dashboard</Nav.Link>
+        <Nav.Link as={Link} to="/add-business" className="text-white">Add Business</Nav.Link>
+        <Nav.Link as={Link} to="/view-business" className="text-white">View Businesses</Nav.Link>
+
+       
       </Nav>
     </div>
   );
