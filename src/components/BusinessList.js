@@ -53,7 +53,7 @@ const BusinessList = () => {
 
     return (
         <div className="container mt-4">
-            <h1 className="text-center mb-4">Business List</h1>
+            <h1 className="text-center mb-4">Business List pkm</h1>
             
             {/* Filters */}
             <div className="mb-4">
