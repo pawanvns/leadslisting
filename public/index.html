@@ -28,7 +28,33 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>React App</title>
+    <title>Business Directory</title>
+    
+    <!-- Fallback script for client-side routing -->
+    <script>
+      // This script handles page refreshes on client-side routes
+      (function() {
+        // Check if this is a direct access to a route (not the root)
+        if (window.location.pathname !== '/' && !window.location.pathname.includes('.')) {
+          // Store the current path
+          sessionStorage.setItem('redirectPath', window.location.pathname + window.location.search);
+          // Redirect to root
+          window.location.href = '/';
+        }
+        
+        // On root page, check if we need to redirect
+        if (window.location.pathname === '/') {
+          const redirectPath = sessionStorage.getItem('redirectPath');
+          if (redirectPath) {
+            sessionStorage.removeItem('redirectPath');
+            // Use history API to navigate without page reload
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, '', redirectPath);
+            }
+          }
+        }
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

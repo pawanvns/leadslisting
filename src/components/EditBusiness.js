@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { ADD_BUSINESS_API, GET_SINGLE_BUSINESS_API } from '../constants/Constants';
 import { Alert, Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { FaBars } from 'react-icons/fa';
+import { businessApi } from '../services/api';
+import { ROUTES, MESSAGES } from '../constants/Constants';
+import { validateForm, businessValidationSchema } from '../utils/validation';
 
 const EditBusiness = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const [business, setBusiness] = useState({
+  const [formData, setFormData] = useState({
     name: '',
     description: '',
     address: '',
@@ -18,11 +20,10 @@ const EditBusiness = () => {
     category: '',
   });
 
-  const [profilePhoto, setProfilePhoto] = useState(null);
-  const [validated, setValidated] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
   const [collapsed, setCollapsed] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   // Redirect if ID is missing
   useEffect(() => {
@@ -33,95 +34,70 @@ const EditBusiness = () => {
 
   // Fetch business details using the ID
   useEffect(() => {
-    const fetchBusinessDetails = async () => {
+    const fetchBusiness = async () => {
       try {
-        const url = `${GET_SINGLE_BUSINESS_API}?id=${id}`;
-        const response = await fetch(url);
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch business details. Status: ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        console.log("Fetch response:", data);
-
-        if (data.success && data.business) {
-          setBusiness(data.business);
-        } else {
-          throw new Error(data.message || 'Failed to fetch business details.');
+        setLoading(true);
+        const data = await businessApi.getById(id);
+        if (data) {
+          setFormData(data);
         }
       } catch (err) {
-        console.error('Fetch error:', err);
-        setErrorMessage(err.message || 'Something went wrong while fetching business details.');
+        setError(err.message || MESSAGES.ERROR.GENERAL);
+      } finally {
+        setLoading(false);
       }
     };
 
-    fetchBusinessDetails();
+    fetchBusiness();
   }, [id]);
 
   // Handle form field changes
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setBusiness((prev) => ({
-      ...prev,
-      [name]: value,
+    setFormData(prevState => ({
+      ...prevState,
+      [name]: value
     }));
+    // Clear error for this field when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: '' }));
+    }
   };
 
-  const handleFileChange = (e) => {
-    setProfilePhoto(e.target.files[0]);
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-
-    if (!form.checkValidity()) {
-      setValidated(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    // Validate form
+    const validationErrors = validateForm(formData, businessValidationSchema);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
     }
 
-    const formData = new FormData();
-    Object.entries(business).forEach(([key, value]) => {
-      formData.append(key, value);
-    });
-
-    if (profilePhoto) {
-      formData.append('profile_photo', profilePhoto);
-    }
-
-    // Assuming the backend supports PUT via POST with _method override (common with PHP)
-    formData.append('id', id); // pass ID to backend
-    formData.append('_method', 'PUT');
-
-    // Debug: Log the form data
-    for (let [key, value] of formData.entries()) {
-      console.log(`${key}: ${value}`);
-    }
+    setLoading(true);
+    setError(null);
 
     try {
-      const response = await fetch(ADD_BUSINESS_API, {
-        method: 'POST', // Change to 'PUT' if the backend expects it
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setSuccessMessage('Business updated successfully!');
-        setErrorMessage('');
-        setTimeout(() => navigate('/view-business'), 2000); // Redirect to the business list
-      } else {
-        setErrorMessage(data.message || 'Failed to update business.');
-        setSuccessMessage('');
-      }
+      await businessApi.update(id, formData);
+      navigate(ROUTES.BUSINESS.LIST);
     } catch (err) {
-      console.error('Submit error:', err);
-      setErrorMessage('Something went wrong while updating the business.');
-      setSuccessMessage('');
+      setError(err.message || MESSAGES.ERROR.GENERAL);
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading && !formData.id) {
+    return (
+      <Container className="mt-4">
+        <div className="text-center">
+          <div className="spinner-border" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </Container>
+    );
+  }
 
   return (
     <Container fluid>
@@ -146,20 +122,27 @@ const EditBusiness = () => {
         <Col md={collapsed ? 11 : 10} className="p-4">
           <h2 className="mb-4">Edit Business</h2>
 
-          {successMessage && <Alert variant="success">{successMessage}</Alert>}
-          {errorMessage && <Alert variant="danger">{errorMessage}</Alert>}
+          {error && (
+            <Alert variant="danger" className="mt-3">
+              {error}
+            </Alert>
+          )}
 
-          <Form noValidate validated={validated} onSubmit={handleSubmit} encType="multipart/form-data">
+          <Form noValidate onSubmit={handleSubmit} encType="multipart/form-data">
             <Form.Group className="mb-3" controlId="formBusinessName">
               <Form.Label>Business Name</Form.Label>
               <Form.Control
                 required
                 type="text"
                 name="name"
-                value={business.name}
+                value={formData.name}
                 onChange={handleChange}
                 placeholder="Enter business name"
+                isInvalid={!!errors.name}
               />
+              <Form.Control.Feedback type="invalid">
+                {errors.name}
+              </Form.Control.Feedback>
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="formDescription">
@@ -167,11 +150,15 @@ const EditBusiness = () => {
               <Form.Control
                 as="textarea"
                 name="description"
-                value={business.description}
+                value={formData.description}
                 onChange={handleChange}
                 rows={3}
                 placeholder="Enter description"
+                isInvalid={!!errors.description}
               />
+              <Form.Control.Feedback type="invalid">
+                {errors.description}
+              </Form.Control.Feedback>
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="formAddress">
@@ -179,10 +166,14 @@ const EditBusiness = () => {
               <Form.Control
                 type="text"
                 name="address"
-                value={business.address}
+                value={formData.address}
                 onChange={handleChange}
                 placeholder="Enter address"
+                isInvalid={!!errors.address}
               />
+              <Form.Control.Feedback type="invalid">
+                {errors.address}
+              </Form.Control.Feedback>
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="formCity">
@@ -191,10 +182,14 @@ const EditBusiness = () => {
                 required
                 type="text"
                 name="city"
-                value={business.city}
+                value={formData.city}
                 onChange={handleChange}
                 placeholder="Enter city"
+                isInvalid={!!errors.city}
               />
+              <Form.Control.Feedback type="invalid">
+                {errors.city}
+              </Form.Control.Feedback>
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="formPhone">
@@ -203,10 +198,14 @@ const EditBusiness = () => {
                 required
                 type="text"
                 name="phone"
-                value={business.phone}
+                value={formData.phone}
                 onChange={handleChange}
                 placeholder="Enter phone number"
+                isInvalid={!!errors.phone}
               />
+              <Form.Control.Feedback type="invalid">
+                {errors.phone}
+              </Form.Control.Feedback>
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="formEmail">
@@ -215,10 +214,14 @@ const EditBusiness = () => {
                 required
                 type="email"
                 name="email"
-                value={business.email}
+                value={formData.email}
                 onChange={handleChange}
                 placeholder="Enter email"
+                isInvalid={!!errors.email}
               />
+              <Form.Control.Feedback type="invalid">
+                {errors.email}
+              </Form.Control.Feedback>
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="formCategory">
@@ -226,19 +229,18 @@ const EditBusiness = () => {
               <Form.Control
                 type="text"
                 name="category"
-                value={business.category}
+                value={formData.category}
                 onChange={handleChange}
                 placeholder="Enter category"
+                isInvalid={!!errors.category}
               />
+              <Form.Control.Feedback type="invalid">
+                {errors.category}
+              </Form.Control.Feedback>
             </Form.Group>
 
-            <Form.Group className="mb-3" controlId="formFile">
-              <Form.Label>Profile Photo</Form.Label>
-              <Form.Control type="file" onChange={handleFileChange} />
-            </Form.Group>
-
-            <Button type="submit" variant="primary">
-              Update Business
+            <Button type="submit" variant="primary" disabled={loading}>
+              {loading ? 'Saving...' : 'Save Changes'}
             </Button>
           </Form>
         </Col>

@@ -1,109 +1,323 @@
-import React, { useState } from "react";
-import axios from "axios";
+import React, { useState } from 'react';
+import { Container, Form, Button, Alert } from 'react-bootstrap';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { FaUser, FaEnvelope, FaLock, FaGoogle, FaFacebook, FaLinkedin } from 'react-icons/fa';
+import './Signup.css';
 
 const Signup = () => {
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
+    fullName: '',
+    email: '',
+    password: '',
+    confirmPassword: ''
   });
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [passwordStrength, setPasswordStrength] = useState(0);
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: value
     }));
+
+    // Check password strength
+    if (name === 'password') {
+      let strength = 0;
+      if (value.length >= 8) strength++;
+      if (/[A-Z]/.test(value)) strength++;
+      if (/[a-z]/.test(value)) strength++;
+      if (/[0-9]/.test(value)) strength++;
+      if (/[^A-Za-z0-9]/.test(value)) strength++;
+      setPasswordStrength(strength);
+    }
   };
 
-  const handleSignup = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccessMessage("");
+    setIsLoading(true);
+    setError('');
 
+    // Basic validation
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match");
+      setError('Passwords do not match');
+      setIsLoading(false);
+      return;
+    }
+
+    if (formData.password.length < 8) {
+      setError('Password must be at least 8 characters long');
+      setIsLoading(false);
       return;
     }
 
     try {
-      setLoading(true);
-      const response = await axios.post("https://blistbackend.aihelth.com/blistserver/api/signup.php", {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-      });
-
-      if (response.data.success) {
-        setSuccessMessage("Signup successful! You can now log in.");
-        setFormData({ name: "", email: "", password: "", confirmPassword: "" });
-      } else {
-        setError(response.data.message || "Signup failed. Try again.");
-      }
+      // Add your signup logic here
+      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulated API call
+      console.log('Signup attempt with:', formData);
     } catch (err) {
-      setError("An error occurred. Please try again.");
+      setError('Registration failed. Please try again.');
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
+  const getPasswordStrengthColor = () => {
+    if (passwordStrength <= 2) return '#ff4444';
+    if (passwordStrength <= 3) return '#ffbb33';
+    if (passwordStrength <= 4) return '#00C851';
+    return '#007E33';
+  };
+
+  const getPasswordStrengthText = () => {
+    if (passwordStrength <= 2) return 'Weak';
+    if (passwordStrength <= 3) return 'Fair';
+    if (passwordStrength <= 4) return 'Good';
+    return 'Strong';
+  };
+
   return (
-    <div style={{ maxWidth: "400px", margin: "0 auto", padding: "20px" }}>
-      <h2>Signup</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {successMessage && <p style={{ color: "green" }}>{successMessage}</p>}
-      <form onSubmit={handleSignup}>
-        <div style={{ marginBottom: "10px" }}>
-          <label>Name:</label><br />
-          <input
-            type="text"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: "8px" }}
-          />
-        </div>
-        <div style={{ marginBottom: "10px" }}>
-          <label>Email:</label><br />
-          <input
-            type="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: "8px" }}
-          />
-        </div>
-        <div style={{ marginBottom: "10px" }}>
-          <label>Password:</label><br />
-          <input
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: "8px" }}
-          />
-        </div>
-        <div style={{ marginBottom: "10px" }}>
-          <label>Confirm Password:</label><br />
-          <input
-            type="password"
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: "8px" }}
-          />
-        </div>
-        <button type="submit" disabled={loading} style={{ padding: "10px", width: "100%" }}>
-          {loading ? "Signing up..." : "Signup"}
-        </button>
-      </form>
+    <div className="signup-page">
+      <div className="signup-background">
+        <motion.div
+          className="background-shape shape-1"
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+        />
+        <motion.div
+          className="background-shape shape-2"
+          animate={{
+            scale: [1.2, 1, 1.2],
+            rotate: [360, 180, 0],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+        />
+        <motion.div
+          className="background-shape shape-3"
+          animate={{
+            scale: [1, 1.1, 1],
+            rotate: [180, 360, 180],
+          }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+        />
+      </div>
+
+      <Container className="signup-container">
+        <motion.div
+          className="signup-card"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="signup-content">
+            <motion.div
+              className="signup-header"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              <h1>Join Us</h1>
+              <p>Create your account and start your journey</p>
+            </motion.div>
+
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <Alert variant="danger">{error}</Alert>
+              </motion.div>
+            )}
+
+            <Form onSubmit={handleSubmit}>
+              <motion.div
+                className="form-floating mb-3"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <FaUser />
+                  </span>
+                  <Form.Control
+                    type="text"
+                    name="fullName"
+                    placeholder="Full Name"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="form-floating mb-3"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <FaEnvelope />
+                  </span>
+                  <Form.Control
+                    type="email"
+                    name="email"
+                    placeholder="Email address"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="form-floating mb-3"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5 }}
+              >
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <FaLock />
+                  </span>
+                  <Form.Control
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    value={formData.password}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                {formData.password && (
+                  <div className="password-strength mt-2">
+                    <div className="strength-bar">
+                      <div 
+                        className="strength-fill"
+                        style={{ 
+                          width: `${(passwordStrength / 5) * 100}%`,
+                          backgroundColor: getPasswordStrengthColor()
+                        }}
+                      />
+                    </div>
+                    <small style={{ color: getPasswordStrengthColor() }}>
+                      {getPasswordStrengthText()}
+                    </small>
+                  </div>
+                )}
+              </motion.div>
+
+              <motion.div
+                className="form-floating mb-3"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6 }}
+              >
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <FaLock />
+                  </span>
+                  <Form.Control
+                    type="password"
+                    name="confirmPassword"
+                    placeholder="Confirm Password"
+                    value={formData.confirmPassword}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                {formData.confirmPassword && (
+                  <small className={`mt-1 ${formData.password === formData.confirmPassword ? 'text-success' : 'text-danger'}`}>
+                    {formData.password === formData.confirmPassword ? 'Passwords match' : 'Passwords do not match'}
+                  </small>
+                )}
+              </motion.div>
+
+              <motion.div
+                className="mb-3"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.7 }}
+              >
+                <Form.Check
+                  type="checkbox"
+                  label="I agree to the Terms of Service and Privacy Policy"
+                  required
+                  className="terms-checkbox"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+              >
+                <Button
+                  variant="primary"
+                  type="submit"
+                  className="w-100 signup-button"
+                  disabled={isLoading}
+                >
+                  {isLoading ? 'Creating Account...' : 'Create Account'}
+                </Button>
+              </motion.div>
+            </Form>
+
+            <motion.div
+              className="social-signup"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.9 }}
+            >
+              <div className="divider">
+                <span>Or sign up with</span>
+              </div>
+              <div className="social-buttons">
+                <Button variant="outline-danger" className="social-button">
+                  <FaGoogle /> Google
+                </Button>
+                <Button variant="outline-primary" className="social-button">
+                  <FaFacebook /> Facebook
+                </Button>
+                <Button variant="outline-info" className="social-button">
+                  <FaLinkedin /> LinkedIn
+                </Button>
+              </div>
+            </motion.div>
+
+            <motion.p
+              className="login-text"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.0 }}
+            >
+              Already have an account?{' '}
+              <Link to="/login" className="login-link">
+                Sign in here
+              </Link>
+            </motion.p>
+          </div>
+        </motion.div>
+      </Container>
     </div>
   );
 };

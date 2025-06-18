@@ -1,11 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { Card, Button, Dropdown } from 'react-bootstrap';
+import React, { useEffect, useState, useCallback } from 'react';
+import { Card, Button, Dropdown, Alert, Spinner, Container, Row, Col } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useNavigate } from 'react-router-dom';
-import { GET_BUSINESSES_API } from '../constants/Constants';
+import { FaWhatsapp } from 'react-icons/fa';
+import { businessApi } from '../services/api';
+import { ROUTES, MESSAGES } from '../constants/Constants';
+import { useAuth } from '../context/AuthContext';
 
 const BusinessList = () => {
     const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -14,114 +18,196 @@ const BusinessList = () => {
     const [selectedCity, setSelectedCity] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('');
 
-    useEffect(() => {
-        const fetchBusinesses = async () => {
-            try {
-                const response = await fetch(GET_BUSINESSES_API); // ✅ Use constant
-                if (!response.ok) {
-                    throw new Error(`HTTP error! Status: ${response.status}`);
-                }
-                const data = await response.json();
+    const fetchBusinesses = useCallback(async () => {
+        try {
+            setLoading(true);
+            setError(null);
+            const data = await businessApi.fetchAll();
+            
+            if (Array.isArray(data)) {
                 setBusinesses(data);
-
-                const citySet = new Set(data.map((b) => b.city));
-                const categorySet = new Set(data.map((b) => b.category));
-                setCities(Array.from(citySet));
-                setCategories(Array.from(categorySet));
-            } catch (err) {
-                setError('Failed to fetch businesses');
-                console.error(err);
-            } finally {
-                setLoading(false);
+                // Extract unique cities and categories
+                const citySet = new Set(data.map(b => b.city).filter(Boolean));
+                const categorySet = new Set(data.map(b => b.category).filter(Boolean));
+                setCities(Array.from(citySet).sort());
+                setCategories(Array.from(categorySet).sort());
+            } else {
+                throw new Error(MESSAGES.ERROR.GENERAL);
             }
-        };
-
-        fetchBusinesses();
+        } catch (err) {
+            setError(err.message || MESSAGES.ERROR.GENERAL);
+            console.error('Error fetching businesses:', err);
+        } finally {
+            setLoading(false);
+        }
     }, []);
+
+    useEffect(() => {
+        fetchBusinesses();
+    }, [fetchBusinesses]);
 
     const handleCityChange = (city) => setSelectedCity(city);
     const handleCategoryChange = (category) => setSelectedCategory(category);
 
-    const filteredBusinesses = businesses.filter((b) => {
-        const matchesCity = selectedCity ? b.city === selectedCity : true;
-        const matchesCategory = selectedCategory ? b.category === selectedCategory : true;
+    const filteredBusinesses = businesses.filter(business => {
+        const matchesCity = !selectedCity || business.city === selectedCity;
+        const matchesCategory = !selectedCategory || business.category === selectedCategory;
         return matchesCity && matchesCategory;
     });
 
-    if (loading) return <p>Loading businesses...</p>;
-    if (error) return <p style={{ color: 'red' }}>{error}</p>;
+    const handleAddBusiness = () => {
+        if (isAuthenticated) {
+            navigate(ROUTES.BUSINESS.ADD);
+        } else {
+            navigate(ROUTES.LOGIN);
+        }
+    };
+
+    const handleViewBusiness = (id) => {
+        navigate(`${ROUTES.BUSINESS.DETAIL.replace(':id', id)}`);
+    };
+
+    const handleWhatsAppClick = (business) => {
+        const message = `Hi! I'm interested in ${business.name}. Can you provide more information about your services?`;
+        const phoneNumber = business.phone ? business.phone.replace(/\D/g, '') : '';
+        
+        if (phoneNumber) {
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        } else {
+            alert('Phone number not available for this business.');
+        }
+    };
+
+    if (loading) {
+        return (
+            <Container className="d-flex justify-content-center align-items-center" style={{ minHeight: '200px' }}>
+                <Spinner animation="border" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                </Spinner>
+            </Container>
+        );
+    }
+
+    if (error) {
+        return (
+            <Container className="mt-3">
+                <Alert variant="danger">
+                    {error}
+                    <Button variant="link" onClick={fetchBusinesses} className="p-0 ms-2">
+                        Try again
+                    </Button>
+                </Alert>
+            </Container>
+        );
+    }
 
     return (
-        <div className="container mt-4">
-            <h1 className="text-center mb-4">Business List pkm</h1>
-            
-            {/* Filters */}
+        <Container className="mt-3">
+            <div className="d-flex justify-content-between align-items-center mb-4">
+                <h2>Business Directory</h2>
+                <Button variant="primary" onClick={handleAddBusiness}>
+                    Add Business
+                </Button>
+            </div>
+
             <div className="mb-4">
-                <div className="row">
-                    <div className="col-12 col-md-2 mb-4">
+                <Row>
+                    <Col md={6} className="mb-2">
                         <Dropdown>
-                            <Dropdown.Toggle variant="success">
-                                Filter by City {selectedCity && `(${selectedCity})`}
+                            <Dropdown.Toggle variant="outline-secondary" id="city-filter">
+                                {selectedCity || 'Filter by City'}
                             </Dropdown.Toggle>
                             <Dropdown.Menu>
-                                <Dropdown.Item onClick={() => handleCityChange('')}>All Cities</Dropdown.Item>
-                                {cities.map((city) => (
-                                    <Dropdown.Item key={city} onClick={() => handleCityChange(city)}>
+                                <Dropdown.Item onClick={() => handleCityChange('')}>
+                                    All Cities
+                                </Dropdown.Item>
+                                {cities.map(city => (
+                                    <Dropdown.Item 
+                                        key={city} 
+                                        onClick={() => handleCityChange(city)}
+                                    >
                                         {city}
                                     </Dropdown.Item>
                                 ))}
                             </Dropdown.Menu>
                         </Dropdown>
-                    </div>
-                    <div className="col-12 col-md-2 mb-4">
+                    </Col>
+                    <Col md={6} className="mb-2">
                         <Dropdown>
-                            <Dropdown.Toggle variant="success">
-                                Filter by Category {selectedCategory && `(${selectedCategory})`}
+                            <Dropdown.Toggle variant="outline-secondary" id="category-filter">
+                                {selectedCategory || 'Filter by Category'}
                             </Dropdown.Toggle>
                             <Dropdown.Menu>
-                                <Dropdown.Item onClick={() => handleCategoryChange('')}>All Categories</Dropdown.Item>
-                                {categories.map((category) => (
-                                    <Dropdown.Item key={category} onClick={() => handleCategoryChange(category)}>
+                                <Dropdown.Item onClick={() => handleCategoryChange('')}>
+                                    All Categories
+                                </Dropdown.Item>
+                                {categories.map(category => (
+                                    <Dropdown.Item 
+                                        key={category} 
+                                        onClick={() => handleCategoryChange(category)}
+                                    >
                                         {category}
                                     </Dropdown.Item>
                                 ))}
                             </Dropdown.Menu>
                         </Dropdown>
-                    </div>
-                </div>
+                    </Col>
+                </Row>
             </div>
 
-            {/* Business Cards */}
-            {filteredBusinesses.length > 0 ? (
-                <div className="row">
-                    {filteredBusinesses.map((b) => (
-                        <div className="col-12 col-md-3 mb-4" key={b.id}>
+            {filteredBusinesses.length === 0 ? (
+                <Alert variant="info">
+                    No businesses found matching the selected filters.
+                </Alert>
+            ) : (
+                <Row>
+                    {filteredBusinesses.map(business => (
+                        <Col key={business.id} md={6} lg={4} className="mb-4">
                             <Card>
-                                {b.profile_photo && (
-                                    <Card.Img
-                                        variant="top"
-                                        src={`https://blistbackend.aihelth.com/blistserver/api/${b.profile_photo}`}
-                                        alt={b.name}
+                                {business.photo && (
+                                    <Card.Img 
+                                        variant="top" 
+                                        src={business.photo} 
+                                        alt={business.name}
+                                        style={{ height: '200px', objectFit: 'cover' }}
                                     />
                                 )}
                                 <Card.Body>
-                                    <Card.Title>{b.name}</Card.Title>
-                                    <Card.Text><strong>Description:</strong> {b.description}</Card.Text>
-                                    <Card.Text><strong>Address:</strong> {b.address}</Card.Text>
-                                    <Card.Text><strong>Email:</strong> {b.email}</Card.Text>
-                                    <Card.Text><strong>Category:</strong> {b.category}</Card.Text>
-                                    {/* <Button variant="primary" href={b.website} target="_blank">Visit Website</Button>{' '} */}
-                                    <Button variant="primary" onClick={() => navigate(`/business/${b.id}`)}>View More</Button>{' '}
-                                    <Button variant="primary" href={`https://wa.me/${b.phone}`} target="_blank" rel="noopener noreferrer">WhatsApp</Button>
+                                    <Card.Title>{business.name}</Card.Title>
+                                    <Card.Text>
+                                        {business.description?.slice(0, 100)}
+                                        {business.description?.length > 100 ? '...' : ''}
+                                    </Card.Text>
+                                    <div className="d-flex justify-content-between align-items-center">
+                                        <small className="text-muted">
+                                            {business.city} • {business.category}
+                                        </small>
+                                        <div className="d-flex gap-2">
+                                            <Button 
+                                                variant="outline-primary" 
+                                                size="sm"
+                                                onClick={() => handleViewBusiness(business.id)}
+                                            >
+                                                View Details
+                                            </Button>
+                                            <Button 
+                                                variant="outline-success" 
+                                                size="sm"
+                                                onClick={() => handleWhatsAppClick(business)}
+                                                title="Contact via WhatsApp"
+                                            >
+                                                <FaWhatsapp />
+                                            </Button>
+                                        </div>
+                                    </div>
                                 </Card.Body>
                             </Card>
-                        </div>
+                        </Col>
                     ))}
-                </div>
-            ) : (
-                <p>No businesses found.</p>
+                </Row>
             )}
-        </div>
+        </Container>
     );
 };
 

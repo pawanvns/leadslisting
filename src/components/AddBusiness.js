@@ -1,206 +1,193 @@
 import React, { useState } from 'react';
+import { Form, Button, Container, Alert } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import { ADD_BUSINESS_API } from '../constants/Constants';
-import { Alert, Form, Button, Container, Row, Col } from 'react-bootstrap';
+import { businessApi } from '../services/api';
+import { ROUTES, MESSAGES } from '../constants/Constants';
+import { validateForm, businessValidationSchema } from '../utils/validation';
 import Sidebar from './Sidebar'; // Import the reusable Sidebar component
+import { Row, Col } from 'react-bootstrap';
+
 
 const AddBusiness = () => {
-  const navigate = useNavigate();
-
-  const [business, setBusiness] = useState({
-    name: '',
-    description: '',
-    address: '',
-    city: '',
-    phone: '',
-    email: '',
-    category: '',
-  });
-
-  const [profilePhoto, setProfilePhoto] = useState(null);
-  const [validated, setValidated] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setBusiness((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleFileChange = (e) => {
-    setProfilePhoto(e.target.files[0]);
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-
-    if (!form.checkValidity()) {
-      setValidated(true);
-      return;
-    }
-
-    const formData = new FormData();
-    Object.entries(business).forEach(([key, value]) => {
-      formData.append(key, value);
+    const navigate = useNavigate();
+    const [formData, setFormData] = useState({
+        name: '',
+        description: '',
+        address: '',
+        city: '',
+        phone: '',
+        email: '',
+        category: ''
     });
+    const [errors, setErrors] = useState({});
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
-    if (profilePhoto) {
-      formData.append('profile_photo', profilePhoto);
-    }
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prevState => ({
+            ...prevState,
+            [name]: value
+        }));
+        // Clear error for this field when user starts typing
+        if (errors[name]) {
+            setErrors(prev => ({ ...prev, [name]: '' }));
+        }
+    };
 
-    try {
-      const response = await fetch(ADD_BUSINESS_API, {
-        method: 'POST',
-        body: formData,
-      });
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        
+        // Validate form
+        const validationErrors = validateForm(formData, businessValidationSchema);
+        if (Object.keys(validationErrors).length > 0) {
+            setErrors(validationErrors);
+            return;
+        }
 
-      const data = await response.json();
+        setLoading(true);
+        setError(null);
 
-      if (data.success) {
-        setSuccessMessage('Business added successfully!');
-        setErrorMessage('');
-        setTimeout(() => navigate('/view-business'), 2000);
-      } else {
-        setErrorMessage(data.message || 'Failed to add business.');
-        setSuccessMessage('');
-      }
-    } catch (err) {
-      console.error('Error:', err);
-      setErrorMessage('Something went wrong while adding the business.');
-      setSuccessMessage('');
-    }
-  };
+        try {
+            await businessApi.create(formData);
+            navigate(ROUTES.BUSINESS.LIST);
+        } catch (err) {
+            setError(err.message || MESSAGES.ERROR.GENERAL);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-  return (
-    <Container fluid>
-      <Row>
-        {/* Sidebar */}
-        <Col md={2} className="p-0">
-          <Sidebar collapsed={false} /> {/* Use the reusable Sidebar component */}
-        </Col>
-
-        {/* Main Content */}
-        <Col md={10} className="p-4">
-          <h2 className="mb-4">Add New Business</h2>
-
-          {successMessage && <Alert variant="success">{successMessage}</Alert>}
-          {errorMessage && <Alert variant="danger">{errorMessage}</Alert>}
-
-          <Form noValidate validated={validated} onSubmit={handleSubmit} encType="multipart/form-data">
+    return (
+        <Container fluid>
             <Row>
-              <Col md={6}>
-                <Form.Group className="mb-3" controlId="formBusinessName">
-                  <Form.Label>Business Name</Form.Label>
-                  <Form.Control
-                    required
-                    type="text"
-                    name="name"
-                    value={business.name}
-                    onChange={handleChange}
-                    placeholder="Enter business name"
-                  />
-                </Form.Group>
-              </Col>
-              <Col md={6}>
-                <Form.Group className="mb-3" controlId="formPhone">
-                  <Form.Label>Phone</Form.Label>
-                  <Form.Control
-                    required
-                    type="text"
-                    name="phone"
-                    value={business.phone}
-                    onChange={handleChange}
-                    placeholder="Enter phone number"
-                  />
-                </Form.Group>
-              </Col>
+                {/* Sidebar */}
+                <Col md={2} className="p-0">
+                    <Sidebar collapsed={false} /> {/* Use the reusable Sidebar component */}
+                </Col>
+
+                {/* Main Content */}
+                <Col md={10} className="p-4">
+                    <h2 className="mb-4">Add New Business</h2>
+
+                    {error && (
+                        <Alert variant="danger" className="mt-3">
+                            {error}
+                        </Alert>
+                    )}
+
+                    <Form onSubmit={handleSubmit} className="mt-3">
+                        <Form.Group className="mb-3">
+                            <Form.Label>Business Name</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="name"
+                                value={formData.name}
+                                onChange={handleChange}
+                                isInvalid={!!errors.name}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.name}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Description</Form.Label>
+                            <Form.Control
+                                as="textarea"
+                                rows={3}
+                                name="description"
+                                value={formData.description}
+                                onChange={handleChange}
+                                isInvalid={!!errors.description}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.description}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Address</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="address"
+                                value={formData.address}
+                                onChange={handleChange}
+                                isInvalid={!!errors.address}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.address}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>City</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="city"
+                                value={formData.city}
+                                onChange={handleChange}
+                                isInvalid={!!errors.city}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.city}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Phone</Form.Label>
+                            <Form.Control
+                                type="tel"
+                                name="phone"
+                                value={formData.phone}
+                                onChange={handleChange}
+                                isInvalid={!!errors.phone}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.phone}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Email</Form.Label>
+                            <Form.Control
+                                type="email"
+                                name="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                isInvalid={!!errors.email}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.email}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Category</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="category"
+                                value={formData.category}
+                                onChange={handleChange}
+                                isInvalid={!!errors.category}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.category}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Button 
+                            variant="primary" 
+                            type="submit" 
+                            disabled={loading}
+                        >
+                            {loading ? 'Adding...' : 'Add Business'}
+                        </Button>
+                    </Form>
+                </Col>
             </Row>
-
-            <Row>
-              <Col md={6}>
-                <Form.Group className="mb-3" controlId="formEmail">
-                  <Form.Label>Email</Form.Label>
-                  <Form.Control
-                    required
-                    type="email"
-                    name="email"
-                    value={business.email}
-                    onChange={handleChange}
-                    placeholder="Enter email"
-                  />
-                </Form.Group>
-              </Col>
-              <Col md={6}>
-                <Form.Group className="mb-3" controlId="formCategory">
-                  <Form.Label>Category</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="category"
-                    value={business.category}
-                    onChange={handleChange}
-                    placeholder="Enter category"
-                  />
-                </Form.Group>
-              </Col>
-            </Row>
-
-            <Row>
-              <Col md={6}>
-                <Form.Group className="mb-3" controlId="formCity">
-                  <Form.Label>City</Form.Label>
-                  <Form.Control
-                    required
-                    type="text"
-                    name="city"
-                    value={business.city}
-                    onChange={handleChange}
-                    placeholder="Enter city"
-                  />
-                </Form.Group>
-              </Col>
-              <Col md={6}>
-                <Form.Group className="mb-3" controlId="formAddress">
-                  <Form.Label>Address</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="address"
-                    value={business.address}
-                    onChange={handleChange}
-                    placeholder="Enter address"
-                  />
-                </Form.Group>
-              </Col>
-            </Row>
-
-            <Form.Group className="mb-3" controlId="formDescription">
-              <Form.Label>Description</Form.Label>
-              <Form.Control
-                as="textarea"
-                name="description"
-                value={business.description}
-                onChange={handleChange}
-                rows={3}
-                placeholder="Enter description"
-              />
-            </Form.Group>
-
-            <Form.Group className="mb-3" controlId="formFile">
-              <Form.Label>Profile Photo</Form.Label>
-              <Form.Control type="file" onChange={handleFileChange} />
-            </Form.Group>
-
-            <Button type="submit" variant="primary">
-              Add Business
-            </Button>
-          </Form>
-        </Col>
-      </Row>
-    </Container>
-  );
+        </Container>
+    );
 };
 
 export default AddBusiness;

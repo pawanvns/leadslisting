@@ -1,78 +1,150 @@
-import React, { useEffect, useState } from 'react';
-import { Table, Spinner, Alert, Button } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
-import { GET_BUSINESSES_API } from '../constants/Constants';
+import React, { useState, useEffect } from 'react';
+import { Container, Row, Col, Card, Button, Alert } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
+import { businessApi } from '../services/api';
+import { ROUTES, MESSAGES } from '../constants/Constants';
+import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-toastify';
 
 const ViewBusiness = () => {
-  const [businesses, setBusinesses] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+    const [businesses, setBusinesses] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
 
-  useEffect(() => {
+    useEffect(() => {
+        fetchBusinesses();
+    }, []);
+
     const fetchBusinesses = async () => {
-      try {
-        const response = await fetch(GET_BUSINESSES_API);
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch businesses. Status: ${response.status}`);
+        try {
+            setLoading(true);
+            setError(null);
+            const data = await businessApi.fetchAll();
+            if (Array.isArray(data)) {
+                setBusinesses(data);
+            } else {
+                throw new Error(MESSAGES.ERROR.GENERAL);
+            }
+        } catch (err) {
+            setError(err.message || MESSAGES.ERROR.GENERAL);
+            toast.error(MESSAGES.ERROR.GENERAL);
+        } finally {
+            setLoading(false);
         }
-
-        const data = await response.json();
-
-        if (data.success && data.businesses) {
-          setBusinesses(data.businesses);
-        } else {
-          throw new Error(data.message || 'Failed to fetch businesses.');
-        }
-      } catch (err) {
-        console.error('Fetch error:', err);
-        setError(err.message || 'Something went wrong while fetching businesses.');
-      } finally {
-        setLoading(false);
-      }
     };
 
-    fetchBusinesses();
-  }, []);
+    const handleDelete = async (id) => {
+        if (window.confirm('Are you sure you want to delete this business?')) {
+            try {
+                await businessApi.delete(id);
+                toast.success(MESSAGES.SUCCESS.BUSINESS_DELETED);
+                fetchBusinesses(); // Refresh the list
+            } catch (err) {
+                toast.error(err.message || MESSAGES.ERROR.GENERAL);
+            }
+        }
+    };
 
-  if (loading) return <Spinner animation="border" />;
-  if (error) return <Alert variant="danger">{error}</Alert>;
+    const handleEdit = (id) => {
+        navigate(ROUTES.BUSINESS.EDIT.replace(':id', id));
+    };
 
-  return (
-    <div className="p-4">
-      <h2 className="mb-4">View Businesses</h2>
-      <Table striped bordered hover>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Category</th>
-            <th>City</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {businesses.map((business, index) => (
-            <tr key={business.id}>
-              <td>{index + 1}</td>
-              <td>{business.name}</td>
-              <td>{business.category}</td>
-              <td>{business.city}</td>
-              <td>
-                <Link to={`/edit-business/${business.id}`}>
-                  <Button variant="warning" size="sm" className="me-2">Edit</Button>
-                </Link>
-                
-                <Link to={`/business/${business.id}`}>
-                  <Button variant="info" size="sm">View</Button>
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
-    </div>
-  );
+    if (loading) {
+        return (
+            <Container className="mt-4">
+                <div className="text-center">
+                    <div className="spinner-border" role="status">
+                        <span className="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </Container>
+        );
+    }
+
+    if (error) {
+        return (
+            <Container className="mt-4">
+                <Alert variant="danger">
+                    {error}
+                    <Button 
+                        variant="link" 
+                        className="p-0 ms-2"
+                        onClick={fetchBusinesses}
+                    >
+                        Try again
+                    </Button>
+                </Alert>
+            </Container>
+        );
+    }
+
+    return (
+        <Container className="mt-4">
+            <h2 className="mb-4">Manage Businesses</h2>
+            {businesses.length === 0 ? (
+                <Alert variant="info">
+                    No businesses found. 
+                    {isAuthenticated && (
+                        <Button 
+                            variant="link" 
+                            onClick={() => navigate(ROUTES.BUSINESS.ADD)}
+                            className="p-0 ms-2"
+                        >
+                            Add one now
+                        </Button>
+                    )}
+                </Alert>
+            ) : (
+                <Row>
+                    {businesses.map(business => (
+                        <Col key={business.id} md={6} lg={4} className="mb-4">
+                            <Card>
+                                {business.photo && (
+                                    <Card.Img 
+                                        variant="top" 
+                                        src={business.photo}
+                                        alt={business.name}
+                                        style={{ height: '200px', objectFit: 'cover' }}
+                                    />
+                                )}
+                                <Card.Body>
+                                    <Card.Title>{business.name}</Card.Title>
+                                    <Card.Text>
+                                        {business.description?.slice(0, 100)}
+                                        {business.description?.length > 100 ? '...' : ''}
+                                    </Card.Text>
+                                    <div className="d-flex justify-content-between align-items-center">
+                                        <small className="text-muted">
+                                            {business.city} • {business.category}
+                                        </small>
+                                        <div>
+                                            <Button
+                                                variant="outline-primary"
+                                                size="sm"
+                                                onClick={() => handleEdit(business.id)}
+                                                className="me-2"
+                                            >
+                                                Edit
+                                            </Button>
+                                            <Button
+                                                variant="outline-danger"
+                                                size="sm"
+                                                onClick={() => handleDelete(business.id)}
+                                            >
+                                                Delete
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </Card.Body>
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
+            )}
+        </Container>
+    );
 };
 
 export default ViewBusiness;

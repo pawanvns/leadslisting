@@ -1,143 +1,135 @@
 import React, { useState, useEffect } from 'react';
-import { Form, Button } from 'react-bootstrap';
+import { Form, Button, Alert, Spinner } from 'react-bootstrap';
+import { reviewsApi } from '../services/api';
 
-const LeaveReview = ({ address, business_id }) => {
-  const [rating, setRating] = useState(0);
-  const [hover, setHover] = useState(0);
-  const [reviewText, setReviewText] = useState('');
-  const [reviews, setReviews] = useState([]);
+const LeaveReview = ({ business_id, reviews, setReviews }) => {
+  const [review, setReview] = useState('');
+  const [rating, setRating] = useState(5);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  // Fetch reviews for the specific business_id
-  const fetchReviews = async () => {
-    try {
-      const response = await fetch(
-        `https://blistbackend.aihelth.com/blistserver/api/get_reviews.php?business_id=${business_id}`
-      );
-      const data = await response.json();
-      if (data.success) {
-        setReviews(data.reviews);
-      } else {
-        setError('Failed to fetch reviews.');
-      }
-    } catch (err) {
-      setError('Error fetching reviews.');
-    }
-  };
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    fetchReviews();
-  }, [business_id]);
-
-  const handleReviewSubmit = async (e) => {
-    e.preventDefault();
-    if (rating === 0 || reviewText.trim() === '') return;
-
-    const reviewData = {
-      business_id,
-      rating,
-      text: reviewText.trim(),
+    const fetchReviews = async () => {
+      try {
+        setLoading(true);
+        const data = await reviewsApi.getByBusinessId(business_id);
+        setReviews(data);
+      } catch (err) {
+        console.error('Error fetching reviews:', err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
     };
 
-    try {
-      setLoading(true);
-      const response = await fetch(
-        'https://blistbackend.aihelth.com/blistserver/api/submit_review.php',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(reviewData),
-        }
-      );
-      const data = await response.json();
+    if (business_id) {
+      fetchReviews();
+    }
+  }, [business_id, setReviews]);
 
-      if (data.success) {
-        setReviews([reviewData, ...reviews]);
-        setRating(0);
-        setHover(0);
-        setReviewText('');
-      } else {
-        setError('Failed to submit review.');
-      }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setSuccess(false);
+
+    try {
+      const reviewData = {
+        business_id,
+        rating,
+        review_text: review
+      };
+
+      await reviewsApi.submit(reviewData);
+      setSuccess(true);
+      setReview('');
+      setRating(5);
+
+      // Refresh reviews after submission
+      const updatedReviews = await reviewsApi.getByBusinessId(business_id);
+      setReviews(updatedReviews);
     } catch (err) {
-      setError('Error submitting review.');
+      setError(err.message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h3>Leave a Review for {address}</h3>
+    <div className="my-4">
+      <h3>Leave a Review</h3>
+      
+      {error && <Alert variant="danger">{error}</Alert>}
+      {success && <Alert variant="success">Review submitted successfully!</Alert>}
+      
+      <Form onSubmit={handleSubmit}>
+        <Form.Group className="mb-3">
+          <Form.Label>Rating</Form.Label>
+          <Form.Select
+            value={rating}
+            onChange={(e) => setRating(Number(e.target.value))}
+            disabled={loading}
+          >
+            <option value="5">⭐⭐⭐⭐⭐ (5 stars)</option>
+            <option value="4">⭐⭐⭐⭐ (4 stars)</option>
+            <option value="3">⭐⭐⭐ (3 stars)</option>
+            <option value="2">⭐⭐ (2 stars)</option>
+            <option value="1">⭐ (1 star)</option>
+          </Form.Select>
+        </Form.Group>
 
-      <Form onSubmit={handleReviewSubmit}>
-        <div className="mb-3">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <span
-              key={star}
-              onClick={() => setRating(star)}
-              onMouseEnter={() => setHover(star)}
-              onMouseLeave={() => setHover(0)}
-              style={{
-                cursor: 'pointer',
-                color: star <= (hover || rating) ? '#ffc107' : '#e4e5e9',
-                fontSize: '24px',
-                marginRight: '4px',
-              }}
-            >
-              ★
-            </span>
-          ))}
-        </div>
+        <Form.Group className="mb-3">
+          <Form.Label>Your Review</Form.Label>
+          <Form.Control
+            as="textarea"
+            rows={3}
+            value={review}
+            onChange={(e) => setReview(e.target.value)}
+            placeholder="Write your review here..."
+            disabled={loading}
+            required
+          />
+        </Form.Group>
 
-        <Form.Control
-          as="textarea"
-          rows={3}
-          placeholder="Write your review..."
-          value={reviewText}
-          onChange={(e) => setReviewText(e.target.value)}
-          className="mb-3"
-        />
-
-        <Button
-          variant="primary"
-          type="submit"
-          disabled={loading || rating === 0 || reviewText.trim() === ''}
-        >
-          {loading ? 'Submitting...' : 'Submit Review'}
+        <Button type="submit" disabled={loading}>
+          {loading ? (
+            <>
+              <Spinner
+                as="span"
+                animation="border"
+                size="sm"
+                role="status"
+                aria-hidden="true"
+                className="me-2"
+              />
+              Submitting...
+            </>
+          ) : (
+            'Submit Review'
+          )}
         </Button>
       </Form>
 
-      {error && <p className="text-danger mt-3">{error}</p>}
-
-      <hr />
-
-      <h3>Reviews</h3>
-      {reviews.length === 0 ? (
-        <p>No reviews yet.</p>
-      ) : (
-        reviews.map((rev, idx) => (
-          <div key={idx} className="mb-4 p-3 border rounded">
-            <div className="mb-1">
-              {[...Array(5)].map((_, i) => (
-                <span
-                  key={i}
-                  style={{
-                    color: i < rev.rating ? '#ffc107' : '#e4e5e9',
-                    fontSize: '20px',
-                  }}
-                >
-                  ★
-                </span>
-              ))}
+      {reviews && reviews.length > 0 && (
+        <div className="mt-4">
+          <h4>Recent Reviews</h4>
+          {reviews.map((review, index) => (
+            <div key={index} className="card mb-3">
+              <div className="card-body">
+                <div className="d-flex justify-content-between">
+                  <div className="star-rating">
+                    {'⭐'.repeat(review.rating)}
+                  </div>
+                  <small className="text-muted">
+                    {new Date(review.created_at).toLocaleDateString()}
+                  </small>
+                </div>
+                <p className="card-text mt-2">{review.review_text}</p>
+              </div>
             </div>
-            <p className="mb-1">{rev.text}</p>
-            <small className="text-muted">Posted on {rev.date || 'N/A'}</small>
-          </div>
-        ))
+          ))}
+        </div>
       )}
     </div>
   );
