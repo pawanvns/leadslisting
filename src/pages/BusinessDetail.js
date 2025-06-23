@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Button, Spinner, Card, Container, Alert, Row, Col, Badge, Tabs, Tab, Modal } from 'react-bootstrap';
 import LeaveReview from '../components/LeaveaReview';
@@ -10,6 +10,8 @@ import { businessApi, reviewsApi } from '../services/api';
 import { FaStar, FaHeart, FaShare, FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa';
 import RatingDistribution from '../components/RatingDistribution';
 import ImageGallery from '../components/ImageGallery';
+import { getBusinessPhotoUrl, getFallbackImage } from '../utils/imageUtils';
+import { useAuth } from '../context/AuthContext';
 
 const BusinessDetail = () => {
   const { id } = useParams();
@@ -20,6 +22,7 @@ const BusinessDetail = () => {
   const [isFavorite, setIsFavorite] = useState(false);
   const [similarBusinesses, setSimilarBusinesses] = useState([]);
   const [showContactModal, setShowContactModal] = useState(false);
+  const { user } = useAuth();
 
   const businessInfo = {
     facebook: 'https://facebook.com/yourpage',
@@ -27,27 +30,30 @@ const BusinessDetail = () => {
     linkedin: 'https://linkedin.com/in/yourprofile'
   };
 
-  // Update the gallery images structure with proper URLs
-  const galleryImages = [
+  // Update the gallery images structure with proper URLs using useMemo
+  const galleryImages = useMemo(() => [
     {
-      url: business?.profile_photo 
-        ? `${process.env.REACT_APP_API_URL || 'https://blistbackend.aihelth.com/blistserver/api'}/${business?.profile_photo}`
-        : '/images/placeholder-business.jpg',
+      url: getBusinessPhotoUrl(business) || getFallbackImage('business'),
       caption: 'Business Profile'
     },
     {
-      url: '/images/placeholder-interior.jpg',
+      url: getFallbackImage('interior'),
       caption: 'Interior View'
     },
     {
-      url: '/images/placeholder-products.jpg',
+      url: getFallbackImage('products'),
       caption: 'Products Display'
     },
     {
-      url: '/images/placeholder-team.jpg',
+      url: getFallbackImage('team'),
       caption: 'Team'
     }
-  ];
+  ], [business]);
+
+  // Add debug log for gallery images
+  useEffect(() => {
+    console.log('Current gallery images:', galleryImages);
+  }, [galleryImages]);
 
   useEffect(() => {
     const fetchBusinessAndReviews = async () => {
@@ -86,11 +92,6 @@ const BusinessDetail = () => {
 
     fetchBusinessAndReviews();
   }, [id]);
-
-  // Add debug log for gallery images
-  useEffect(() => {
-    console.log('Current gallery images:', galleryImages);
-  }, [business]);
 
   const handleBookmark = () => {
     if (business) {
@@ -172,6 +173,11 @@ const BusinessDetail = () => {
             <h1 className="h3 mb-0">{business.name}</h1>
           </Col>
           <Col xs="auto">
+            {user && user.email === business.email && (
+              <Link to={`/edit-business/${business.id}`}>
+                <Button variant="warning" className="me-2">Edit</Button>
+              </Link>
+            )}
             <Button variant={isFavorite ? "danger" : "outline-danger"} onClick={toggleFavorite} className="me-2">
               <FaHeart /> {isFavorite ? 'Favorited' : 'Favorite'}
             </Button>
@@ -215,8 +221,12 @@ const BusinessDetail = () => {
                   <pre style={{ fontSize: '0.8rem' }}>
                     {JSON.stringify({ 
                       apiUrl: process.env.REACT_APP_API_URL,
-                      businessPhoto: business?.profile_photo,
-                      hasImages: galleryImages.length > 0
+                      businessPhoto: business?.businessPhoto,
+                      profile_photo: business?.profile_photo,
+                      photo: business?.photo,
+                      constructedUrl: getBusinessPhotoUrl(business),
+                      hasImages: galleryImages.length > 0,
+                      firstImageUrl: galleryImages[0]?.url
                     }, null, 2)}
                   </pre>
                 </div>

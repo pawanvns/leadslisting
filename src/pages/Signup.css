@@ -5,7 +5,7 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #008000;
 }
 
 .signup-background {
@@ -25,7 +25,7 @@
 .shape-1 {
   width: 500px;
   height: 500px;
-  background: #FF6B6B;
+  background: #008000;
   top: -100px;
   right: -100px;
 }
@@ -33,7 +33,7 @@
 .shape-2 {
   width: 600px;
   height: 600px;
-  background: #4ECDC4;
+  background: #008000;
   bottom: -150px;
   left: -150px;
 }
@@ -41,7 +41,7 @@
 .shape-3 {
   width: 400px;
   height: 400px;
-  background: #45B7D1;
+  background: #008000;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -95,7 +95,7 @@
 }
 
 .input-group-text svg {
-  color: #667eea;
+  color: #008000;
 }
 
 .form-control {
@@ -133,15 +133,15 @@
 }
 
 .terms-checkbox .form-check-input:checked {
-  background-color: #667eea;
-  border-color: #667eea;
+  background-color: #008000;
+  border-color: #008000;
 }
 
 .signup-button {
   padding: 12px;
   font-size: 1.1rem;
   font-weight: 600;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #008000;
   border: none;
   transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -152,7 +152,7 @@
 }
 
 .signup-button:disabled {
-  background: linear-gradient(135deg, #a4a8ff 0%, #b8a9d9 100%);
+  background: #008000;
 }
 
 .divider {
@@ -214,14 +214,14 @@
 }
 
 .login-link {
-  color: #667eea;
+  color: #008000;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.3s;
 }
 
 .login-link:hover {
-  color: #764ba2;
+  color: #008000;
 }
 
 /* Responsive adjustments */

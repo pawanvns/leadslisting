@@ -6,7 +6,7 @@
 /* Hero Section */
 .hero-section {
     position: relative;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #008000;
     color: white;
     overflow: hidden;
     min-height: 100vh;
@@ -76,8 +76,8 @@
 }
 
 .hero-badge {
-    background: rgba(255, 255, 255, 0.2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: #008000 !important;
+    border: 1px solid #008000;
     backdrop-filter: blur(10px);
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
@@ -92,24 +92,26 @@
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #008000;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+    background-clip: unset;
 }
 
 .highlight {
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #008000;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+    background-clip: unset;
 }
 
 .hero-description {
     font-size: 1.1rem;
     line-height: 1.7;
     margin-bottom: 2rem;
-    color: #e0e7ff;
+    color: #008000;
     max-width: 600px;
 }
 
@@ -130,15 +132,15 @@
 }
 
 .hero-buttons .btn-primary {
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    background: #008000;
     border: none;
-    color: #1f2937;
+    color: white;
 }
 
 .hero-buttons .btn-outline-light {
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
+    border: 2px solid #008000;
+    background: none;
+    color: #008000;
 }
 
 .hero-image-container {
@@ -173,13 +175,14 @@
 /* Statistics Section */
 .stats-section {
     padding: 4rem 0;
-    background: #f8fafc;
+    background: #008000;
 }
 
 .stat-card {
     text-align: center;
     padding: 2rem 1rem;
-    background: white;
+    background: #008000;
+    color: #fff;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
@@ -194,38 +197,40 @@
 .stat-icon {
     font-size: 2.5rem;
     margin-bottom: 1rem;
+    color: #008000;
 }
 
 .stat-number {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1f2937;
+    color: #008000;
     margin-bottom: 0.5rem;
 }
 
 .stat-label {
     font-size: 1rem;
-    color: #6b7280;
+    color: #008000;
     font-weight: 500;
 }
 
 /* Story Section */
 .story-section {
     padding: 5rem 0;
-    background: white;
+    background: #008000;
+    color: #fff;
 }
 
 .section-title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1f2937;
+    color: #008000;
     margin-bottom: 1rem;
 }
 
 .section-description {
     font-size: 1.1rem;
     line-height: 1.7;
-    color: #6b7280;
+    color: #008000;
     margin-bottom: 1.5rem;
 }
 
@@ -249,7 +254,7 @@
 }
 
 .feature-icon {
-    color: #10b981;
+    color: #008000;
     font-size: 1.2rem;
     min-width: 20px;
 }
@@ -272,6 +277,8 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
     overflow: hidden;
+    background: #008000;
+    color: #fff;
 }
 
 .mission-card:hover,
@@ -300,6 +307,8 @@
     justify-content: center;
     font-size: 1.5rem;
     margin-bottom: 1rem;
+    background: #008000;
+    color: #fff;
 }
 
 .mission-card h4,
@@ -319,13 +328,14 @@
 /* Values Section */
 .values-section {
     padding: 5rem 0;
-    background: #f8fafc;
+    background: #008000;
 }
 
 .value-card {
     text-align: center;
     padding: 2.5rem 1.5rem;
-    background: white;
+    background: #008000;
+    color: #fff;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
@@ -348,17 +358,19 @@
     font-size: 2rem;
     color: white;
     margin: 0 auto 1.5rem;
+    background: #008000;
+    color: #fff;
 }
 
 .value-card h4 {
     font-size: 1.3rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #008000;
     margin-bottom: 1rem;
 }
 
 .value-card p {
-    color: #6b7280;
+    color: #008000;
     line-height: 1.6;
     margin: 0;
 }
@@ -366,7 +378,7 @@
 /* Timeline Section */
 .timeline-section {
     padding: 5rem 0;
-    background: white;
+    background: #008000;
 }
 
 .timeline {
@@ -385,6 +397,7 @@
     height: 100%;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     transform: translateX(-50%);
+    background: #008000;
 }
 
 .timeline-item {
@@ -401,12 +414,13 @@
 }
 
 .timeline-content {
-    background: white;
+    background: #008000;
     padding: 2rem;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     position: relative;
     transition: all 0.3s ease;
+    color: #fff;
 }
 
 .timeline-content:hover {
@@ -429,24 +443,26 @@
     color: white;
     font-size: 1.2rem;
     z-index: 2;
+    background: #008000;
+    color: #fff;
 }
 
 .timeline-year {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #667eea;
+    color: #008000;
     margin-bottom: 0.5rem;
 }
 
 .timeline-content h4 {
     font-size: 1.3rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #008000;
     margin-bottom: 0.75rem;
 }
 
 .timeline-content p {
-    color: #6b7280;
+    color: #008000;
     line-height: 1.6;
     margin: 0;
 }
@@ -454,16 +470,17 @@
 /* Team Section */
 .team-section {
     padding: 5rem 0;
-    background: #f8fafc;
+    background: #008000;
 }
 
 .team-card {
-    background: white;
+    background: #008000;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
     height: 100%;
+    color: #fff;
 }
 
 .team-card:hover {
@@ -500,6 +517,7 @@
     gap: 1rem;
     opacity: 0;
     transition: all 0.3s ease;
+    background: #008000;
 }
 
 .team-card:hover .team-social {
@@ -514,7 +532,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #667eea;
+    color: #008000;
     text-decoration: none;
     transition: all 0.3s ease;
 }
@@ -532,18 +550,18 @@
 .team-info h4 {
     font-size: 1.3rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #008000;
     margin-bottom: 0.5rem;
 }
 
 .team-role {
-    color: #667eea;
+    color: #008000;
     font-weight: 500;
     margin-bottom: 1rem;
 }
 
 .team-bio {
-    color: #6b7280;
+    color: #008000;
     font-size: 0.9rem;
     line-height: 1.6;
     margin-bottom: 1rem;
@@ -586,7 +604,7 @@
 }
 
 .quote-icon {
-    color: #667eea;
+    color: #008000;
     font-size: 2rem;
     margin-bottom: 1rem;
 }
@@ -594,7 +612,7 @@
 .testimonial-content p {
     font-size: 1rem;
     line-height: 1.7;
-    color: #374151;
+    color: #008000;
     font-style: italic;
     margin: 0;
 }
@@ -615,12 +633,12 @@
 .testimonial-author h5 {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #008000;
     margin: 0 0 0.25rem 0;
 }
 
 .testimonial-author p {
-    color: #6b7280;
+    color: #008000;
     font-size: 0.9rem;
     margin: 0 0 0.5rem 0;
 }
@@ -638,8 +656,8 @@
 /* CTA Section */
 .cta-section {
     padding: 5rem 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: #008000;
+    color: #fff;
     text-align: center;
 }
 
@@ -647,13 +665,14 @@
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 1rem;
+    color: #008000;
 }
 
 .cta-section p {
     font-size: 1.1rem;
     line-height: 1.7;
     margin-bottom: 2rem;
-    color: #e0e7ff;
+    color: #008000;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
@@ -674,15 +693,15 @@
 }
 
 .cta-buttons .btn-primary {
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    background: #008000;
     border: none;
-    color: #1f2937;
+    color: #fff;
 }
 
 .cta-buttons .btn-outline-light {
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
+    border: 2px solid #008000;
+    background: none;
+    color: #008000;
 }
 
 /* Responsive Design */

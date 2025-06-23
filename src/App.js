@@ -11,7 +11,7 @@ const App = () => {
         <ErrorBoundary>
             <div className="App d-flex flex-column min-vh-100">
                 <Header /> {/* Display the Header on all pages */}
-                <main className="flex-grow-1">
+                <main className="flex-grow-1 main-content-offset">
                     <ErrorBoundary>
                         <AppRoutes /> {/* Use AppRoutes for routing */}
                     </ErrorBoundary>

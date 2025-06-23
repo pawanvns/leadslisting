@@ -1,7 +1,7 @@
 /* Footer Styles */
 .footer {
     position: relative;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+    background: #008000;
     color: #ffffff;
     overflow: hidden;
 }
@@ -40,7 +40,7 @@
 .logo-icon {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #008000;
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -56,10 +56,11 @@
     margin: 0;
     font-size: 1.8rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #008000;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+    background-clip: unset;
 }
 
 /* Footer Description */

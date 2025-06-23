@@ -5,10 +5,12 @@ import { FaBars } from 'react-icons/fa';
 import { businessApi } from '../services/api';
 import { ROUTES, MESSAGES } from '../constants/Constants';
 import { validateForm, businessValidationSchema } from '../utils/validation';
+import { useAuth } from '../context/AuthContext';
 
 const EditBusiness = () => {
   const navigate = useNavigate();
   const { id } = useParams();
+  const { user, loading: authLoading } = useAuth();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -31,6 +33,13 @@ const EditBusiness = () => {
       navigate('/');
     }
   }, [id, navigate]);
+
+  // Redirect if not authenticated
+  useEffect(() => {
+    if (!authLoading && !user) {
+      navigate('/login');
+    }
+  }, [user, authLoading, navigate]);
 
   // Fetch business details using the ID
   useEffect(() => {
@@ -86,6 +95,15 @@ const EditBusiness = () => {
       setLoading(false);
     }
   };
+
+  // Only allow owner to edit
+  if (!authLoading && user && formData.email && user.email !== formData.email) {
+    return (
+      <Container className="mt-4">
+        <Alert variant="danger">You are not authorized to edit this business.</Alert>
+      </Container>
+    );
+  }
 
   if (loading && !formData.id) {
     return (

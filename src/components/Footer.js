@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Container, Row, Col, Form, Button, InputGroup } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { 
-    FaFacebook, 
-    FaTwitter, 
-    FaInstagram, 
-    FaLinkedin, 
+import {
+    FaFacebook,
+    FaTwitter,
+    FaInstagram,
+    FaLinkedin,
     FaYoutube,
     FaPhone,
     FaEnvelope,
@@ -16,11 +16,7 @@ import {
     FaShieldAlt,
     FaUsers,
     FaGlobe,
-    FaMobileAlt,
-    FaDesktop,
-    FaSearch,
     FaStar,
-    FaAward,
     FaRocket
 } from 'react-icons/fa';
 import { motion } from 'framer-motion';

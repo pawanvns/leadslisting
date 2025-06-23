@@ -13,7 +13,8 @@ export const API = {
         REGISTER: '/register.php',
         LOGOUT: '/logout.php',
         CONTACT: '/send_email.php',
-        UPLOAD: '/upload.php'
+        UPLOAD: '/upload.php',
+        GOOGLE_AUTH: '/auth/google'
     }
 };
 
@@ -23,6 +24,7 @@ export const ROUTES = {
     LOGIN: '/login',
     SIGNUP: '/signup',
     DASHBOARD: '/dashboard',
+    PROFILE: '/profile',
     ABOUT: '/about',
     CONTACT: '/contact',
     BUSINESS: {
@@ -77,13 +79,13 @@ export const VALIDATION = {
 // Theme constants
 export const THEME = {
     COLORS: {
-        PRIMARY: '#007bff',
-        SECONDARY: '#6c757d',
-        SUCCESS: '#28a745',
-        DANGER: '#dc3545',
-        WARNING: '#ffc107',
-        INFO: '#17a2b8',
-        LIGHT: '#f8f9fa',
-        DARK: '#343a40'
+        PRIMARY: '#008000',
+        SECONDARY: '#008000',
+        SUCCESS: '#008000',
+        DANGER: '#008000',
+        WARNING: '#008000',
+        INFO: '#008000',
+        LIGHT: '#008000',
+        DARK: '#008000'
     }
 };

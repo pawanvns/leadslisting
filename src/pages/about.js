@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Card, Badge, Button } from 'react-bootstrap';
+import React from 'react';
+import { Container, Row, Col, Card, Badge } from 'react-bootstrap';
 import { 
     FaUsers, 
     FaGlobe, 
@@ -11,9 +11,6 @@ import {
     FaLightbulb,
     FaHandshake,
     FaChartLine,
-    FaMapMarkerAlt,
-    FaPhone,
-    FaEnvelope,
     FaLinkedin,
     FaTwitter,
     FaGithub,
@@ -21,18 +18,12 @@ import {
     FaPlay,
     FaQuoteLeft,
     FaCheckCircle,
-    FaCalendarAlt,
-    FaTrophy,
-    FaUserTie,
-    FaUserGraduate,
-    FaUserCog
+    FaTrophy
 } from 'react-icons/fa';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import './About.css';
 
 const About = () => {
-    const [activeTab, setActiveTab] = useState('story');
-    const [isVideoPlaying, setIsVideoPlaying] = useState(false);
     const { scrollYProgress } = useScroll();
     const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
@@ -205,7 +196,6 @@ const About = () => {
                                         className="btn btn-outline-light btn-lg"
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        onClick={() => setIsVideoPlaying(true)}
                                     >
                                         <FaPlay /> Watch Video
                                     </motion.button>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Navbar, Nav, Container, Button, Dropdown, Badge } from 'react-bootstrap';
+import { Nav, Container, Button, Dropdown, Badge } from 'react-bootstrap';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     FaHome, 
@@ -172,7 +172,7 @@ const Header = () => {
                                             <FaUser className="dropdown-icon" />
                                             Dashboard
                                         </Dropdown.Item>
-                                        <Dropdown.Item as={Link} to="/profile">
+                                        <Dropdown.Item as={Link} to={ROUTES.PROFILE}>
                                             <FaUser className="dropdown-icon" />
                                             Profile
                                         </Dropdown.Item>
@@ -264,6 +264,10 @@ const Header = () => {
                                     <Link to={ROUTES.DASHBOARD} className="mobile-nav-link">
                                         <FaUser />
                                         <span>Dashboard</span>
+                                    </Link>
+                                    <Link to={ROUTES.PROFILE} className="mobile-nav-link">
+                                        <FaUser />
+                                        <span>Profile</span>
                                     </Link>
                                     <button onClick={handleLogout} className="mobile-nav-link logout-btn">
                                         <FaSignOutAlt />
