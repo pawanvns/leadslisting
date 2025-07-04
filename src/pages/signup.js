@@ -246,7 +246,7 @@ const Signup = () => {
                   />
                 </div>
                 {formData.confirmPassword && (
-                  <small className={`mt-1 ${formData.password === formData.confirmPassword ? 'text-success' : 'text-danger'}`}>
+                  <small className={`mt-1 ${formData.password === formData.confirmPassword ? 'text-info' : 'text-danger'}`}>
                     {formData.password === formData.confirmPassword ? 'Passwords match' : 'Passwords do not match'}
                   </small>
                 )}
@@ -274,7 +274,7 @@ const Signup = () => {
                 <Button
                   variant="primary"
                   type="submit"
-                  className="w-100 signup-button"
+                  className="w-100 signup-button text-white"
                   disabled={isLoading}
                 >
                   {isLoading ? 'Creating Account...' : 'Create Account'}

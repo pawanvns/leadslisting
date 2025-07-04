@@ -6,7 +6,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #008000;
+  
 }
 
 code {
@@ -37,7 +37,7 @@ code {
 
 /* Button styles */
 .btn {
-  background-color: #008000;
+  background-color: #0d5097;
   color: #fff;
   transition: all 0.3s ease;
 }

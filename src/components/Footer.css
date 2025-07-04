@@ -1,7 +1,7 @@
 /* Footer Styles */
 .footer {
     position: relative;
-    background: #008000;
+    background: #0d5097;
     color: #ffffff;
     overflow: hidden;
 }
@@ -56,7 +56,7 @@
     margin: 0;
     font-size: 1.8rem;
     font-weight: 700;
-    color: #008000;
+    color: #ffffff;
     background: none;
     -webkit-background-clip: unset;
     -webkit-text-fill-color: unset;

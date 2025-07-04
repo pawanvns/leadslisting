@@ -170,5 +170,24 @@ background-color: #008000; /* replace with your desired color */
   }
 }
 
+/* Brand color overrides */
+.btn-primary, .bg-primary, .badge-primary, .text-primary, .btn-info, .bg-info, .badge-info, .text-info, .btn-success, .bg-success, .badge-success, .text-success {
+  background-color: #0d5097 !important;
+  border-color: #0d5097 !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover, .btn-info:hover, .btn-success:hover {
+  background-color: #09396a !important;
+  border-color: #09396a !important;
+}
+
+a, a.text-primary, a.text-info, a.text-success {
+  color: #0d5097 !important;
+}
+
+a:hover, a.text-primary:hover, a.text-info:hover, a.text-success:hover {
+  color: #09396a !important;
+}
 
   

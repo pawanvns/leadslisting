@@ -198,7 +198,7 @@ const BusinessDetail = () => {
                   <h2 className="h4 mb-0">
                     {business.name}
                     {business.verified && (
-                      <Badge bg="success" className="ms-2">✔ Verified</Badge>
+                      <Badge bg="info" className="ms-2">✔ Verified</Badge>
                     )}
                   </h2>
                   <div className="text-muted">

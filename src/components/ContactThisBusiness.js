@@ -52,7 +52,7 @@ const ContactThisBusiness = () => {
       )}
       
       {success && (
-        <Alert variant="success" onClose={() => setSuccess(false)} dismissible>
+        <Alert variant="info" onClose={() => setSuccess(false)} dismissible>
           Your message has been sent successfully!
         </Alert>
       )}
@@ -98,7 +98,7 @@ const ContactThisBusiness = () => {
           />
         </Form.Group>
 
-        <Button type="submit" disabled={loading}>
+        <Button variant="primary" className="text-white" type="submit" disabled={loading}>
           {loading ? (
             <>
               <Spinner

@@ -10,7 +10,7 @@ import BusinessDetail from '../pages/BusinessDetail';
 import ViewBusiness from '../pages/ViewBusiness';
 import Dashboard from '../pages/Dashboard';
 import Profile from '../pages/Profile';
-import Login from '../pages/Login';
+import Login from '../pages/login';
 
 // Component to handle client-side routing redirects
 const RouteHandler = () => {

@@ -61,7 +61,7 @@ const LeaveReview = ({ business_id, reviews, setReviews }) => {
       <h3>Leave a Review</h3>
       
       {error && <Alert variant="danger">{error}</Alert>}
-      {success && <Alert variant="success">Review submitted successfully!</Alert>}
+      {success && <Alert variant="info">Review submitted successfully!</Alert>}
       
       <Form onSubmit={handleSubmit}>
         <Form.Group className="mb-3">
@@ -92,7 +92,7 @@ const LeaveReview = ({ business_id, reviews, setReviews }) => {
           />
         </Form.Group>
 
-        <Button type="submit" disabled={loading}>
+        <Button variant="primary" className="text-white" type="submit" disabled={loading}>
           {loading ? (
             <>
               <Spinner

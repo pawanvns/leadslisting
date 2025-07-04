@@ -46,7 +46,7 @@
 .logo-text {
   font-size: 2rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0d5097;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -109,7 +109,7 @@
 }
 
 .search-button {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0d5097;
   border: none;
   padding: 12px 20px;
   color: white;
@@ -119,7 +119,7 @@
 }
 
 .search-button:hover {
-  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+  background: #0d5097;
   transform: translateX(2px);
 }
 
@@ -170,7 +170,7 @@
   transform: translateX(-50%);
   width: 20px;
   height: 3px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0d5097;
   border-radius: 2px;
 }
 
@@ -296,27 +296,27 @@
 }
 
 .login-btn {
-  color: #fff;
-  background: #008000;
-  border: 2px solid #008000;
+  color: #fff !important;
+  background: #0d5097;
+  border: 2px solid #0d5097;
 }
 
 .login-btn:hover {
-  background: #008000;
-  border-color: #008000;
-  color: #008000;
+  background: #0d5097;
+  border-color: #0d5097;
+  color: #ffffff !important;
 }
 
 .signup-btn {
-  color: white;
-  background: #008000;
-  border: 2px solid #008000;
+  color: white !important;
+  background: #0d5097;
+  border: 2px solid #0d5097;
 }
 
 .signup-btn:hover {
-  background: #008000;
-  color: white;
-  box-shadow: 0 5px 15px #008000;
+  background: #0d5097;
+  color: white !important;
+  box-shadow: 0 5px 15px #0d5097;
 }
 
 /* Mobile Menu Toggle */

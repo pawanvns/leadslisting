@@ -265,7 +265,7 @@ const Profile = () => {
                 </Button>
               ) : (
                 <div className="edit-actions">
-                  <Button variant="success" onClick={handleSave} disabled={isLoading}>
+                  <Button variant="primary" className="text-white" onClick={handleSave} disabled={isLoading}>
                     <FaSave className="me-2" />
                     {isLoading ? 'Saving...' : 'Save Changes'}
                   </Button>
@@ -286,7 +286,7 @@ const Profile = () => {
           </Alert>
         )}
         {success && (
-          <Alert variant="success" dismissible onClose={() => setSuccess('')}>
+          <Alert variant="info" dismissible onClose={() => setSuccess('')}>
             {success}
           </Alert>
         )}
@@ -625,15 +625,15 @@ const Profile = () => {
                 <Card.Body>
                   <h5>Quick Actions</h5>
                   <div className="quick-actions">
-                    <Button variant="outline-primary" className="w-100 mb-2">
+                    <Button variant="primary" className="w-100 mb-2 text-white">
                       <FaBuilding className="me-2" />
                       List a Business
                     </Button>
-                    <Button variant="outline-success" className="w-100 mb-2">
+                    <Button variant="primary" className="w-100 mb-2 text-white">
                       <FaStar className="me-2" />
                       Write a Review
                     </Button>
-                    <Button variant="outline-info" className="w-100 mb-2">
+                    <Button variant="primary" className="w-100 mb-2 text-white">
                       <FaHeart className="me-2" />
                       View Favorites
                     </Button>

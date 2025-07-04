@@ -79,12 +79,12 @@ export const VALIDATION = {
 // Theme constants
 export const THEME = {
     COLORS: {
-        PRIMARY: '#008000',
+        PRIMARY: '#0d5097',
         SECONDARY: '#008000',
-        SUCCESS: '#008000',
+        SUCCESS: '#0d5097',
         DANGER: '#008000',
         WARNING: '#008000',
-        INFO: '#008000',
+        INFO: '#0d5097',
         LIGHT: '#008000',
         DARK: '#008000'
     }

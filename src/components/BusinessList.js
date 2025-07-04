@@ -186,15 +186,17 @@ const BusinessList = () => {
                                         </small>
                                         <div className="d-flex gap-2">
                                             <Button 
-                                                variant="outline-primary" 
+                                                variant="primary" 
                                                 size="sm"
+                                                className="text-white"
                                                 onClick={() => handleViewBusiness(business.id)}
                                             >
                                                 View Details
                                             </Button>
                                             <Button 
-                                                variant="outline-success" 
+                                                variant="primary" 
                                                 size="sm"
+                                                className="text-white"
                                                 onClick={() => handleWhatsAppClick(business)}
                                                 title="Contact via WhatsApp"
                                             >

@@ -183,7 +183,7 @@ const Contact = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                 >
-                  <Alert variant="success">
+                  <Alert variant="info">
                     <FaPaperPlane className="me-2" />
                     Thank you! Your message has been sent successfully. We'll get back to you soon.
                   </Alert>
@@ -291,7 +291,7 @@ const Contact = () => {
                   <Button
                     variant="primary"
                     type="submit"
-                    className="w-100 contact-button"
+                    className="w-100 contact-button text-white"
                     disabled={isLoading}
                   >
                     {isLoading ? (
