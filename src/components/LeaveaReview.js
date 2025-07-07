@@ -14,7 +14,7 @@ const LeaveReview = ({ business_id, reviews, setReviews }) => {
       try {
         setLoading(true);
         const data = await reviewsApi.getByBusinessId(business_id);
-        setReviews(data);
+        setReviews(data.reviews);
       } catch (err) {
         console.error('Error fetching reviews:', err);
         setError(err.message);
@@ -38,7 +38,7 @@ const LeaveReview = ({ business_id, reviews, setReviews }) => {
       const reviewData = {
         business_id,
         rating,
-        review_text: review
+        text: review
       };
 
       await reviewsApi.submit(reviewData);
@@ -48,7 +48,7 @@ const LeaveReview = ({ business_id, reviews, setReviews }) => {
 
       // Refresh reviews after submission
       const updatedReviews = await reviewsApi.getByBusinessId(business_id);
-      setReviews(updatedReviews);
+      setReviews(updatedReviews.reviews);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -110,27 +110,6 @@ const LeaveReview = ({ business_id, reviews, setReviews }) => {
           )}
         </Button>
       </Form>
-
-      {reviews && reviews.length > 0 && (
-        <div className="mt-4">
-          <h4>Recent Reviews</h4>
-          {reviews.map((review, index) => (
-            <div key={index} className="card mb-3">
-              <div className="card-body">
-                <div className="d-flex justify-content-between">
-                  <div className="star-rating">
-                    {'⭐'.repeat(review.rating)}
-                  </div>
-                  <small className="text-muted">
-                    {new Date(review.created_at).toLocaleDateString()}
-                  </small>
-                </div>
-                <p className="card-text mt-2">{review.review_text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 };

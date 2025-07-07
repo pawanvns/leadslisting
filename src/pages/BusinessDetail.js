@@ -264,7 +264,7 @@ const BusinessDetail = () => {
                     </Col>
                   </Row>
                 </Tab>
-                <Tab eventKey="reviews" title={`Reviews (${ratingStats.total})`}>
+                <Tab eventKey="reviews" title={`Reviews (${reviews.length})`}>
                   {/* Replace the old rating distribution with new component */}
                   <RatingDistribution 
                     distribution={ratingStats.distribution}
@@ -276,6 +276,27 @@ const BusinessDetail = () => {
                     reviews={reviews}
                     setReviews={setReviews}
                   />
+                  {/* Show list of reviews */}
+                  {reviews && reviews.length > 0 && (
+                    <div className="mt-4">
+                      <h4>Recent Reviews</h4>
+                      {reviews.map((review, index) => (
+                        <div key={index} className="card mb-3">
+                          <div className="card-body">
+                            <div className="d-flex justify-content-between">
+                              <div className="star-rating">
+                                {'⭐'.repeat(review.rating)}
+                              </div>
+                              <small className="text-muted">
+                                {review.date ? new Date(review.date).toLocaleDateString() : ''}
+                              </small>
+                            </div>
+                            <p className="card-text mt-2">{review.text}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </Tab>
                 <Tab eventKey="location" title="Location">
                   <Location />
