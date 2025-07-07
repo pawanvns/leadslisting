@@ -23,7 +23,7 @@ import { toast } from 'react-toastify';
 import './Header.css';
 
 const Header = () => {
-    const { isAuthenticated, logout, user } = useAuth();
+    const { isAuthenticated, logout, user, login } = useAuth();
     const location = useLocation();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

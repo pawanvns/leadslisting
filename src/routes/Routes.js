@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import BusinessList from '../components/BusinessList';
 import AddBusiness from '../components/AddBusiness';
@@ -11,6 +11,7 @@ import ViewBusiness from '../pages/ViewBusiness';
 import Dashboard from '../pages/Dashboard';
 import Profile from '../pages/Profile';
 import Login from '../pages/login';
+import { Form } from 'react-bootstrap';
 
 // Component to handle client-side routing redirects
 const RouteHandler = () => {
@@ -50,6 +51,22 @@ const NotFound = () => {
 };
 
 const AppRoutes = () => {
+    const [formData, setFormData] = useState({
+        name: '',
+        description: '',
+        address: '',
+        city: '',
+        state: '',
+        country: '',
+        zip_code: '',
+        phone: '',
+        email: '',
+        website: '',
+        category: '',
+        profile_photo: ''
+    });
+    const [profilePhoto, setProfilePhoto] = useState(null);
+
     return (
         <>
             <RouteHandler />

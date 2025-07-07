@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Form, Button, Container, Alert } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { businessApi } from '../services/api';
@@ -6,6 +6,7 @@ import { ROUTES, MESSAGES } from '../constants/Constants';
 import { validateForm, businessValidationSchema } from '../utils/validation';
 import Sidebar from './Sidebar'; // Import the reusable Sidebar component
 import { Row, Col } from 'react-bootstrap';
+import { useAuth } from '../context/AuthContext';
 
 
 const AddBusiness = () => {
@@ -15,20 +16,30 @@ const AddBusiness = () => {
         description: '',
         address: '',
         city: '',
+        state: '',
+        country: '',
+        zip_code: '',
         phone: '',
         email: '',
+        website: '',
         category: ''
     });
+    const [profilePhoto, setProfilePhoto] = useState(null);
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const { isAuthenticated, logout, user, setUser } = useAuth();
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prevState => ({
-            ...prevState,
-            [name]: value
-        }));
+        const { name, value, type, files } = e.target;
+        if (type === 'file') {
+            setProfilePhoto(files[0]);
+        } else {
+            setFormData(prevState => ({
+                ...prevState,
+                [name]: value
+            }));
+        }
         // Clear error for this field when user starts typing
         if (errors[name]) {
             setErrors(prev => ({ ...prev, [name]: '' }));
@@ -49,7 +60,25 @@ const AddBusiness = () => {
         setError(null);
 
         try {
-            await businessApi.create(formData);
+            const formDataToSend = new FormData();
+            Object.entries(formData).forEach(([key, value]) => {
+                formDataToSend.append(key, value);
+            });
+            if (profilePhoto) {
+                formDataToSend.append('profile_photo', profilePhoto);
+            } else {
+                formDataToSend.append('profile_photo', '');
+            }
+
+            const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/addBusiness.php', {
+                method: 'POST',
+                body: formDataToSend
+            });
+
+            if (!response.ok) {
+                throw new Error('Error creating business');
+            }
+
             navigate(ROUTES.BUSINESS.LIST);
         } catch (err) {
             setError(err.message || MESSAGES.ERROR.GENERAL);
@@ -135,6 +164,62 @@ const AddBusiness = () => {
                         </Form.Group>
 
                         <Form.Group className="mb-3">
+                            <Form.Label>State</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="state"
+                                value={formData.state}
+                                onChange={handleChange}
+                                isInvalid={!!errors.state}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.state}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Country</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="country"
+                                value={formData.country}
+                                onChange={handleChange}
+                                isInvalid={!!errors.country}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.country}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Zip Code</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="zip_code"
+                                value={formData.zip_code}
+                                onChange={handleChange}
+                                isInvalid={!!errors.zip_code}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.zip_code}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Website</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="website"
+                                value={formData.website}
+                                onChange={handleChange}
+                                isInvalid={!!errors.website}
+                            />
+                            <Form.Control.Feedback type="invalid">
+                                {errors.website}
+                            </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
                             <Form.Label>Phone</Form.Label>
                             <Form.Control
                                 type="tel"
@@ -174,6 +259,16 @@ const AddBusiness = () => {
                             <Form.Control.Feedback type="invalid">
                                 {errors.category}
                             </Form.Control.Feedback>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label>Profile Photo</Form.Label>
+                            <Form.Control
+                                type="file"
+                                name="profile_photo"
+                                accept="image/*"
+                                onChange={handleChange}
+                            />
                         </Form.Group>
 
                         <Button 

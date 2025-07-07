@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Container, Form, Button, Alert } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { FaUser, FaEnvelope, FaLock, FaGoogle, FaFacebook, FaLinkedin } from 'react-icons/fa';
+import { Link, useNavigate } from 'react-router-dom';
+import { FaUser, FaEnvelope, FaLock } from 'react-icons/fa';
 import './Signup.css';
+import { ROUTES } from '../constants/Constants';
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +16,8 @@ const Signup = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState(0);
+  const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -54,9 +57,21 @@ const Signup = () => {
     }
 
     try {
-      // Add your signup logic here
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulated API call
-      console.log('Signup attempt with:', formData);
+      const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/signup.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+          password: formData.password
+        })
+      });
+      const data = await response.json();
+      if (!data.success) {
+        setError(data.message || 'Registration failed. Please try again.');
+      } else {
+        navigate(ROUTES.DASHBOARD);
+      }
     } catch (err) {
       setError('Registration failed. Please try again.');
     } finally {
@@ -143,6 +158,14 @@ const Signup = () => {
                 animate={{ opacity: 1, y: 0 }}
               >
                 <Alert variant="danger">{error}</Alert>
+              </motion.div>
+            )}
+            {success && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <Alert variant="success">You are registered!</Alert>
               </motion.div>
             )}
 
@@ -281,28 +304,6 @@ const Signup = () => {
                 </Button>
               </motion.div>
             </Form>
-
-            <motion.div
-              className="social-signup"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.9 }}
-            >
-              <div className="divider">
-                <span>Or sign up with</span>
-              </div>
-              <div className="social-buttons">
-                <Button variant="outline-danger" className="social-button">
-                  <FaGoogle /> Google
-                </Button>
-                <Button variant="outline-primary" className="social-button">
-                  <FaFacebook /> Facebook
-                </Button>
-                <Button variant="outline-info" className="social-button">
-                  <FaLinkedin /> LinkedIn
-                </Button>
-              </div>
-            </motion.div>
 
             <motion.p
               className="login-text"

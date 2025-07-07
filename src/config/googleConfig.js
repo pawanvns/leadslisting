@@ -2,31 +2,7 @@
 // IMPORTANT: You need to set up your own Google OAuth credentials
 // Follow the instructions below to get your Client ID
 
-export const GOOGLE_CONFIG = {
-  // Replace this with your actual Google Client ID from Google Cloud Console
-  CLIENT_ID: '497787448558-q2i2p8vqf63pmegovmoglntcp573grni.apps.googleusercontent.com',
-  
-  // Production Client ID (if different)
-  PRODUCTION_CLIENT_ID: '497787448558-q2i2p8vqf63pmegovmoglntcp573grni.apps.googleusercontent.com',
-  
-  // Scopes for Google Sign-In
-  SCOPES: [
-    'openid',
-    'profile',
-    'email'
-  ],
-  
-  // Redirect URI (optional, for server-side auth)
-  REDIRECT_URI: window.location.origin + '/auth/google/callback'
-};
-
-// Helper function to get the appropriate client ID based on environment
-export const getGoogleClientId = () => {
-  if (process.env.NODE_ENV === 'production') {
-    return GOOGLE_CONFIG.PRODUCTION_CLIENT_ID || GOOGLE_CONFIG.CLIENT_ID;
-  }
-  return GOOGLE_CONFIG.CLIENT_ID;
-};
+// (Remove all code in this file)
 
 /*
 === GOOGLE OAUTH SETUP INSTRUCTIONS ===

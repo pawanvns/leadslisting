@@ -215,7 +215,7 @@ const BusinessDetail = () => {
               </Row>
 
               {/* Add debug information */}
-              {process.env.NODE_ENV === 'development' && (
+              {/* {process.env.NODE_ENV === 'development' && (
                 <div className="mb-3 p-2 bg-light">
                   <small>Debug Info:</small>
                   <pre style={{ fontSize: '0.8rem' }}>
@@ -230,7 +230,7 @@ const BusinessDetail = () => {
                     }, null, 2)}
                   </pre>
                 </div>
-              )}
+              )} */}
 
               <ImageGallery images={galleryImages} />
 

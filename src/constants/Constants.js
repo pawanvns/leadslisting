@@ -14,7 +14,6 @@ export const API = {
         LOGOUT: '/logout.php',
         CONTACT: '/send_email.php',
         UPLOAD: '/upload.php',
-        GOOGLE_AUTH: '/auth/google'
     }
 };
 

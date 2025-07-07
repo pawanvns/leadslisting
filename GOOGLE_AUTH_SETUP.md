@@ -57,7 +57,7 @@ After creating the OAuth 2.0 Client ID, you'll see a popup with your credentials
 
 ```javascript
 export const GOOGLE_CONFIG = {
-  CLIENT_ID: '899176129748-88p3tsaaldtajgle72ksfkvap0e7fa5q.apps.googleusercontent.com', // Your actual Client ID
+  CLIENT_ID: '497787448558-q2i2p8vqf63pmegovmoglntcp573grni.apps.googleusercontent.com', // Your actual Client ID
   // ... rest of the config
 };
 ```
@@ -143,3 +143,7 @@ If you encounter issues:
 2. Verify your Google Cloud Console configuration
 3. Test with a different browser
 4. Check the Google Identity Services documentation 
+
+if (!class_exists('Google_Client')) {
+    die('Google_Client class not found. Check autoload path or run composer install.');
+} 

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Container, Card, Button, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { FaUser, FaSignOutAlt, FaGoogle } from 'react-icons/fa';
+import { FaUser, FaSignOutAlt } from 'react-icons/fa';
 
 const Dashboard = () => {
   const [user, setUser] = useState(null);
@@ -22,12 +22,6 @@ const Dashboard = () => {
   const handleSignOut = () => {
     // Clear user data
     localStorage.removeItem('user');
-    
-    // Sign out from Google if user signed in with Google
-    if (user?.provider === 'google') {
-      // You can add Google sign-out logic here if needed
-      console.log('Signing out from Google...');
-    }
     
     // Redirect to login
     navigate('/login');
@@ -89,11 +83,7 @@ const Dashboard = () => {
                       Welcome, {user.name || user.email}!
                     </h2>
                     <p className="text-muted mb-0">
-                      Signed in with {user.provider === 'google' ? (
-                        <span><FaGoogle className="me-1" />Google</span>
-                      ) : (
-                        'Email'
-                      )}
+                      Signed in with {user.provider}
                     </p>
                   </div>
 
