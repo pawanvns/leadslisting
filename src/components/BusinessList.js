@@ -6,7 +6,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { businessApi } from '../services/api';
 import { ROUTES, MESSAGES } from '../constants/Constants';
 import { useAuth } from '../context/AuthContext';
-import { getImageUrl } from '../utils/imageUtils';
+import { getImageUrl } from '../constants/Constants';
 
 const BusinessList = () => {
     const navigate = useNavigate();
@@ -166,10 +166,10 @@ const BusinessList = () => {
                     {filteredBusinesses.map(business => (
                         <Col key={business.id} md={6} lg={4} className="mb-4">
                             <Card>
-                                {business.photo && (
+                                {(business.profile_photo || business.photo) && (
                                     <Card.Img 
                                         variant="top" 
-                                        src={getImageUrl(business.photo)}
+                                        src={getImageUrl(business.profile_photo || business.photo)}
                                         alt={business.name}
                                         style={{ height: '200px', objectFit: 'cover' }}
                                     />

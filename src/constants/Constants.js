@@ -87,3 +87,10 @@ export const THEME = {
         DARK: '#008000'
     }
 };
+
+export function getImageUrl(photo) {
+  if (!photo) return '/assets/images/default.jpg'; // fallback image
+  if (photo.startsWith('http')) return photo; // absolute URL
+  if (photo.startsWith('uploads/')) return `https://blistbackend.aihelth.com/blistserver/api/${photo}`; // backend uploads
+  return `/assets/images/${photo}`; // local image
+}

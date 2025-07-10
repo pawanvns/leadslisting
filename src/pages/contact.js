@@ -45,7 +45,7 @@ const Contact = () => {
     {
       icon: <FaEnvelope />,
       title: 'Email Us',
-      details: 'info@blist.com',
+      details: 'pawanindia6@gmail.com',
       subtitle: 'We\'ll respond within 24 hours'
     },
     {
