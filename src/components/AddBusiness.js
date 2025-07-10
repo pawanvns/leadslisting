@@ -90,13 +90,8 @@ const AddBusiness = () => {
     return (
         <Container fluid>
             <Row>
-                {/* Sidebar */}
-                <Col md={2} className="p-0">
-                    <Sidebar collapsed={false} /> {/* Use the reusable Sidebar component */}
-                </Col>
-
-                {/* Main Content */}
-                <Col md={10} className="p-4">
+                {/* Main Content Only - Sidebar removed */}
+                <Col md={{ span: 8, offset: 2 }} className="p-4">
                     <h2 className="mb-4">Add New Business</h2>
 
                     {error && (

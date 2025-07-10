@@ -23,7 +23,6 @@ export const ROUTES = {
     LOGIN: '/login',
     SIGNUP: '/signup',
     DASHBOARD: '/dashboard',
-    PROFILE: '/profile',
     ABOUT: '/about',
     CONTACT: '/contact',
     BUSINESS: {

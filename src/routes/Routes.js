@@ -9,7 +9,6 @@ import SignUp from '../pages/signup';
 import BusinessDetail from '../pages/BusinessDetail';
 import ViewBusiness from '../pages/ViewBusiness';
 import Dashboard from '../pages/Dashboard';
-import Profile from '../pages/Profile';
 import Login from '../pages/login';
 import { Form } from 'react-bootstrap';
 
@@ -76,7 +75,6 @@ const AppRoutes = () => {
                 <Route path="/edit-business/:id" element={<EditBusiness />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/profile" element={<Profile />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/signup" element={<SignUp />} />
                 <Route path="/business/:id" element={<BusinessDetail />} />

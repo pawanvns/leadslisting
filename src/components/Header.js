@@ -172,10 +172,6 @@ const Header = () => {
                                             <FaUser className="dropdown-icon" />
                                             Dashboard
                                         </Dropdown.Item>
-                                        <Dropdown.Item as={Link} to={ROUTES.PROFILE}>
-                                            <FaUser className="dropdown-icon" />
-                                            Profile
-                                        </Dropdown.Item>
                                         <Dropdown.Divider />
                                         <Dropdown.Item onClick={handleLogout}>
                                             <FaSignOutAlt className="dropdown-icon" />
@@ -264,10 +260,6 @@ const Header = () => {
                                     <Link to={ROUTES.DASHBOARD} className="mobile-nav-link">
                                         <FaUser />
                                         <span>Dashboard</span>
-                                    </Link>
-                                    <Link to={ROUTES.PROFILE} className="mobile-nav-link">
-                                        <FaUser />
-                                        <span>Profile</span>
                                     </Link>
                                     <button onClick={handleLogout} className="mobile-nav-link logout-btn">
                                         <FaSignOutAlt />
