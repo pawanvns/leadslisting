@@ -97,7 +97,7 @@ const EditBusiness = () => {
   };
 
   // Only allow owner to edit
-  if (!authLoading && user && formData.email && user.email !== formData.email) {
+  if (!authLoading && user && formData.userId && String(user.id) !== String(formData.userId)) {
     return (
       <Container className="mt-4">
         <Alert variant="danger">You are not authorized to edit this business.</Alert>
@@ -120,24 +120,8 @@ const EditBusiness = () => {
   return (
     <Container fluid>
       <Row>
-        <Col md={collapsed ? 1 : 2} className="bg-dark text-white vh-100 p-3 transition-all">
-          <div className="d-flex justify-content-between align-items-center mb-4">
-            <h5>{!collapsed && 'Dashboard'}</h5>
-            <FaBars onClick={() => setCollapsed(!collapsed)} style={{ cursor: 'pointer' }} />
-          </div>
-          {!collapsed && (
-            <ul className="list-unstyled">
-              <li className="mb-2">
-                <Link to="/add-business" className="text-white">Add Business</Link>
-              </li>
-              <li className="mb-2">
-                <Link to={`/edit-business/${id}`} className="text-white">Edit Business</Link>
-              </li>
-            </ul>
-          )}
-        </Col>
-
-        <Col md={collapsed ? 11 : 10} className="p-4">
+        {/* Main Content Only - Sidebar removed */}
+        <Col md={{ span: 8, offset: 2 }} className="p-4">
           <h2 className="mb-4">Edit Business</h2>
 
           {error && (

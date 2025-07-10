@@ -1,31 +1,63 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Card, Button, Row, Col } from 'react-bootstrap';
+import { Container, Card, Button, Row, Col, Alert } from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FaUser, FaSignOutAlt } from 'react-icons/fa';
+import { businessApi } from '../services/api';
+import { ROUTES } from '../constants/Constants';
+import { useAuth } from '../context/AuthContext';
 
 const Dashboard = () => {
-  const [user, setUser] = useState(null);
+  const [userBusinesses, setUserBusinesses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Get user data from localStorage
-    const userData = localStorage.getItem('user');
-    if (userData) {
-      setUser(JSON.parse(userData));
-    } else {
-      // Redirect to login if no user data
+    if (!user) {
       navigate('/login');
+      return;
     }
-  }, [navigate]);
+    const fetchUserBusinesses = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const allBusinesses = await businessApi.fetchAll();
+        console.log('Fetched businesses:', allBusinesses); // Debug: see structure
+        console.log('Current user:', user);
+        console.log('Type of user.id:', typeof user.id);
+        // Filter businesses owned by the logged-in user (try all common field names)
+        const myBusinesses = allBusinesses.filter(
+          b => String(b.userId) === String(user.id) ||
+               String(b.userid) === String(user.id) ||
+               String(b.ownerId) === String(user.id) ||
+               String(b.ownerid) === String(user.id)
+        );
+        setUserBusinesses(myBusinesses);
+      } catch (err) {
+        setError('Failed to load your businesses.');
+        setUserBusinesses([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchUserBusinesses();
+  }, [user, navigate]);
 
-  const handleSignOut = () => {
-    // Clear user data
-    localStorage.removeItem('user');
-    
-    // Redirect to login
-    navigate('/login');
+  const handleEdit = (id) => navigate(ROUTES.BUSINESS.EDIT.replace(':id', id));
+  const handleDelete = async (id) => {
+    if (window.confirm('Are you sure you want to delete this business?')) {
+      try {
+        await businessApi.delete(id);
+        setUserBusinesses(userBusinesses.filter(b => b.id !== id));
+      } catch (err) {
+        alert('Failed to delete business.');
+      }
+    }
   };
+
+  const handleAddBusiness = () => navigate(ROUTES.BUSINESS.ADD);
 
   if (!user) {
     return (
@@ -45,85 +77,47 @@ const Dashboard = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <Row className="justify-content-center">
-            <Col md={8} lg={6}>
-              <Card className="dashboard-card" style={{ borderRadius: '20px', boxShadow: '0 4px 24px rgba(80, 80, 160, 0.08)' }}>
-                <Card.Body className="p-4">
-                  <div className="text-center mb-4">
-                    <div className="user-avatar mb-3">
-                      {user.picture ? (
-                        <img 
-                          src={user.picture} 
-                          alt={user.name || user.email} 
-                          style={{ 
-                            width: '80px', 
-                            height: '80px', 
-                            borderRadius: '50%',
-                            border: '3px solid #6c47ff'
-                          }} 
-                        />
-                      ) : (
-                        <div 
-                          style={{ 
-                            width: '80px', 
-                            height: '80px', 
-                            borderRadius: '50%',
-                            background: '#6c47ff',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            margin: '0 auto'
-                          }}
-                        >
-                          <FaUser size={40} color="white" />
-                        </div>
-                      )}
-                    </div>
-                    <h2 className="mb-2" style={{ color: '#3a2177', fontWeight: '700' }}>
-                      Welcome, {user.name || user.email}!
-                    </h2>
-                    <p className="text-muted mb-0">
-                      Signed in with {user.provider}
-                    </p>
-                  </div>
-
-                  <div className="user-info mb-4">
-                    <Row>
-                      <Col md={6}>
-                        <div className="info-item">
-                          <strong>Email:</strong>
-                          <p className="mb-0">{user.email}</p>
-                        </div>
-                      </Col>
-                      {user.name && (
-                        <Col md={6}>
-                          <div className="info-item">
-                            <strong>Name:</strong>
-                            <p className="mb-0">{user.name}</p>
-                          </div>
-                        </Col>
-                      )}
-                    </Row>
-                  </div>
-
-                  <div className="text-center">
-                    <Button 
-                      variant="outline-danger" 
-                      onClick={handleSignOut}
-                      style={{ 
-                        borderRadius: '10px',
-                        padding: '10px 24px',
-                        fontWeight: '600'
-                      }}
-                    >
-                      <FaSignOutAlt className="me-2" />
-                      Sign Out
-                    </Button>
-                  </div>
-                </Card.Body>
-              </Card>
+          <Row className="justify-content-center mb-4">
+            <Col md={8} lg={6} className="text-center">
+              <h2 style={{ color: '#3a2177', fontWeight: '700' }}>My Businesses</h2>
+              <Button variant="primary" className="mt-3 mb-4" onClick={handleAddBusiness}>
+                Add Business
+              </Button>
             </Col>
           </Row>
+          {loading ? (
+            <div className="text-center"><div className="spinner-border" role="status"><span className="visually-hidden">Loading...</span></div></div>
+          ) : error ? (
+            <Alert variant="danger">{error}</Alert>
+          ) : userBusinesses.length === 0 ? (
+            <Alert variant="info">You have not added any businesses yet.</Alert>
+          ) : (
+            <Row>
+              {userBusinesses.map(business => (
+                <Col key={business.id} md={6} lg={4} className="mb-4">
+                  <Card>
+                    <Card.Body>
+                      <Card.Title>{business.name}</Card.Title>
+                      <Card.Text>{business.description}</Card.Text>
+                      <Button
+                        variant="outline-primary"
+                        className="me-2"
+                        onClick={() => handleEdit(business.id)}
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        variant="outline-danger"
+                        onClick={() => handleDelete(business.id)}
+                      >
+                        Delete
+                      </Button>
+                    </Card.Body>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          )}
         </motion.div>
       </Container>
     </div>

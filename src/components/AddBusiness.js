@@ -69,6 +69,10 @@ const AddBusiness = () => {
             } else {
                 formDataToSend.append('profile_photo', '');
             }
+            // Add user ID to the form data
+            if (user && user.id) {
+                formDataToSend.append('userId', user.id); // ya 'ownerId', jo aapke backend me hai
+            }
 
             const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/addBusiness.php', {
                 method: 'POST',

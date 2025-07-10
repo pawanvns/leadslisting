@@ -12,7 +12,7 @@ const ViewBusiness = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const navigate = useNavigate();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, user } = useAuth();
 
     useEffect(() => {
         fetchBusinesses();
@@ -129,13 +129,16 @@ const ViewBusiness = () => {
                                             >
                                                 Edit
                                             </Button>
-                                            <Button
-                                                variant="outline-danger"
-                                                size="sm"
-                                                onClick={() => handleDelete(business.id)}
-                                            >
-                                                Delete
-                                            </Button>
+                                            {/* Show Delete button only if the logged-in user is the owner */}
+                                            {user && (business.ownerId === user.id || business.userId === user.id) && (
+                                                <Button
+                                                    variant="outline-danger"
+                                                    size="sm"
+                                                    onClick={() => handleDelete(business.id)}
+                                                >
+                                                    Delete
+                                                </Button>
+                                            )}
                                         </div>
                                     </div>
                                 </Card.Body>
