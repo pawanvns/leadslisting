@@ -1,0 +1,23 @@
+.inner-banner {
+  background: linear-gradient(90deg, #5024b4 0%, #5f7cff 100%);
+  color: #fff;
+  padding: 48px 0 24px 0;
+  margin-bottom: 32px;
+}
+.banner-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.breadcrumb {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 0;
+}
+.breadcrumb-item a {
+  color: #fff;
+  text-decoration: underline;
+}
+.breadcrumb-item.active {
+  color: #e0e0e0;
+} 

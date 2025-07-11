@@ -357,7 +357,7 @@
 }
 
 .footer-bottom-links a {
-    color: #cbd5e1;
+    color: #cbd5e1 !important;
     text-decoration: none;
     font-size: 0.85rem;
     transition: color 0.3s ease;

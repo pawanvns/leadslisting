@@ -22,10 +22,12 @@ import {
 } from 'react-icons/fa';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import './About.css';
+import { useNavigate } from 'react-router-dom';
 
 const About = () => {
     const { scrollYProgress } = useScroll();
     const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
+    const navigate = useNavigate();
 
     const stats = [
         { icon: FaUsers, number: "10,000+", label: "Happy Users", color: "#667eea" },
@@ -189,6 +191,7 @@ const About = () => {
                                         className="btn btn-primary btn-lg"
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
+                                        onClick={() => navigate('/ourstory')}
                                     >
                                         Our Story <FaArrowRight />
                                     </motion.button>

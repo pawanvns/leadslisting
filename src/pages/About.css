@@ -101,7 +101,7 @@
 /* Hero Section */
 .hero-section {
     position: relative;
-    background: #ffffff;
+    background: #0d5097;
     color: white;
     overflow: hidden;
     min-height: 100vh;
@@ -311,7 +311,7 @@
 /* Story Section */
 .story-section {
     padding: 5rem 0;
-    background: #ffffff;
+    background: #0d5097;
     color: #fff;
 }
 
@@ -423,7 +423,7 @@
 /* Values Section */
 .values-section {
     padding: 5rem 0;
-    background: #ffffff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
 }
 
 .value-card {
@@ -473,7 +473,7 @@
 /* Timeline Section */
 .timeline-section {
     padding: 5rem 0;
-    background: #ffffff;
+    background: #0d5097;
 }
 
 .timeline {
