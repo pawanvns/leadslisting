@@ -10,6 +10,16 @@ import BusinessDetail from '../pages/BusinessDetail';
 import ViewBusiness from '../pages/ViewBusiness';
 import Dashboard from '../pages/Dashboard';
 import Login from '../pages/login';
+import FAQ from '../pages/faq';
+import Restaurants from '../pages/restaurants';
+import Healthcare from '../pages/healthcare';
+import Retail from '../pages/retail';
+import Services from '../pages/services';
+import Entertainment from '../pages/entertainment';
+import Automotive from '../pages/automotive';
+import Privacy from '../pages/privacy';
+import Terms from '../pages/terms';
+import Cookies from '../pages/cookies';
 import { Form } from 'react-bootstrap';
 
 // Component to handle client-side routing redirects
@@ -80,6 +90,19 @@ const AppRoutes = () => {
                 <Route path="/business/:id" element={<BusinessDetail />} />
                 <Route path="/view-business" element={<ViewBusiness />} />
                 <Route path="/login" element={<Login />} />
+                
+                {/* Footer Pages */}
+                <Route path="/faq" element={<FAQ />} />
+                <Route path="/restaurants" element={<Restaurants />} />
+                <Route path="/healthcare" element={<Healthcare />} />
+                <Route path="/retail" element={<Retail />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/entertainment" element={<Entertainment />} />
+                <Route path="/automotive" element={<Automotive />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/cookies" element={<Cookies />} />
+                
                 {/* Catch-all route for 404 */}
                 <Route path="*" element={<NotFound />} />
             </Routes>

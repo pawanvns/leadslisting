@@ -144,7 +144,7 @@ const Footer = () => {
                                 <ul className="footer-links">
                                     <li><Link to="/">Home</Link></li>
                                     <li><Link to="/about">About Us</Link></li>
-                                    <li><Link to="/businesses">Browse Businesses</Link></li>
+                                    <li><Link to="/">Browse Businesses</Link></li>
                                     <li><Link to="/add-business">Add Business</Link></li>
                                     <li><Link to="/contact">Contact</Link></li>
                                     <li><Link to="/faq">FAQ</Link></li>

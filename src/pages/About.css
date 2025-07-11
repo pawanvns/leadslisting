@@ -1,12 +1,107 @@
-/* About Page Styles */
+/* About Page - Match Home Page Color Scheme */
+
 .about-page {
-    overflow-x: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    min-height: 100vh;
+    color: #2d3748;
+}
+
+.about-page .card,
+.about-page .testimonial-card,
+.about-page .team-card,
+.about-page .value-card {
+    background: #fff !important;
+    color: #2d3748 !important;
+    border-color: #e0e7ef !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.08);
+}
+
+.about-page .section-title,
+.about-page .hero-title,
+.about-page .dashboard-title {
+    color: #fff !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.about-page .dashboard-subtitle,
+.about-page .section-description,
+.about-page .hero-description {
+    color: rgba(255,255,255,0.92) !important;
+}
+
+.about-page .btn-primary,
+.about-page .add-business-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border: none;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.about-page .btn-primary:hover,
+.about-page .add-business-btn:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
+    color: #fff !important;
+}
+
+.about-page .btn-outline-light {
+    color: #667eea !important;
+    border-color: #667eea !important;
+    background: #fff !important;
+}
+
+.about-page .btn-outline-light:hover {
+    background: #667eea !important;
+    color: #fff !important;
+    border-color: #667eea !important;
+}
+
+.about-page .badge,
+.about-page .category-badge {
+    background: rgba(102, 126, 234, 0.9) !important;
+    color: #fff !important;
+    border: none;
+}
+
+.about-page .stat-icon,
+.about-page .value-icon,
+.about-page .card-icon,
+.about-page .timeline-icon,
+.about-page .team-social a,
+.about-page .quote-icon,
+.about-page .star {
+    color: #667eea !important;
+}
+
+.about-page .team-social a:hover {
+    color: #764ba2 !important;
+}
+
+.about-page .timeline-item.left .timeline-content,
+.about-page .timeline-item.right .timeline-content {
+    background: #fff !important;
+    color: #2d3748 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.08);
+}
+
+.about-page .testimonial-content {
+    color: #2d3748 !important;
+}
+
+.about-page .cta-section {
+    background: transparent !important;
+    color: #fff !important;
+}
+
+/* Remove previous forced black text */
+.about-page *, .about-page svg {
+    color: unset !important;
 }
 
 /* Hero Section */
 .hero-section {
     position: relative;
-    background: #008000;
+    background: #ffffff;
     color: white;
     overflow: hidden;
     min-height: 100vh;
@@ -175,13 +270,13 @@
 /* Statistics Section */
 .stats-section {
     padding: 4rem 0;
-    background: #008000;
+    background: #ffffff;
 }
 
 .stat-card {
     text-align: center;
     padding: 2rem 1rem;
-    background: #008000;
+    background: #ffffff;
     color: #fff;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -216,7 +311,7 @@
 /* Story Section */
 .story-section {
     padding: 5rem 0;
-    background: #008000;
+    background: #ffffff;
     color: #fff;
 }
 
@@ -277,7 +372,7 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
     overflow: hidden;
-    background: #008000;
+    background: #ffffff;
     color: #fff;
 }
 
@@ -328,13 +423,13 @@
 /* Values Section */
 .values-section {
     padding: 5rem 0;
-    background: #008000;
+    background: #ffffff;
 }
 
 .value-card {
     text-align: center;
     padding: 2.5rem 1.5rem;
-    background: #008000;
+    background: #ffffff;
     color: #fff;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -378,7 +473,7 @@
 /* Timeline Section */
 .timeline-section {
     padding: 5rem 0;
-    background: #008000;
+    background: #ffffff;
 }
 
 .timeline {
@@ -414,7 +509,7 @@
 }
 
 .timeline-content {
-    background: #008000;
+    background: #ffffff;
     padding: 2rem;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -470,11 +565,11 @@
 /* Team Section */
 .team-section {
     padding: 5rem 0;
-    background: #008000;
+   
 }
 
 .team-card {
-    background: #008000;
+   
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -517,7 +612,7 @@
     gap: 1rem;
     opacity: 0;
     transition: all 0.3s ease;
-    background: #008000;
+   
 }
 
 .team-card:hover .team-social {
@@ -656,7 +751,7 @@
 /* CTA Section */
 .cta-section {
     padding: 5rem 0;
-    background: #008000;
+   
     color: #fff;
     text-align: center;
 }

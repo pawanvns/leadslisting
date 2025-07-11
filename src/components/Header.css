@@ -223,7 +223,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 15px;
-  background: #008000;
+  background: #0d5097;
   border-radius: 25px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -247,7 +247,7 @@
 
 .user-name {
   font-weight: 600;
-  color: #333;
+  color: #ffffff;
   font-size: 0.9rem;
 }
 
