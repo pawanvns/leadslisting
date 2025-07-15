@@ -178,7 +178,7 @@ export const reviewsApi = {
 export const contactApi = {
     sendEmail: async (contactData) => {
         try {
-            const response = await api.post('/send_email.php', contactData);
+            const response = await api.post('https://blistbackend.aihelth.com/blistserver/api/send_email.php', contactData);
             return response;
         } catch (error) {
             console.error('Error sending contact email:', error);
@@ -186,5 +186,27 @@ export const contactApi = {
         }
     },
 };
+
+// export async function saveEmails(emails) {
+//   const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/save_emails.php', {
+//     method: 'POST',
+//     headers: { 'Content-Type': 'application/json' },
+//     body: JSON.stringify({ emails }), 
+//   });
+//   return await response.json();
+// }
+
+export async function saveContactForm({ name, email, message }) {
+  try {
+    const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/save_emails.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, message }),
+    });
+    return await response.json();
+  } catch (error) {
+    return { success: false, message: 'Network error' };
+  }
+}
 
 export default api;

@@ -30,10 +30,26 @@ const Contact = () => {
     setSuccess(false);
 
     try {
-      // Add your contact form submission logic here
-      await new Promise(resolve => setTimeout(resolve, 2000)); // Simulated API call
-      setSuccess(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      // Send data to your PHP backend
+      const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/save_emails.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSuccess(true);
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setError(data.message || 'Failed to send message. Please try again.');
+      }
     } catch (err) {
       setError('Failed to send message. Please try again.');
     } finally {

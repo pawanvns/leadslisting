@@ -21,6 +21,7 @@ import Privacy from '../pages/privacy';
 import Terms from '../pages/terms';
 import Cookies from '../pages/cookies';
 import SearchResults from '../pages/SearchResults';
+import OurStory from '../pages/ourstory';
 import { Form } from 'react-bootstrap';
 
 // Component to handle client-side routing redirects
@@ -104,6 +105,7 @@ const AppRoutes = () => {
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/cookies" element={<Cookies />} />
                 <Route path="/search" element={<SearchResults />} />
+                <Route path="/ourstory" element={<OurStory />} />
                 
                 {/* Catch-all route for 404 */}
                 <Route path="*" element={<NotFound />} />

@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Card, Button, Dropdown, Alert, Spinner, Container, Row, Col } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useNavigate } from 'react-router-dom';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp, FaEye } from 'react-icons/fa';
 import { businessApi } from '../services/api';
 import { ROUTES, MESSAGES } from '../constants/Constants';
 import { useAuth } from '../context/AuthContext';
@@ -64,8 +64,37 @@ const BusinessList = () => {
         }
     };
 
-    const handleViewBusiness = (id) => {
-        navigate(`${ROUTES.BUSINESS.DETAIL.replace(':id', id)}`);
+    const handleViewBusiness = (businessId) => {
+        // 1. Increment the view count
+        fetch('https://blistbackend.aihelth.com/blistserver/api/increment_view.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ business_id: businessId }),
+        })
+        .then(res => res.json())
+        .then(data => {
+            // Optionally, update the view count in state for instant feedback
+            if (data.success && data.view_count !== undefined) {
+                setBusinesses(prev =>
+                    prev.map(b =>
+                        b.id === businessId ? { ...b, view_count: data.view_count } : b
+                    )
+                );
+            } else {
+                // fallback: just increment locally if backend doesn't return new count
+                setBusinesses(prev =>
+                    prev.map(b =>
+                        b.id === businessId ? { ...b, view_count: (b.view_count || 0) + 1 } : b
+                    )
+                );
+            }
+            // 3. Navigate to the business detail page
+            navigate(`/business/${businessId}`);
+        })
+        .catch(() => {
+            // On error, still navigate
+            navigate(`/business/${businessId}`);
+        });
     };
 
     const handleWhatsAppClick = (business) => {
@@ -106,7 +135,7 @@ const BusinessList = () => {
     return (
         <Container className="mt-3">
             <div className="d-flex justify-content-between align-items-center mb-4">
-                <h2>Business Directory</h2>
+                <h2>Business Directory Home Page</h2>
                 <Button variant="primary" onClick={handleAddBusiness}>
                     Add Business
                 </Button>
@@ -185,14 +214,19 @@ const BusinessList = () => {
                                             {business.city} • {business.category}
                                         </small>
                                         <div className="d-flex gap-2">
-                                            <Button 
-                                                variant="primary" 
-                                                size="sm"
-                                                className="text-white"
-                                                onClick={() => handleViewBusiness(business.id)}
-                                            >
-                                                View Details
-                                            </Button>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                                <Button 
+                                                    variant="primary" 
+                                                    size="sm"
+                                                    className="text-white"
+                                                    onClick={() => handleViewBusiness(business.id)}
+                                                >
+                                                    View Details
+                                                </Button>
+                                                <span style={{ fontSize: '0.95em', color: '#555', display: 'flex', alignItems: 'center' }}>
+                                                    <FaEye style={{ marginRight: 4 }} /> {business.view_count}
+                                                </span>
+                                            </div>
                                             <Button 
                                                 variant="primary" 
                                                 size="sm"

@@ -13,36 +13,20 @@ import {
     FaGlobe
 } from 'react-icons/fa';
 import './About.css';
+import BannerWithBreadcrumb from '../components/BannerWithBreadcrumb';
 
 const Cookies = () => {
     const currentYear = new Date().getFullYear();
 
     return (
         <div className="about-page">
-            {/* Hero Section */}
-            <section className="hero-section">
-                <Container>
-                    <Row className="justify-content-center text-center">
-                        <Col lg={8}>
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8 }}
-                            >
-                                <div className="hero-icon">
-                                    <FaCookieBite />
-                                </div>
-                                <h1 className="hero-title">Cookie Policy</h1>
-                                <p className="hero-subtitle">
-                                    Learn how we use cookies and similar technologies to enhance your experience.
-                                </p>
-                                <p className="text-muted">Last updated: {currentYear}</p>
-                            </motion.div>
-                        </Col>
-                    </Row>
-                </Container>
-            </section>
-
+            <BannerWithBreadcrumb
+                title="Cookie Policy"
+                breadcrumbItems={[
+                    { label: 'Home', link: '/' },
+                    { label: 'Cookie Policy' }
+                ]}
+            />
             {/* Cookie Content */}
             <section className="content-section">
                 <Container>
