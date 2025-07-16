@@ -102,14 +102,12 @@ const ViewBusiness = () => {
                     {businesses.map(business => (
                         <Col key={business.id} md={6} lg={4} className="mb-4">
                             <Card>
-                                {business.photo && (
-                                    <Card.Img 
-                                        variant="top" 
-                                        src={getImageUrl(business.photo)}
-                                        alt={business.name}
-                                        style={{ height: '200px', objectFit: 'cover' }}
-                                    />
-                                )}
+                                <Card.Img 
+                                    variant="top" 
+                                    src={getImageUrl(business.profile_photo || business.photo) || '/images/placeholder-business.jpg'}
+                                    alt={business.name}
+                                    style={{ height: '200px', objectFit: 'cover' }}
+                                />
                                 <Card.Body>
                                     <Card.Title>{business.name}</Card.Title>
                                     <Card.Text>
@@ -121,14 +119,6 @@ const ViewBusiness = () => {
                                             {business.city} • {business.category}
                                         </small>
                                         <div>
-                                            <Button
-                                                variant="outline-primary"
-                                                size="sm"
-                                                onClick={() => handleEdit(business.id)}
-                                                className="me-2"
-                                            >
-                                                Edit
-                                            </Button>
                                             {/* Show Delete button only if the logged-in user is the owner */}
                                             {user && (business.ownerId === user.id || business.userId === user.id) && (
                                                 <Button

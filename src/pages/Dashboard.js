@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Container, Card, Button, Row, Col, Alert, Badge } from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { FaUser, FaSignOutAlt, FaEdit, FaTrash, FaPlus, FaMapMarkerAlt, FaPhone, FaGlobe, FaStar } from 'react-icons/fa';
+import { FaUser, FaSignOutAlt, FaEdit, FaTrash, FaPlus, FaMapMarkerAlt, FaPhone, FaGlobe, FaStar, FaBars, FaTimes } from 'react-icons/fa';
 import { businessApi } from '../services/api';
 import { ROUTES } from '../constants/Constants';
 import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
+import Sidebar from '../components/Sidebar';
 
 const Dashboard = () => {
   const [userBusinesses, setUserBusinesses] = useState([]);
@@ -14,6 +15,7 @@ const Dashboard = () => {
   const [error, setError] = useState(null);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useEffect(() => {
     if (!user) {
@@ -86,124 +88,149 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-page">
-      <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="dashboard-header">
-            <h1 className="dashboard-title">My Businesses</h1>
-            <p className="dashboard-subtitle">Manage and update your business listings</p>
-            <Button className="add-business-btn" onClick={handleAddBusiness}>
-              <FaPlus className="me-2" />
-              Add New Business
-            </Button>
-          </div>
-          {loading ? (
-            <div className="loading-container">
-              <div className="spinner-border loading-spinner" role="status">
-                <span className="visually-hidden">Loading...</span>
+      <Container fluid>
+        <Row>
+          <Col md={sidebarCollapsed ? 1 : 2} className="p-0 position-relative">
+            <button
+              className="sidebar-toggle-btn"
+              onClick={() => setSidebarCollapsed((prev) => !prev)}
+              style={{
+                position: 'absolute',
+                top: 10,
+                left: sidebarCollapsed ? 10 : 180,
+                zIndex: 1001,
+                background: 'none',
+                border: 'none',
+                color: '#333',
+                fontSize: 24,
+                cursor: 'pointer',
+                transition: 'left 0.2s',
+              }}
+            >
+              {sidebarCollapsed ? <FaBars /> : <FaTimes />}
+            </button>
+            <Sidebar collapsed={sidebarCollapsed} />
+          </Col>
+          <Col md={sidebarCollapsed ? 11 : 10} className="p-4">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="dashboard-header">
+                <h1 className="dashboard-title">My Businesses</h1>
+                <p className="dashboard-subtitle">Manage and update your business listings</p>
+                <Button className="add-business-btn" onClick={handleAddBusiness}>
+                  <FaPlus className="me-2" />
+                  Add New Business
+                </Button>
               </div>
-            </div>
-          ) : error ? (
-            <Alert variant="danger" className="error-alert">{error}</Alert>
-          ) : userBusinesses.length === 0 ? (
-            <div className="empty-state">
-              <div className="empty-state-icon">
-                <FaUser />
-              </div>
-              <h3 className="empty-state-title">No Businesses Yet</h3>
-              <p className="empty-state-text">Start by adding your first business to the directory</p>
-              <Button className="add-business-btn" onClick={handleAddBusiness}>
-                <FaPlus className="me-2" />
-                Add Your First Business
-              </Button>
-            </div>
-          ) : (
-            <Row>
-              {userBusinesses.map((business, index) => (
-                <Col key={business.id} md={6} lg={4} className="mb-4">
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    <Card className="business-card h-100 shadow-sm">
-                      <div className="business-image-container">
-                        <img
-                          src={business.profile_photo || getDefaultImage(business.category)}
-                          alt={business.name}
-                          className="business-image"
-                          onError={(e) => {
-                            e.target.src = getDefaultImage(business.category);
-                          }}
-                        />
-                        <div className="business-overlay">
-                          <Badge bg="primary" className="category-badge">
-                            {business.category || 'Business'}
-                          </Badge>
-                        </div>
-                      </div>
-                      <Card.Body className="d-flex flex-column">
-                        <div className="mb-3">
-                          <Card.Title className="business-title">{business.name}</Card.Title>
-                          <Card.Text className="business-description">
-                            {business.description || 'No description available'}
-                          </Card.Text>
-                        </div>
-                        
-                        <div className="business-details mb-3">
-                          {business.address && (
-                            <div className="detail-item">
-                              <FaMapMarkerAlt className="detail-icon" />
-                              <span className="detail-text">{business.address}</span>
+              {loading ? (
+                <div className="loading-container">
+                  <div className="spinner-border loading-spinner" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              ) : error ? (
+                <Alert variant="danger" className="error-alert">{error}</Alert>
+              ) : userBusinesses.length === 0 ? (
+                <div className="empty-state">
+                  <div className="empty-state-icon">
+                    <FaUser />
+                  </div>
+                  <h3 className="empty-state-title">No Businesses Yet</h3>
+                  <p className="empty-state-text">Start by adding your first business to the directory</p>
+                  <Button className="add-business-btn" onClick={handleAddBusiness}>
+                    <FaPlus className="me-2" />
+                    Add Your First Business
+                  </Button>
+                </div>
+              ) : (
+                <Row>
+                  {userBusinesses.map((business, index) => (
+                    <Col key={business.id} md={6} lg={4} className="mb-4">
+                      <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: index * 0.1 }}
+                      >
+                        <Card className="business-card h-100 shadow-sm">
+                          <div className="business-image-container">
+                            <img
+                              src={business.profile_photo || getDefaultImage(business.category)}
+                              alt={business.name}
+                              className="business-image"
+                              onError={(e) => {
+                                e.target.src = getDefaultImage(business.category);
+                              }}
+                            />
+                            <div className="business-overlay">
+                              <Badge bg="primary" className="category-badge">
+                                {business.category || 'Business'}
+                              </Badge>
                             </div>
-                          )}
-                          {business.phone && (
-                            <div className="detail-item">
-                              <FaPhone className="detail-icon" />
-                              <span className="detail-text">{business.phone}</span>
-                            </div>
-                          )}
-                          {business.website && (
-                            <div className="detail-item">
-                              <FaGlobe className="detail-icon" />
-                              <span className="detail-text">{business.website}</span>
-                            </div>
-                          )}
-                        </div>
-                        
-                        <div className="mt-auto">
-                          <div className="d-flex gap-2">
-                            <Button
-                              variant="outline-primary"
-                              size="sm"
-                              className="flex-fill"
-                              onClick={() => handleEdit(business.id)}
-                            >
-                              <FaEdit className="me-1" />
-                              Edit
-                            </Button>
-                            <Button
-                              variant="outline-danger"
-                              size="sm"
-                              className="flex-fill"
-                              onClick={() => handleDelete(business.id)}
-                            >
-                              <FaTrash className="me-1" />
-                              Delete
-                            </Button>
                           </div>
-                        </div>
-                      </Card.Body>
-                    </Card>
-                  </motion.div>
-                </Col>
-              ))}
-            </Row>
-          )}
-        </motion.div>
+                          <Card.Body className="d-flex flex-column">
+                            <div className="mb-3">
+                              <Card.Title className="business-title">{business.name}</Card.Title>
+                              <Card.Text className="business-description">
+                                {business.description || 'No description available'}
+                              </Card.Text>
+                            </div>
+                            
+                            <div className="business-details mb-3">
+                              {business.address && (
+                                <div className="detail-item">
+                                  <FaMapMarkerAlt className="detail-icon" />
+                                  <span className="detail-text">{business.address}</span>
+                                </div>
+                              )}
+                              {business.phone && (
+                                <div className="detail-item">
+                                  <FaPhone className="detail-icon" />
+                                  <span className="detail-text">{business.phone}</span>
+                                </div>
+                              )}
+                              {business.website && (
+                                <div className="detail-item">
+                                  <FaGlobe className="detail-icon" />
+                                  <span className="detail-text">{business.website}</span>
+                                </div>
+                              )}
+                            </div>
+                            
+                            <div className="mt-auto">
+                              <div className="d-flex gap-2">
+                                <Button
+                                  variant="outline-primary"
+                                  size="sm"
+                                  className="flex-fill"
+                                  onClick={() => handleEdit(business.id)}
+                                >
+                                  <FaEdit className="me-1" />
+                                  Edit
+                                </Button>
+                                <Button
+                                  variant="outline-danger"
+                                  size="sm"
+                                  className="flex-fill"
+                                  onClick={() => handleDelete(business.id)}
+                                >
+                                  <FaTrash className="me-1" />
+                                  Delete
+                                </Button>
+                              </div>
+                            </div>
+                          </Card.Body>
+                        </Card>
+                      </motion.div>
+                    </Col>
+                  ))}
+                </Row>
+              )}
+            </motion.div>
+          </Col>
+        </Row>
       </Container>
     </div>
   );

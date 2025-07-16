@@ -23,6 +23,19 @@ import Cookies from '../pages/cookies';
 import SearchResults from '../pages/SearchResults';
 import OurStory from '../pages/ourstory';
 import { Form } from 'react-bootstrap';
+import PhotoGallery from '../components/PhotoGallery';
+import DashboardLayout from '../pages/DashboardLayout';
+import { getImageUrl } from '../utils/imageUtils';
+import DashboardOverview from '../pages/DashboardOverview';
+import DashboardMyBusinesses from '../pages/DashboardMyBusinesses';
+import DashboardReviews from '../pages/DashboardReviews';
+import DashboardMessages from '../pages/DashboardMessages';
+import DashboardGallery from '../pages/DashboardGallery';
+import DashboardFavorites from '../pages/DashboardFavorites';
+import DashboardAnalytics from '../pages/DashboardAnalytics';
+import DashboardProfileSettings from '../pages/DashboardProfileSettings';
+import DashboardBilling from '../pages/DashboardBilling';
+import DashboardSupport from '../pages/DashboardSupport';
 
 // Component to handle client-side routing redirects
 const RouteHandler = () => {
@@ -83,15 +96,16 @@ const AppRoutes = () => {
             <RouteHandler />
             <Routes>
                 <Route path="/" element={<BusinessList />} />
-                <Route path="/add-business" element={<AddBusiness />} />
+                <Route path="/add-business" element={<DashboardLayout><AddBusiness /></DashboardLayout>} />
                 <Route path="/edit-business/:id" element={<EditBusiness />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/signup" element={<SignUp />} />
                 <Route path="/business/:id" element={<BusinessDetail />} />
-                <Route path="/view-business" element={<ViewBusiness />} />
+                <Route path="/view-business" element={<DashboardLayout><ViewBusiness /></DashboardLayout>} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/gallery" element={<PhotoGallery businessId={1} />} />
                 
                 {/* Footer Pages */}
                 <Route path="/faq" element={<FAQ />} />
@@ -106,6 +120,18 @@ const AppRoutes = () => {
                 <Route path="/cookies" element={<Cookies />} />
                 <Route path="/search" element={<SearchResults />} />
                 <Route path="/ourstory" element={<OurStory />} />
+                
+                {/* Dashboard Pages */}
+                <Route path="/dashboard/overview" element={<DashboardOverview />} />
+                <Route path="/dashboard/my-businesses" element={<DashboardMyBusinesses />} />
+                <Route path="/dashboard/reviews" element={<DashboardReviews />} />
+                <Route path="/dashboard/messages" element={<DashboardMessages />} />
+                <Route path="/dashboard/gallery" element={<DashboardGallery />} />
+                <Route path="/dashboard/favorites" element={<DashboardFavorites />} />
+                <Route path="/dashboard/analytics" element={<DashboardAnalytics />} />
+                <Route path="/dashboard/profile-settings" element={<DashboardProfileSettings />} />
+                <Route path="/dashboard/billing" element={<DashboardBilling />} />
+                <Route path="/dashboard/support" element={<DashboardSupport />} />
                 
                 {/* Catch-all route for 404 */}
                 <Route path="*" element={<NotFound />} />

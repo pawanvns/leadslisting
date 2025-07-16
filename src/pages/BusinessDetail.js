@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Button, Spinner, Card, Container, Alert, Row, Col, Badge, Tabs, Tab, Modal } from 'react-bootstrap';
 import LeaveReview from '../components/LeaveaReview';
@@ -23,6 +23,9 @@ const BusinessDetail = () => {
   const [similarBusinesses, setSimilarBusinesses] = useState([]);
   const [showContactModal, setShowContactModal] = useState(false);
   const { user } = useAuth();
+  const [galleryImages, setGalleryImages] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef();
 
   const businessInfo = {
     facebook: 'https://facebook.com/yourpage',
@@ -30,8 +33,8 @@ const BusinessDetail = () => {
     linkedin: 'https://linkedin.com/in/yourprofile'
   };
 
-  // Update the gallery images structure with proper URLs using useMemo
-  const galleryImages = useMemo(() => [
+  // Default images if no gallery images
+  const defaultGalleryImages = useMemo(() => [
     {
       url: getBusinessPhotoUrl(business) || getFallbackImage('business'),
       caption: 'Business Profile'
@@ -72,6 +75,15 @@ const BusinessDetail = () => {
         const reviewsData = await reviewsApi.getByBusinessId(id);
         setReviews(reviewsData);
 
+        // Fetch gallery images uploaded by user
+        const res = await fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${id}`);
+        const data = await res.json();
+        if (data.success && Array.isArray(data.photos) && data.photos.length > 0) {
+          setGalleryImages(data.photos.map(img => ({ url: img.url || img, caption: img.caption || '' })));
+        } else {
+          setGalleryImages(null);
+        }
+
         // Check if business is favorited
         const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
         setIsFavorite(favorites.includes(id));
@@ -92,6 +104,41 @@ const BusinessDetail = () => {
 
     fetchBusinessAndReviews();
   }, [id]);
+
+  // Image upload handler
+  const handleImageUpload = async (e) => {
+    const files = e.target.files;
+    if (!files.length) return;
+    setUploading(true);
+    const formData = new FormData();
+    for (let file of files) {
+      formData.append('images[]', file);
+    }
+    formData.append('business_id', id);
+    const res = await fetch('https://blistbackend.aihelth.com/blistserver/api/upload_gallery.php', {
+      method: 'POST',
+      body: formData
+    });
+    setUploading(false);
+    // Refresh gallery images after upload
+    const data = await res.json();
+    if (data.success) {
+      // Re-fetch gallery images
+      const res2 = await fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${id}`);
+      const data2 = await res2.json();
+      if (data2.success && Array.isArray(data2.photos)) {
+        setGalleryImages(
+          data2.photos.map(img => ({
+            url: (img.url || img) + '?t=' + Date.now(),
+            caption: img.caption || ''
+          }))
+        );
+      }
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    } else {
+      alert('Upload failed!');
+    }
+  };
 
   const handleBookmark = () => {
     if (business) {
@@ -166,6 +213,22 @@ const BusinessDetail = () => {
 
   return (
     <Container className="py-5">
+      {/* Image Upload Option */}
+      <div className="mb-3">
+        <input
+          type="file"
+          multiple
+          accept="image/*"
+          onChange={handleImageUpload}
+          ref={fileInputRef}
+          disabled={uploading}
+        />
+        {uploading && <span style={{ marginLeft: 10 }}>Uploading...</span>}
+      </div>
+      {/* Image Gallery Grid */}
+      <div className="mb-4">
+        <ImageGallery images={galleryImages && galleryImages.length > 0 ? galleryImages : defaultGalleryImages} />
+      </div>
       {/* Quick Actions Bar */}
       <div className="sticky-top bg-white py-2 mb-4 border-bottom">
         <Row className="align-items-center">
@@ -231,8 +294,6 @@ const BusinessDetail = () => {
                   </pre>
                 </div>
               )} */}
-
-              <ImageGallery images={galleryImages} />
 
               <Tabs defaultActiveKey="about" className="mb-4">
                 <Tab eventKey="about" title="About">

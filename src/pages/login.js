@@ -24,7 +24,7 @@ const Login = () => {
     try {
       const result = await login(email, password);
       if (result.success) {
-        navigate('/add-business');
+        // No need to navigate here, AuthContext already redirects to dashboard
       } else {
         setError(result.error || 'Login failed. Please try again.');
       }

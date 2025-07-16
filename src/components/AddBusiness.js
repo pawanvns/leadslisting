@@ -9,6 +9,7 @@ import { Row, Col } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import './AddBusiness.css';
 import { FaUser, FaEnvelope, FaMapMarkerAlt, FaCity, FaFlag, FaGlobe, FaPhone, FaListAlt, FaFileImage, FaAlignLeft, FaHashtag } from 'react-icons/fa';
+import { useDropzone } from 'react-dropzone';
 
 
 const AddBusiness = () => {
@@ -19,11 +20,11 @@ const AddBusiness = () => {
         address: '',
         city: '',
         state: '',
-        country: '',
+    
         zip_code: '',
         phone: '',
         email: '',
-        website: '',
+       
         category: ''
     });
     const [profilePhoto, setProfilePhoto] = useState(null);
@@ -219,29 +220,6 @@ const AddBusiness = () => {
                             </Col>
                             <Col md={6}>
                                 <Form.Group className="mb-3">
-                                    <Form.Label>Country</Form.Label>
-                                    <div className="input-group">
-                                        <span className="input-group-text">
-                                            <FaGlobe />
-                                        </span>
-                                        <Form.Control
-                                            type="text"
-                                            name="country"
-                                            value={formData.country}
-                                            onChange={handleChange}
-                                            isInvalid={!!errors.country}
-                                            placeholder="Country"
-                                        />
-                                    </div>
-                                    <Form.Control.Feedback type="invalid">
-                                        {errors.country}
-                                    </Form.Control.Feedback>
-                                </Form.Group>
-                            </Col>
-                        </Row>
-                        <Row>
-                            <Col md={6}>
-                                <Form.Group className="mb-3">
                                     <Form.Label>Zip Code</Form.Label>
                                     <div className="input-group">
                                         <span className="input-group-text">
@@ -261,6 +239,9 @@ const AddBusiness = () => {
                                     </Form.Control.Feedback>
                                 </Form.Group>
                             </Col>
+                        </Row>
+                        <Row>
+                           
                             <Col md={6}>
                                 <Form.Group className="mb-3">
                                     <Form.Label>Phone</Form.Label>
@@ -279,29 +260,6 @@ const AddBusiness = () => {
                                     </div>
                                     <Form.Control.Feedback type="invalid">
                                         {errors.phone}
-                                    </Form.Control.Feedback>
-                                </Form.Group>
-                            </Col>
-                        </Row>
-                        <Row>
-                            <Col md={6}>
-                                <Form.Group className="mb-3">
-                                    <Form.Label>Website</Form.Label>
-                                    <div className="input-group">
-                                        <span className="input-group-text">
-                                            <FaGlobe />
-                                        </span>
-                                        <Form.Control
-                                            type="text"
-                                            name="website"
-                                            value={formData.website}
-                                            onChange={handleChange}
-                                            isInvalid={!!errors.website}
-                                            placeholder="Website"
-                                        />
-                                    </div>
-                                    <Form.Control.Feedback type="invalid">
-                                        {errors.website}
                                     </Form.Control.Feedback>
                                 </Form.Group>
                             </Col>
@@ -327,6 +285,7 @@ const AddBusiness = () => {
                                 </Form.Group>
                             </Col>
                         </Row>
+                      
                         <Row>
                             <Col md={12}>
                                 <Form.Group className="mb-3">

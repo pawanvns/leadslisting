@@ -119,10 +119,7 @@ export const businessApi = {
 
     update: async (id, data) => {
         try {
-            const response = await api.post('/businesses.php', {
-                id,
-                ...data
-            }, {
+            const response = await api.put('/businesses.php', { id, ...data }, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -169,6 +166,26 @@ export const reviewsApi = {
             return response;
         } catch (error) {
             console.error('Error submitting review:', error);
+            throw error;
+        }
+    },
+
+    replyToReview: async (reviewId, replyText) => {
+        try {
+            const response = await api.post('/reply_review.php', { reviewId, replyText });
+            return response;
+        } catch (error) {
+            console.error('Error replying to review:', error);
+            throw error;
+        }
+    },
+
+    reportReview: async (reviewId) => {
+        try {
+            const response = await api.post('/report_review.php', { reviewId });
+            return response;
+        } catch (error) {
+            console.error('Error reporting review:', error);
             throw error;
         }
     },
