@@ -7,8 +7,11 @@ import AppRoutes from './routes/Routes'; // Import AppRoutes
 import ErrorBoundary from './components/ErrorBoundary';
 import SEOHead from './components/SEOHead'; // Import SEO component
 import StructuredData from './components/StructuredData'; // Import Structured Data component
+import { useLocation } from 'react-router-dom';
 
 const App = () => {
+    const location = useLocation();
+    const isDashboard = location.pathname.startsWith('/dashboard');
     return (
         <ErrorBoundary>
             <div className="App d-flex flex-column min-vh-100">
@@ -20,7 +23,7 @@ const App = () => {
                         <AppRoutes /> {/* Use AppRoutes for routing */}
                     </ErrorBoundary>
                 </main>
-                <Footer />
+                {!isDashboard && <Footer />}
                 <ToastContainer
                     position="top-right"
                     autoClose={5000}

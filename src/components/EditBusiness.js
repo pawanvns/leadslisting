@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { Alert, Form, Button, Container, Row, Col } from 'react-bootstrap';
-import { FaBars } from 'react-icons/fa';
+import { FaBars, FaFileImage } from 'react-icons/fa';
 import { businessApi } from '../services/api';
 import { ROUTES, MESSAGES } from '../constants/Constants';
 import { validateForm, businessValidationSchema } from '../utils/validation';
@@ -17,10 +17,16 @@ const EditBusiness = () => {
     description: '',
     address: '',
     city: '',
+    state: '',
+    zip_code: '',
     phone: '',
     email: '',
     category: '',
+    profile_photo: '',
   });
+
+  const [profilePhoto, setProfilePhoto] = useState(null);
+  const [preview, setPreview] = useState(null);
 
   const [collapsed, setCollapsed] = useState(false);
   const [errors, setErrors] = useState({});
@@ -49,6 +55,9 @@ const EditBusiness = () => {
         const data = await businessApi.getById(id);
         if (data) {
           setFormData(data);
+          if (data.profile_photo) {
+            setPreview(data.profile_photo);
+          }
         }
       } catch (err) {
         setError(err.message || MESSAGES.ERROR.GENERAL);
@@ -73,6 +82,14 @@ const EditBusiness = () => {
     }
   };
 
+  const handlePictureChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setProfilePhoto(file);
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -87,7 +104,17 @@ const EditBusiness = () => {
     setError(null);
 
     try {
-      await businessApi.update(id, formData);
+      const formDataToSend = new FormData();
+      Object.entries(formData).forEach(([key, value]) => {
+        formDataToSend.append(key, value);
+      });
+      if (profilePhoto) {
+        formDataToSend.append('profile_photo', profilePhoto);
+      }
+      await fetch('https://blistbackend.aihelth.com/blistserver/api/updateBusiness.php', {
+        method: 'POST',
+        body: formDataToSend,
+      });
       navigate(ROUTES.BUSINESS.LIST);
     } catch (err) {
       setError(err.message || MESSAGES.ERROR.GENERAL);
@@ -194,6 +221,38 @@ const EditBusiness = () => {
               </Form.Control.Feedback>
             </Form.Group>
 
+            <Form.Group className="mb-3" controlId="formState">
+              <Form.Label>State</Form.Label>
+              <Form.Control
+                required
+                type="text"
+                name="state"
+                value={formData.state}
+                onChange={handleChange}
+                placeholder="Enter state"
+                isInvalid={!!errors.state}
+              />
+              <Form.Control.Feedback type="invalid">
+                {errors.state}
+              </Form.Control.Feedback>
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formZipCode">
+              <Form.Label>Zip Code</Form.Label>
+              <Form.Control
+                required
+                type="text"
+                name="zip_code"
+                value={formData.zip_code}
+                onChange={handleChange}
+                placeholder="Enter zip code"
+                isInvalid={!!errors.zip_code}
+              />
+              <Form.Control.Feedback type="invalid">
+                {errors.zip_code}
+              </Form.Control.Feedback>
+            </Form.Group>
+
             <Form.Group className="mb-3" controlId="formPhone">
               <Form.Label>Phone</Form.Label>
               <Form.Control
@@ -239,6 +298,31 @@ const EditBusiness = () => {
               <Form.Control.Feedback type="invalid">
                 {errors.category}
               </Form.Control.Feedback>
+            </Form.Group>
+
+            <Form.Group className="mb-3">
+              <Form.Label>Profile Photo</Form.Label>
+              <div className="input-group">
+                <span className="input-group-text">
+                  <FaFileImage />
+                </span>
+                <Form.Control
+                  type="file"
+                  name="profile_photo"
+                  accept="image/*"
+                  onChange={handlePictureChange}
+                />
+              </div>
+              {/* Image Preview */}
+              {(preview || formData.profile_photo) && (
+                <div style={{ marginTop: 10 }}>
+                  <img
+                    src={preview || formData.profile_photo}
+                    alt="Profile Preview"
+                    style={{ width: 80, height: 80, borderRadius: '50%', objectFit: 'cover' }}
+                  />
+                </div>
+              )}
             </Form.Group>
 
             <Button type="submit" variant="primary" disabled={loading}>

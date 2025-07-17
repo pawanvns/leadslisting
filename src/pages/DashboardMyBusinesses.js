@@ -6,7 +6,7 @@ import { businessApi } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../constants/Constants';
-import { getImageUrl } from '../utils/imageUtils';
+import { getImageUrl, getBusinessPhotoUrl, getFallbackImage } from '../utils/imageUtils';
 
 const statusBadge = (status) => {
   switch (status) {
@@ -85,10 +85,18 @@ const DashboardMyBusinesses = () => {
               businesses.map(business => (
                 <Col md={6} lg={4} key={business.id}>
                   <Card className="shadow-sm h-100">
-                    { (business.profile_photo || business.photo) && (
+                    { (getBusinessPhotoUrl(business)) ? (
                       <Card.Img
                         variant="top"
-                        src={getImageUrl(business.profile_photo || business.photo) || '/images/placeholder-business.jpg'}
+                        src={getBusinessPhotoUrl(business)}
+                        alt={business.name}
+                        style={{ height: '200px', objectFit: 'cover' }}
+                        onError={e => { e.target.src = getFallbackImage('business'); }}
+                      />
+                    ) : (
+                      <Card.Img
+                        variant="top"
+                        src={getFallbackImage('business')}
                         alt={business.name}
                         style={{ height: '200px', objectFit: 'cover' }}
                       />

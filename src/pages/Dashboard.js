@@ -16,6 +16,9 @@ const Dashboard = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [profilePhoto, setProfilePhoto] = useState(null);
 
   useEffect(() => {
     if (!user) {
@@ -48,6 +51,11 @@ const Dashboard = () => {
     fetchUserBusinesses();
   }, [user, navigate]);
 
+  // Add effect to close sidebar on route/user change
+  useEffect(() => {
+    setIsMobileSidebarOpen(false);
+  }, [user, navigate]);
+
   const handleEdit = (id) => navigate(ROUTES.BUSINESS.EDIT.replace(':id', id));
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this business?')) {
@@ -61,6 +69,28 @@ const Dashboard = () => {
   };
 
   const handleAddBusiness = () => navigate(ROUTES.BUSINESS.ADD);
+
+  const handlePictureChange = e => {
+    const file = e.target.files[0];
+    if (file) {
+      setPreview(URL.createObjectURL(file));
+      setProfilePhoto(file);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const formData = new FormData();
+    // ...append other fields...
+    if (profilePhoto) {
+      formData.append('profile_photo', profilePhoto);
+    }
+    // ...send to backend...
+    await fetch('YOUR_EDIT_BUSINESS_API', {
+      method: 'POST',
+      body: formData
+    });
+  };
 
   // Function to get a default image based on business category
   const getDefaultImage = (category) => {
@@ -88,9 +118,86 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-page">
+      {/* Mobile Hamburger Button */}
+      <button
+        className="mobile-sidebar-toggle-btn d-md-none"
+        style={{
+          position: 'fixed',
+          top: 20,
+          left: 20,
+          zIndex: 2100,
+          background: 'white',
+          border: 'none',
+          borderRadius: 8,
+          boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+          fontSize: 28,
+          width: 48,
+          height: 48,
+          display: window.innerWidth > 768 ? 'none' : 'block',
+        }}
+        onClick={() => setIsMobileSidebarOpen(true)}
+      >
+        <FaBars />
+      </button>
+      {/* Sidebar Overlay for Mobile */}
+      {isMobileSidebarOpen && window.innerWidth <= 768 && (
+        <>
+          <div
+            className="sidebar-backdrop"
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100vh',
+              background: 'rgba(0,0,0,0.4)',
+              zIndex: 1999,
+            }}
+            onClick={() => setIsMobileSidebarOpen(false)}
+          />
+          <div
+            className="sidebar-overlay"
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              height: '100vh',
+              width: '80vw',
+              maxWidth: 300,
+              background: '#222',
+              color: 'white',
+              zIndex: 2000,
+              boxShadow: '2px 0 16px rgba(0,0,0,0.2)',
+              transition: 'transform 0.3s',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <button
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'white',
+                fontSize: 28,
+                alignSelf: 'flex-end',
+                margin: 16,
+                zIndex: 2001,
+              }}
+              onClick={() => setIsMobileSidebarOpen(false)}
+            >
+              <FaTimes />
+            </button>
+            <Sidebar
+              collapsed={false}
+              onLinkClick={() => setIsMobileSidebarOpen(false)}
+            />
+          </div>
+        </>
+      )}
       <Container fluid>
         <Row>
-          <Col md={sidebarCollapsed ? 1 : 2} className="p-0 position-relative">
+          {/* Desktop Sidebar (hidden on mobile) */}
+          <Col md={sidebarCollapsed ? 1 : 2} className="p-0 position-relative d-none d-md-block">
             <button
               className="sidebar-toggle-btn"
               onClick={() => setSidebarCollapsed((prev) => !prev)}

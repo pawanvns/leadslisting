@@ -30,3 +30,22 @@
   color: #008000;
   text-decoration: none;
 }
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none !important;
+  }
+  .sidebar-overlay {
+    display: flex !important;
+  }
+  .sidebar-backdrop {
+    display: block !important;
+  }
+}
+
+.sidebar-overlay {
+  display: none;
+}
+.sidebar-backdrop {
+  display: none;
+}

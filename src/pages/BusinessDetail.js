@@ -76,13 +76,20 @@ const BusinessDetail = () => {
         setReviews(reviewsData);
 
         // Fetch gallery images uploaded by user
-        const res = await fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${id}`);
-        const data = await res.json();
-        if (data.success && Array.isArray(data.photos) && data.photos.length > 0) {
-          setGalleryImages(data.photos.map(img => ({ url: img.url || img, caption: img.caption || '' })));
-        } else {
-          setGalleryImages(null);
-        }
+        fetch('https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=' + id)
+          .then(res => res.json())
+          .then(data => {
+            if (data.success && Array.isArray(data.photos)) {
+              setGalleryImages(
+                data.photos
+                  .map(img => ({
+                    url: img.src,
+                    caption: img.alt || ''
+                  }))
+                  .slice(0, 6) // Sirf pehli 2 images
+              );
+            }
+          });
 
         // Check if business is favorited
         const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
@@ -127,12 +134,11 @@ const BusinessDetail = () => {
       const res2 = await fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${id}`);
       const data2 = await res2.json();
       if (data2.success && Array.isArray(data2.photos)) {
-        setGalleryImages(
-          data2.photos.map(img => ({
-            url: (img.url || img) + '?t=' + Date.now(),
-            caption: img.caption || ''
-          }))
-        );
+        const galleryImages = data2.photos.map(img => ({
+          url: img.src,
+          caption: img.alt || ''
+        }));
+        setGalleryImages(galleryImages);
       }
       if (fileInputRef.current) fileInputRef.current.value = '';
     } else {
@@ -214,7 +220,7 @@ const BusinessDetail = () => {
   return (
     <Container className="py-5">
       {/* Image Upload Option */}
-      <div className="mb-3">
+      {/* <div className="mb-3">
         <input
           type="file"
           multiple
@@ -224,7 +230,7 @@ const BusinessDetail = () => {
           disabled={uploading}
         />
         {uploading && <span style={{ marginLeft: 10 }}>Uploading...</span>}
-      </div>
+      </div> */}
       {/* Image Gallery Grid */}
       <div className="mb-4">
         <ImageGallery images={galleryImages && galleryImages.length > 0 ? galleryImages : defaultGalleryImages} />

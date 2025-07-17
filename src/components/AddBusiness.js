@@ -13,6 +13,38 @@ import { useDropzone } from 'react-dropzone';
 
 
 const AddBusiness = () => {
+     // ...other state...
+  const [name, setName] = useState('');
+  const [category, setCategory] = useState('');
+  const [city, setCity] = useState('');
+  const [description, setDescription] = useState('');
+  const [generating, setGenerating] = useState(false);
+
+  // ...rest of your code...
+
+  const handleGenerateDescription = async () => {
+    setGenerating(true);
+    try {
+      const res = await fetch('https://blistbackend.aihelth.com/blistserver/api/generate_description.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          category: formData.category,
+          city: formData.city
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setFormData({ ...formData, description: data.description });
+      } else {
+        alert(data.error || 'Failed to generate description');
+      }
+    } catch (err) {
+      alert('Error connecting to AI API');
+    }
+    setGenerating(false);
+  };
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
         name: '',
@@ -120,7 +152,7 @@ const AddBusiness = () => {
                                             type="text"
                                             name="name"
                                             value={formData.name}
-                                            onChange={handleChange}
+                                            onChange={e => setFormData({ ...formData, name: e.target.value })}
                                             isInvalid={!!errors.name}
                                             placeholder="Business Name"
                                         />
@@ -185,7 +217,7 @@ const AddBusiness = () => {
                                             type="text"
                                             name="city"
                                             value={formData.city}
-                                            onChange={handleChange}
+                                            onChange={e => setFormData({ ...formData, city: e.target.value })}
                                             isInvalid={!!errors.city}
                                             placeholder="City"
                                         />
@@ -274,7 +306,7 @@ const AddBusiness = () => {
                                             type="text"
                                             name="category"
                                             value={formData.category}
-                                            onChange={handleChange}
+                                            onChange={e => setFormData({ ...formData, category: e.target.value })}
                                             isInvalid={!!errors.category}
                                             placeholder="Category"
                                         />
@@ -288,6 +320,17 @@ const AddBusiness = () => {
                       
                         <Row>
                             <Col md={12}>
+                                {/* AI Description Button */}
+                                <Button
+                                    type="button"
+                                    variant="outline-info"
+                                    onClick={handleGenerateDescription}
+                                    disabled={generating || !formData.name || !formData.category || !formData.city}
+                                    className="mb-2"
+                                >
+                                    {generating ? 'Generating...' : 'Generate Description with AI'}
+                                </Button>
+                                {/* Description Field */}
                                 <Form.Group className="mb-3">
                                     <Form.Label>Description</Form.Label>
                                     <div className="input-group">
@@ -299,7 +342,7 @@ const AddBusiness = () => {
                                             rows={3}
                                             name="description"
                                             value={formData.description}
-                                            onChange={handleChange}
+                                            onChange={e => setFormData({ ...formData, description: e.target.value })}
                                             isInvalid={!!errors.description}
                                             placeholder="Description"
                                         />

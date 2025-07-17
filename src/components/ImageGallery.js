@@ -82,10 +82,10 @@ const ImageGallery = ({ images, initialImage = 0 }) => {
   return (
     <>
       <div className="image-gallery-grid">
-        {images.slice(0, 4).map((image, index) => (
+        {images.slice(0, 3).map((image, index) => (
           <motion.div
             key={index}
-            className={`gallery-item ${index === 0 ? 'main-image' : ''}`}
+            className={`gallery-item${index === 0 ? ' main-image' : ''}`}
             whileHover={{ scale: 1.02 }}
             onClick={() => handleImageClick(index)}
           >
@@ -95,12 +95,6 @@ const ImageGallery = ({ images, initialImage = 0 }) => {
               className="w-100 h-100"
               style={{ objectFit: 'cover' }}
             />
-            {index === 3 && images.length > 4 && (
-              <div className="more-images">
-                <FaSearch />
-                <span>+{images.length - 4} more</span>
-              </div>
-            )}
           </motion.div>
         ))}
       </div>
