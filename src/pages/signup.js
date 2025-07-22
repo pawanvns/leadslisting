@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FaUser, FaEnvelope, FaLock } from 'react-icons/fa';
 import './Signup.css';
 import { ROUTES } from '../constants/Constants';
+import { API_BASE_URL } from '../services/api';
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -57,7 +58,7 @@ const Signup = () => {
     }
 
     try {
-      const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/signup.php', {
+      const response = await fetch(`${API_BASE_URL}/signup.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

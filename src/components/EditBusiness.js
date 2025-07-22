@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { Alert, Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { FaBars, FaFileImage } from 'react-icons/fa';
-import { businessApi } from '../services/api';
+import { businessApi, API_BASE_URL } from '../services/api';
 import { ROUTES, MESSAGES } from '../constants/Constants';
 import { validateForm, businessValidationSchema } from '../utils/validation';
 import { useAuth } from '../context/AuthContext';
@@ -111,7 +111,7 @@ const EditBusiness = () => {
       if (profilePhoto) {
         formDataToSend.append('profile_photo', profilePhoto);
       }
-      await fetch('https://blistbackend.aihelth.com/blistserver/api/updateBusiness.php', {
+      await fetch(`${API_BASE_URL}/updateBusiness.php`, {
         method: 'POST',
         body: formDataToSend,
       });

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Form, Button, Container, Alert } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import { businessApi } from '../services/api';
+import { businessApi, API_BASE_URL } from '../services/api';
 import { ROUTES, MESSAGES } from '../constants/Constants';
 import { validateForm, businessValidationSchema } from '../utils/validation';
 import Sidebar from './Sidebar'; // Import the reusable Sidebar component
@@ -25,7 +25,7 @@ const AddBusiness = () => {
   const handleGenerateDescription = async () => {
     setGenerating(true);
     try {
-      const res = await fetch('https://blistbackend.aihelth.com/blistserver/api/generate_description.php', {
+      const res = await fetch(`${API_BASE_URL}/generate_description.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -109,7 +109,7 @@ const AddBusiness = () => {
                 formDataToSend.append('userId', user.id); // ya 'ownerId', jo aapke backend me hai
             }
 
-            const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/addBusiness.php', {
+            const response = await fetch(`${API_BASE_URL}/addBusiness.php`, {
                 method: 'POST',
                 body: formDataToSend
             });

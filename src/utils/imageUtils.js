@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../services/api';
 // Utility function to construct proper image URLs
 export const getImageUrl = (imagePath) => {
   if (!imagePath) return null;
@@ -8,7 +9,7 @@ export const getImageUrl = (imagePath) => {
   }
   
   // If it's a relative path, construct the full URL
-  const apiBaseUrl = process.env.REACT_APP_API_URL || 'https://blistbackend.aihelth.com/blistserver/api';
+  const apiBaseUrl = API_BASE_URL;
   return `${apiBaseUrl}/${imagePath}`;
 };
 

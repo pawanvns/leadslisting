@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import DashboardLayout from './DashboardLayout';
 import { Card, Row, Col, Button, Badge, Spinner, Alert } from 'react-bootstrap';
 import { FaEnvelope, FaReply } from 'react-icons/fa';
+import { API_BASE_URL } from '../services/api';
 
 const DashboardMessages = () => {
   const [messages, setMessages] = useState([]);
@@ -9,7 +10,7 @@ const DashboardMessages = () => {
 
   useEffect(() => {
     // Replace with your actual API endpoint
-    fetch('https://blistbackend.aihelth.com/blistserver/api/get_messages.php')
+    fetch(`${API_BASE_URL}/get_messages.php`)
       .then(res => res.json())
       .then(data => {
         if (data.success && Array.isArray(data.messages)) {

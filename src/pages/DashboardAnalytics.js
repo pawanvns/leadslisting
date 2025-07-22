@@ -4,7 +4,7 @@ import { AuthContext } from '../context/AuthContext';
 import { Line } from 'react-chartjs-2';
 import { Chart, LineElement, PointElement, LinearScale, CategoryScale, Legend, Tooltip } from 'chart.js';
 import { useAuth } from '../context/AuthContext';
-import { businessApi } from '../services/api';
+import { businessApi, API_BASE_URL } from '../services/api';
 
 Chart.register(LineElement, PointElement, LinearScale, CategoryScale, Legend, Tooltip);
 
@@ -35,7 +35,7 @@ const DashboardAnalytics = () => {
   useEffect(() => {
     if (!selectedBusinessId) return;
     setLoading(true);
-    fetch(`https://blistbackend.aihelth.com/blistserver/api/get_analytics.php?business_id=${selectedBusinessId}&range=${range}`)
+    fetch(`${API_BASE_URL}/get_analytics.php?business_id=${selectedBusinessId}&range=${range}`)
       .then(res => res.json())
       .then(data => {
         setStats(data.data || []);

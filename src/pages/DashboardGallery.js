@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import DashboardLayout from './DashboardLayout';
 import ImageGallery from '../components/ImageGallery';
 import { useAuth } from '../context/AuthContext';
-import { businessApi } from '../services/api';
+import { businessApi, API_BASE_URL } from '../services/api';
 import { getBusinessPhotoUrl, getFallbackImage } from '../utils/imageUtils';
 
 const DashboardGallery = () => {
@@ -35,7 +35,7 @@ const DashboardGallery = () => {
   useEffect(() => {
     if (selectedBusiness) {
       setLoading(true);
-      fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${selectedBusiness}`)
+      fetch(`${API_BASE_URL}/getPhotos.php?listing_id=${selectedBusiness}`)
         .then(res => res.json())
         .then(data => {
           if (data.success && Array.isArray(data.photos)) {
@@ -61,7 +61,7 @@ const DashboardGallery = () => {
     }
     formData.append('listing_id', selectedBusiness);
     setUploading(true);
-    fetch('https://blistbackend.aihelth.com/blistserver/api/multipaluploadPhoto.php', {
+    fetch(`${API_BASE_URL}/multipaluploadPhoto.php`, {
       method: 'POST',
       body: formData
     })
@@ -70,7 +70,7 @@ const DashboardGallery = () => {
         setUploading(false);
         if (data.success) {
           // Refresh images after upload
-          fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${selectedBusiness}`)
+          fetch(`${API_BASE_URL}/getPhotos.php?listing_id=${selectedBusiness}`)
             .then(res => res.json())
             .then(data => {
               if (data.success && Array.isArray(data.photos)) {
@@ -92,7 +92,7 @@ const DashboardGallery = () => {
 
   const handleDelete = (imageId) => {
     if (!window.confirm('Delete this image?')) return;
-    fetch('https://blistbackend.aihelth.com/blistserver/api/delete_gallery_image.php', {
+    fetch(`${API_BASE_URL}/delete_gallery_image.php`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ image_id: imageId })
@@ -104,7 +104,7 @@ const DashboardGallery = () => {
   };
 
   const handleSetCover = (imageId) => {
-    fetch('https://blistbackend.aihelth.com/blistserver/api/set_cover_image.php', {
+    fetch(`${API_BASE_URL}/set_cover_image.php`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ image_id: imageId, business_id: selectedBusiness })
@@ -112,7 +112,7 @@ const DashboardGallery = () => {
       .then(res => res.json())
       .then(() => {
         // Refresh images to update cover status
-        return fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${selectedBusiness}`);
+        return fetch(`${API_BASE_URL}/getPhotos.php?listing_id=${selectedBusiness}`);
       })
       .then(res => res.json())
       .then(data => {

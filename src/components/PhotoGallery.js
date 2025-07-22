@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../services/api';
 
 const PhotoGallery = ({ listingId }) => {
     const [photos, setPhotos] = useState([]);
     const [selected, setSelected] = useState(null);
     const [uploading, setUploading] = useState(false);
-
-    const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'https://blistbackend.aihelth.com/blistserver/api';
 
     // Set your fixed listing_id here
     // const fixedListingId = 123; // Change this to the actual listing_id you want to send

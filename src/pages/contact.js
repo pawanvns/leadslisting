@@ -3,6 +3,7 @@ import { Container, Form, Button, Alert, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaUser, FaPaperPlane, FaClock, FaGlobe } from 'react-icons/fa';
 import './Contact.css';
+import { API_BASE_URL } from '../services/api';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -31,7 +32,7 @@ const Contact = () => {
 
     try {
       // Send data to your PHP backend
-      const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/save_emails.php', {
+      const response = await fetch(`${API_BASE_URL}/save_emails.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

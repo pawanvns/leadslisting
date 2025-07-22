@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // API base URL
-const API_BASE_URL = 'https://blistbackend.aihelth.com/blistserver/api';
+export const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'https://blistbackend.aihelth.com/blistserver/api';
 
 // Create axios instance with default config
 const api = axios.create({
@@ -192,30 +192,34 @@ export const reviewsApi = {
 };
 
 // Contact API endpoints
-export const contactApi = {
-    sendEmail: async (contactData) => {
-        try {
-            const response = await api.post('https://blistbackend.aihelth.com/blistserver/api/send_email.php', contactData);
-            return response;
-        } catch (error) {
-            console.error('Error sending contact email:', error);
-            throw error;
+export const SaveLeadApi = {
+    sendLead: async (formData) => {
+        const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/save_leads.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        const data = await response.json();
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || 'Failed to save lead');
         }
-    },
+        return data;
+    }
 };
 
-// export async function saveEmails(emails) {
-//   const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/save_emails.php', {
+
+// export async function sendContactEmail({ name, email, message }) {
+//   return fetch('https://blistbackend.aihelth.com/blistserver/api/send_email.php', {
 //     method: 'POST',
 //     headers: { 'Content-Type': 'application/json' },
-//     body: JSON.stringify({ emails }), 
+//     body: JSON.stringify({ name, email, message })
 //   });
-//   return await response.json();
 // }
+
 
 export async function saveContactForm({ name, email, message }) {
   try {
-    const response = await fetch('https://blistbackend.aihelth.com/blistserver/api/save_emails.php', {
+    const response = await fetch(`${API_BASE_URL}/save_leads.php`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, message }),

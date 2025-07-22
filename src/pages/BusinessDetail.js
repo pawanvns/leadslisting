@@ -6,7 +6,7 @@ import ContactThisBusiness from '../components/ContactThisBusiness';
 import BusinessHours from '../components/BusinessHours';
 import Location from '../components/Location';
 import Connectwithus from '../components/Connectwithus';
-import { businessApi, reviewsApi } from '../services/api';
+import { businessApi, reviewsApi, API_BASE_URL } from '../services/api';
 import { FaStar, FaHeart, FaShare, FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa';
 import RatingDistribution from '../components/RatingDistribution';
 import ImageGallery from '../components/ImageGallery';
@@ -76,7 +76,7 @@ const BusinessDetail = () => {
         setReviews(reviewsData);
 
         // Fetch gallery images uploaded by user
-        fetch('https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=' + id)
+        fetch(`${API_BASE_URL}/getPhotos.php?listing_id=${id}`)
           .then(res => res.json())
           .then(data => {
             if (data.success && Array.isArray(data.photos)) {
@@ -122,7 +122,7 @@ const BusinessDetail = () => {
       formData.append('images[]', file);
     }
     formData.append('business_id', id);
-    const res = await fetch('https://blistbackend.aihelth.com/blistserver/api/upload_gallery.php', {
+    const res = await fetch(`${API_BASE_URL}/upload_gallery.php`, {
       method: 'POST',
       body: formData
     });
@@ -131,7 +131,7 @@ const BusinessDetail = () => {
     const data = await res.json();
     if (data.success) {
       // Re-fetch gallery images
-      const res2 = await fetch(`https://blistbackend.aihelth.com/blistserver/api/getPhotos.php?listing_id=${id}`);
+      const res2 = await fetch(`${API_BASE_URL}/getPhotos.php?listing_id=${id}`);
       const data2 = await res2.json();
       if (data2.success && Array.isArray(data2.photos)) {
         const galleryImages = data2.photos.map(img => ({

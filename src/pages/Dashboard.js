@@ -225,7 +225,7 @@ const Dashboard = () => {
               transition={{ duration: 0.5 }}
             >
               <div className="dashboard-header">
-                <h1 className="dashboard-title">My Businesses</h1>
+                <h1 className="dashboard-title">My Dashboard</h1>
                 <p className="dashboard-subtitle">Manage and update your business listings</p>
                 <Button className="add-business-btn" onClick={handleAddBusiness}>
                   <FaPlus className="me-2" />

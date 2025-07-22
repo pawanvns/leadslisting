@@ -7,6 +7,7 @@ import { businessApi } from '../services/api';
 import { ROUTES, MESSAGES } from '../constants/Constants';
 import { useAuth } from '../context/AuthContext';
 import { getImageUrl } from '../constants/Constants';
+import { API_BASE_URL } from '../services/api';
 
 const BusinessList = () => {
     const navigate = useNavigate();
@@ -66,7 +67,7 @@ const BusinessList = () => {
 
     const handleViewBusiness = (businessId) => {
         // 1. Increment the view count
-        fetch('https://blistbackend.aihelth.com/blistserver/api/increment_view.php', {
+        fetch(`${API_BASE_URL}/increment_view.php`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ business_id: businessId }),

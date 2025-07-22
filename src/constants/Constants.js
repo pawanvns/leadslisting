@@ -2,6 +2,8 @@
  * Application-wide constants
  */
 
+import { API_BASE_URL } from '../services/api';
+
 // API Configuration
 export const API = {
     ROOT_URL: process.env.REACT_APP_API_ROOT_URL || 'https://blistbackend.aihelth.com/blistserver',
@@ -91,6 +93,6 @@ export const THEME = {
 export function getImageUrl(photo) {
   if (!photo) return '/assets/images/default.jpg'; // fallback image
   if (photo.startsWith('http')) return photo; // absolute URL
-  if (photo.startsWith('uploads/')) return `https://blistbackend.aihelth.com/blistserver/api/${photo}`; // backend uploads
+  if (photo.startsWith('uploads/')) return `${API_BASE_URL}/${photo}`; // backend uploads
   return `/assets/images/${photo}`; // local image
 }

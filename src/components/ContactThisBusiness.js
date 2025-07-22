@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { Form, Button, Alert, Spinner } from 'react-bootstrap';
-import { contactApi } from '../services/api';
+//import { contactApi } from '../services/api';
+import { SaveLeadApi } from '../services/api';
+import { Link } from 'react-router-dom';
+//import './Sidebar.css';
+
 
 const ContactThisBusiness = () => {
   const [formData, setFormData] = useState({
@@ -27,7 +31,7 @@ const ContactThisBusiness = () => {
     setSuccess(false);
 
     try {
-      await contactApi.sendEmail(formData);
+      await SaveLeadApi.sendLead(formData);
       setSuccess(true);
       setFormData({
         name: '',
