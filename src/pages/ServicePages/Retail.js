@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Button, Badge } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { FaMapMarkerAlt, FaStar, FaPhone, FaGlobe, FaCar } from 'react-icons/fa';
-import './About.css';
-import BannerWithBreadcrumb from '../components/BannerWithBreadcrumb';
-import { businessApi } from '../services/api';
-import { getImageUrl } from '../constants/Constants';
+import { FaMapMarkerAlt, FaStar, FaPhone, FaGlobe, FaShoppingBag } from 'react-icons/fa';
+import '../About.css';
+import BannerWithBreadcrumb from '../../components/BannerWithBreadcrumb';
+import { businessApi } from '../../services/api';
+import { getImageUrl } from '../../constants/Constants';
 import { useNavigate } from 'react-router-dom';
 
-const Automotive = () => {
+const Retail = () => {
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -20,7 +20,7 @@ const Automotive = () => {
             setError(null);
             try {
                 const allBusinesses = await businessApi.fetchAll();
-                setBusinesses(allBusinesses.filter(b => (b.category || '').toLowerCase() === 'automotive'));
+                setBusinesses(allBusinesses.filter(b => (b.category || '').toLowerCase() === 'retail'));
             } catch (err) {
                 setError(err.message || 'Failed to load businesses');
             } finally {
@@ -35,10 +35,10 @@ const Automotive = () => {
     return (
         <div className="about-page">
             <BannerWithBreadcrumb
-                title="Automotive"
+                title="Retail Stores"
                 breadcrumbItems={[
                     { label: 'Home', link: '/' },
-                    { label: 'Automotive' }
+                    { label: 'Retail' }
                 ]}
             />
             <section className="content-section">
@@ -71,7 +71,7 @@ const Automotive = () => {
                                                     />
                                                     <div className="restaurant-overlay">
                                                         <Badge bg="primary" className="cuisine-badge">
-                                                            <FaCar /> Automotive
+                                                            <FaShoppingBag /> Retail
                                                         </Badge>
                                                     </div>
                                                 </div>
@@ -133,4 +133,4 @@ const Automotive = () => {
     );
 };
 
-export default Automotive; 
+export default Retail; 

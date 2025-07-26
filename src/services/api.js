@@ -208,13 +208,6 @@ export const SaveLeadApi = {
 };
 
 
-// export async function sendContactEmail({ name, email, message }) {
-//   return fetch('https://blistbackend.aihelth.com/blistserver/api/send_email.php', {
-//     method: 'POST',
-//     headers: { 'Content-Type': 'application/json' },
-//     body: JSON.stringify({ name, email, message })
-//   });
-// }
 
 
 export async function saveContactForm({ name, email, message }) {

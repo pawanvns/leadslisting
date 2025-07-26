@@ -6,4 +6,5 @@ Disallow: /signup
 Disallow: /admin
 Allow: /
 
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap:https://leadslisting.in/sitemap.xml
+

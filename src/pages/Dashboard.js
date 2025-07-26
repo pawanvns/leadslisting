@@ -11,6 +11,7 @@ import Sidebar from '../components/Sidebar';
 
 const Dashboard = () => {
   const [userBusinesses, setUserBusinesses] = useState([]);
+  const [galleryImages, setGalleryImages] = useState({}); // { businessId: [images] }
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { user } = useAuth();
@@ -30,9 +31,6 @@ const Dashboard = () => {
       setError(null);
       try {
         const allBusinesses = await businessApi.fetchAll();
-        console.log('Fetched businesses:', allBusinesses); // Debug: see structure
-        console.log('Current user:', user);
-        console.log('Type of user.id:', typeof user.id);
         // Filter businesses owned by the logged-in user (try all common field names)
         const myBusinesses = allBusinesses.filter(
           b => String(b.userId) === String(user.id) ||
@@ -41,6 +39,18 @@ const Dashboard = () => {
                String(b.ownerid) === String(user.id)
         );
         setUserBusinesses(myBusinesses);
+        // Fetch gallery images for each business
+        const imagesObj = {};
+        await Promise.all(myBusinesses.map(async (biz) => {
+          try {
+            const res = await fetch(`${process.env.REACT_APP_API_URL || 'https://blistbackend.aihelth.com/blistserver/api'}/getPhotos.php?listing_id=${biz.id}`);
+            const data = await res.json();
+            if (data.success && Array.isArray(data.photos) && data.photos.length > 0) {
+              imagesObj[biz.id] = data.photos;
+            }
+          } catch (e) {}
+        }));
+        setGalleryImages(imagesObj);
       } catch (err) {
         setError('Failed to load your businesses.');
         setUserBusinesses([]);
@@ -119,105 +129,118 @@ const Dashboard = () => {
   return (
     <div className="dashboard-page">
       {/* Mobile Hamburger Button */}
-      <button
-        className="mobile-sidebar-toggle-btn d-md-none"
-        style={{
-          position: 'fixed',
-          top: 20,
-          left: 20,
-          zIndex: 2100,
-          background: 'white',
-          border: 'none',
-          borderRadius: 8,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-          fontSize: 28,
-          width: 48,
-          height: 48,
-          display: window.innerWidth > 768 ? 'none' : 'block',
-        }}
-        onClick={() => setIsMobileSidebarOpen(true)}
-      >
-        <FaBars />
-      </button>
-      {/* Sidebar Overlay for Mobile */}
-      {isMobileSidebarOpen && window.innerWidth <= 768 && (
+      {/* Only show mobile sidebar and hamburger on mobile screens */}
+      {window.innerWidth <= 768 && (
         <>
-          <div
-            className="sidebar-backdrop"
+          <button
+            className="mobile-sidebar-toggle-btn"
             style={{
               position: 'fixed',
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100vh',
-              background: 'rgba(0,0,0,0.4)',
-              zIndex: 1999,
+              top: 20,
+              left: 20,
+              zIndex: 2100,
+              background: 'white',
+              border: 'none',
+              borderRadius: 8,
+              boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+              fontSize: 28,
+              width: 48,
+              height: 48,
+              display: isMobileSidebarOpen ? 'none' : 'block',
             }}
-            onClick={() => setIsMobileSidebarOpen(false)}
-          />
-          <div
-            className="sidebar-overlay"
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              height: '100vh',
-              width: '80vw',
-              maxWidth: 300,
-              background: '#222',
-              color: 'white',
-              zIndex: 2000,
-              boxShadow: '2px 0 16px rgba(0,0,0,0.2)',
-              transition: 'transform 0.3s',
-              display: 'flex',
-              flexDirection: 'column',
-            }}
+            onClick={() => setIsMobileSidebarOpen(true)}
           >
-            <button
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'white',
-                fontSize: 28,
-                alignSelf: 'flex-end',
-                margin: 16,
-                zIndex: 2001,
-              }}
-              onClick={() => setIsMobileSidebarOpen(false)}
-            >
-              <FaTimes />
-            </button>
-            <Sidebar
-              collapsed={false}
-              onLinkClick={() => setIsMobileSidebarOpen(false)}
-            />
-          </div>
+            <FaBars />
+          </button>
+          {isMobileSidebarOpen && (
+            <>
+              <div
+                className="sidebar-backdrop"
+                style={{
+                  position: 'fixed',
+                  top: 0,
+                  left: 0,
+                  width: '100vw',
+                  height: '100vh',
+                  background: 'rgba(0,0,0,0.4)',
+                  zIndex: 1999,
+                }}
+                onClick={() => setIsMobileSidebarOpen(false)}
+              />
+              <div
+                className="sidebar-overlay"
+                style={{
+                  position: 'fixed',
+                  top: 0,
+                  left: 0,
+                  height: '100vh',
+                  width: '80vw',
+                  maxWidth: 300,
+                  background: '#222',
+                  color: 'white',
+                  zIndex: 2000,
+                  boxShadow: '2px 0 16px rgba(0,0,0,0.2)',
+                  transition: 'transform 0.3s',
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                <button
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'white',
+                    fontSize: 28,
+                    alignSelf: 'flex-end',
+                    margin: 16,
+                    zIndex: 2001,
+                  }}
+                  onClick={() => setIsMobileSidebarOpen(false)}
+                >
+                  <FaTimes />
+                </button>
+                <Sidebar
+                  collapsed={false}
+                  mobileOpen={isMobileSidebarOpen}
+                  onMobileToggle={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
+                  onLinkClick={() => setIsMobileSidebarOpen(false)}
+                />
+              </div>
+            </>
+          )}
         </>
       )}
       <Container fluid>
         <Row>
-          {/* Desktop Sidebar (hidden on mobile) */}
-          <Col md={sidebarCollapsed ? 1 : 2} className="p-0 position-relative d-none d-md-block">
-            <button
-              className="sidebar-toggle-btn"
-              onClick={() => setSidebarCollapsed((prev) => !prev)}
-              style={{
-                position: 'absolute',
-                top: 10,
-                left: sidebarCollapsed ? 10 : 180,
-                zIndex: 1001,
-                background: 'none',
-                border: 'none',
-                color: '#333',
-                fontSize: 24,
-                cursor: 'pointer',
-                transition: 'left 0.2s',
-              }}
-            >
-              {sidebarCollapsed ? <FaBars /> : <FaTimes />}
-            </button>
-            <Sidebar collapsed={sidebarCollapsed} />
-          </Col>
+          {/* Desktop Sidebar (only on md+ screens) */}
+          {window.innerWidth > 768 && (
+            <Col md={sidebarCollapsed ? 1 : 2} className="p-0 position-relative">
+              <button
+                className="sidebar-toggle-btn"
+                onClick={() => setSidebarCollapsed((prev) => !prev)}
+                style={{
+                  position: 'absolute',
+                  top: 10,
+                  left: sidebarCollapsed ? 10 : 180,
+                  zIndex: 1001,
+                  background: 'none',
+                  border: 'none',
+                  color: '#333',
+                  fontSize: 24,
+                  cursor: 'pointer',
+                  transition: 'left 0.2s',
+                }}
+              >
+                {sidebarCollapsed ? <FaBars /> : <FaTimes />}
+              </button>
+              <Sidebar
+                collapsed={sidebarCollapsed}
+                mobileOpen={false}
+                onMobileToggle={() => {}}
+                onLinkClick={() => {}}
+              />
+            </Col>
+          )}
           <Col md={sidebarCollapsed ? 11 : 10} className="p-4">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -263,12 +286,13 @@ const Dashboard = () => {
                       >
                         <Card className="business-card h-100 shadow-sm">
                           <div className="business-image-container">
-                            <img
-                              src={business.profile_photo || getDefaultImage(business.category)}
+                            <Card.Img
+                              variant="top"
+                              src={getImageUrl(business.profile_photo || business.photo)}
                               alt={business.name}
-                              className="business-image"
+                              style={{ height: '200px', objectFit: 'cover' }}
                               onError={(e) => {
-                                e.target.src = getDefaultImage(business.category);
+                                e.target.style.display = 'none';
                               }}
                             />
                             <div className="business-overlay">
@@ -343,4 +367,12 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard; 
+export default Dashboard;
+
+// Helper to get full image URL
+function getImageUrl(path) {
+  if (!path) return '';
+  if (typeof path === 'string' && (path.startsWith('http://') || path.startsWith('https://'))) return path;
+  // Adjust the base URL as per your backend
+  return `${process.env.REACT_APP_IMAGE_BASE_URL || 'https://blistbackend.aihelth.com/blistserver/api/'}` + (path ? path.replace(/^\/+/, '') : '');
+}

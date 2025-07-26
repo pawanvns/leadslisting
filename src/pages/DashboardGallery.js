@@ -90,18 +90,71 @@ const DashboardGallery = () => {
       });
   };
 
-  const handleDelete = (imageId) => {
-    if (!window.confirm('Delete this image?')) return;
-    fetch(`${API_BASE_URL}/delete_gallery_image.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image_id: imageId })
-    })
-      .then(res => res.json())
-      .then(() => {
-        setImages(images.filter(img => img.id !== imageId));
-      });
-  };
+  // const handleDelete = (imageId) => {
+  //   if (!window.confirm('Delete this image?')) return;
+  //   fetch(`${API_BASE_URL}/delete_gallery_image.php`, {
+  //     method: 'DELETE',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify({ image_id: imageId })
+  //   })
+  //     .then(res => res.json())
+  //     .then(data => {
+  //       if (data.success) {
+  //         // Refresh images from backend to ensure permanent delete
+  //         fetch(`${API_BASE_URL}/getPhotos.php?listing_id=${selectedBusiness}`)
+  //           .then(res => res.json())
+  //           .then(data2 => {
+  //             if (data2.success && Array.isArray(data2.photos)) {
+  //               setImages(data2.photos);
+  //             } else {
+  //               setImages([]);
+  //             }
+  //           });
+  //       } else {
+  //         alert(data.message || 'Failed to delete image.');
+  //       }
+  //     })
+  //     .catch(() => {
+  //       alert('Failed to delete image.');
+  //     });
+  // };
+
+
+ const handleDelete = async (imageId) => {
+  const confirmDelete = window.confirm('Delete this image?');
+  if (!confirmDelete) return;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/delete_gallery_image.php`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ image_id: imageId }) // ✅ correct key
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      // Refresh images after successful deletion
+      const refresh = await fetch(`${API_BASE_URL}/getPhotos.php?listing_id=${selectedBusiness}`);
+      const newData = await refresh.json();
+
+      if (newData.success && Array.isArray(newData.photos)) {
+        setImages(newData.photos);
+      } else {
+        setImages([]);
+      }
+    } else {
+      alert(data.message || 'Failed to delete image.');
+    }
+  } catch (error) {
+    console.error('Delete error:', error);
+    alert('Failed to delete image.');
+  }
+};
+
+
 
   const handleSetCover = (imageId) => {
     fetch(`${API_BASE_URL}/set_cover_image.php`, {
@@ -123,7 +176,8 @@ const DashboardGallery = () => {
   // Map images for gallery
   const galleryImages = images
     .map(img => ({
-      url: img.src,
+      id: img.id,
+      url: img.src, // src must be set in backend as file_path
       caption: img.alt || ''
     }))
     .slice(0, 6); // Show up to 6 images
@@ -179,10 +233,24 @@ const DashboardGallery = () => {
           />
           {uploading && <span style={{ marginLeft: 10 }}>Uploading...</span>}
         </div>
-        <ImageGallery images={galleryImages} />
+        <div className="gallery-grid">
+          {galleryImages.map((img, idx) => (
+            <div key={idx} className="gallery-item" style={{ position: 'relative', display: 'inline-block', margin: '10px' }}>
+              <img src={img.url} alt={img.caption} style={{ width: '200px', height: '140px', objectFit: 'cover', borderRadius: '8px' }} />
+              <button
+                style={{ position: 'absolute', top: 8, right: 8, background: 'rgba(255,0,0,0.8)', color: '#fff', border: 'none', borderRadius: '50%', width: 32, height: 32, cursor: 'pointer', fontWeight: 'bold', fontSize: 18 }}
+                onClick={() => handleDelete(img.id)}
+                title="Delete image"
+              >
+                &times;
+              </button>
+              <div style={{ textAlign: 'center', marginTop: 6, fontSize: 14 }}>{img.caption}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </DashboardLayout>
   );
 };
 
-export default DashboardGallery; 
+export default DashboardGallery;

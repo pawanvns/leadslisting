@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Button, Badge } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { FaMapMarkerAlt, FaStar, FaPhone, FaGlobe, FaShoppingBag } from 'react-icons/fa';
-import './About.css';
-import BannerWithBreadcrumb from '../components/BannerWithBreadcrumb';
-import { businessApi } from '../services/api';
-import { getImageUrl } from '../constants/Constants';
+import { FaMapMarkerAlt, FaStar, FaPhone, FaGlobe, FaUtensils } from 'react-icons/fa';
+import '../About.css';
+import BannerWithBreadcrumb from '../../components/BannerWithBreadcrumb';
+import '../ServicePage.css';
+import { businessApi } from '../../services/api';
+import { getImageUrl } from '../../constants/Constants';
 import { useNavigate } from 'react-router-dom';
 
-const Retail = () => {
+const Restaurants = () => {
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -20,7 +21,7 @@ const Retail = () => {
             setError(null);
             try {
                 const allBusinesses = await businessApi.fetchAll();
-                setBusinesses(allBusinesses.filter(b => (b.category || '').toLowerCase() === 'retail'));
+                setBusinesses(allBusinesses.filter(b => (b.category || '').toLowerCase() === 'restaurants'));
             } catch (err) {
                 setError(err.message || 'Failed to load businesses');
             } finally {
@@ -35,10 +36,10 @@ const Retail = () => {
     return (
         <div className="about-page">
             <BannerWithBreadcrumb
-                title="Retail Stores"
+                title="Restaurants"
                 breadcrumbItems={[
                     { label: 'Home', link: '/' },
-                    { label: 'Retail' }
+                    { label: 'Restaurants' }
                 ]}
             />
             <section className="content-section">
@@ -71,7 +72,7 @@ const Retail = () => {
                                                     />
                                                     <div className="restaurant-overlay">
                                                         <Badge bg="primary" className="cuisine-badge">
-                                                            <FaShoppingBag /> Retail
+                                                            <FaUtensils /> Restaurants
                                                         </Badge>
                                                     </div>
                                                 </div>
@@ -133,4 +134,4 @@ const Retail = () => {
     );
 };
 
-export default Retail; 
+export default Restaurants; 

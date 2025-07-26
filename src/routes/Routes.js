@@ -1,3 +1,4 @@
+import DownloadVisitingCards from '../pages/DownloadVisitingCards';
 import React, { useEffect, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import BusinessList from '../components/BusinessList';
@@ -11,17 +12,35 @@ import ViewBusiness from '../pages/ViewBusiness';
 import Dashboard from '../pages/Dashboard';
 import Login from '../pages/login';
 import FAQ from '../pages/faq';
-import Restaurants from '../pages/restaurants';
-import Healthcare from '../pages/healthcare';
-import Retail from '../pages/retail';
-import Services from '../pages/services';
-import Entertainment from '../pages/entertainment';
-import Automotive from '../pages/automotive';
+import Restaurants from '../pages/ServicePages/Restaurants';
+import Healthcare from '../pages/ServicePages/Healthcare';
+import Retail from '../pages/ServicePages/Retail';
+import Entertainment from '../pages/ServicePages/Entertainment';
+import Automotive from '../pages/ServicePages/Automotive';
+import Hotels from '../pages/ServicePages/Hotels';
+import Hospitals from '../pages/ServicePages/Hospitals';
+import BeautySpa from '../pages/ServicePages/BeautySpa';
+import CourierService from '../pages/ServicePages/CourierService';
+import Contractors from '../pages/ServicePages/Contractors';
+import WeddingPlanning from '../pages/ServicePages/WeddingPlanning';
+import RentHire from '../pages/ServicePages/RentHire';
+import HomeDecor from '../pages/ServicePages/HomeDecor';
+import PetShops from '../pages/ServicePages/PetShops';
+import EstateAgent from '../pages/ServicePages/EstateAgent';
+import EventOrganisers from '../pages/ServicePages/EventOrganisers';
+import Education from '../pages/ServicePages/Education';
+import DrivingSchools from '../pages/ServicePages/DrivingSchools';
+import Dentists from '../pages/ServicePages/Dentists';
+import PGHostels from '../pages/ServicePages/PGHostels';
+import PopularCategories from '../pages/PopularCategories';
+import Loans from '../pages/ServicePages/Loans';
+import Gym from '../pages/ServicePages/Gym';
 import Privacy from '../pages/privacy';
 import Terms from '../pages/terms';
 import Cookies from '../pages/cookies';
 import SearchResults from '../pages/SearchResults';
 import OurStory from '../pages/ourstory';
+import ServiceCategoriesGridPage from '../pages/ServiceCategoriesGridPage';
 import { Form } from 'react-bootstrap';
 import PhotoGallery from '../components/PhotoGallery';
 import DashboardLayout from '../pages/DashboardLayout';
@@ -36,6 +55,7 @@ import DashboardAnalytics from '../pages/DashboardAnalytics';
 import DashboardProfileSettings from '../pages/DashboardProfileSettings';
 import DashboardBilling from '../pages/DashboardBilling';
 import DashboardSupport from '../pages/DashboardSupport';
+import NotFound from '../pages/NotFound';
 
 // Component to handle client-side routing redirects
 const RouteHandler = () => {
@@ -52,26 +72,6 @@ const RouteHandler = () => {
     }, [location, navigate]);
 
     return null;
-};
-
-// 404 Page Component
-const NotFound = () => {
-    return (
-        <div className="container mt-5 text-center">
-            <div className="row justify-content-center">
-                <div className="col-md-6">
-                    <h1 className="display-1 text-muted">404</h1>
-                    <h2 className="mb-4">Page Not Found</h2>
-                    <p className="lead mb-4">
-                        The page you're looking for doesn't exist or has been moved.
-                    </p>
-                    <a href="/" className="btn btn-primary">
-                        Go to Home
-                    </a>
-                </div>
-            </div>
-        </div>
-    );
 };
 
 const AppRoutes = () => {
@@ -109,12 +109,33 @@ const AppRoutes = () => {
                 
                 {/* Footer Pages */}
                 <Route path="/faq" element={<FAQ />} />
+              
+                <Route path="/download-visiting-cards" element={<DownloadVisitingCards />} />
+                <Route path="/services-grid" element={<ServiceCategoriesGridPage />} />
                 <Route path="/restaurants" element={<Restaurants />} />
                 <Route path="/healthcare" element={<Healthcare />} />
                 <Route path="/retail" element={<Retail />} />
-                <Route path="/services" element={<Services />} />
+              
                 <Route path="/entertainment" element={<Entertainment />} />
                 <Route path="/automotive" element={<Automotive />} />
+                <Route path="/hotels" element={<Hotels />} />
+                <Route path="/hospitals" element={<Hospitals />} />
+                <Route path="/beautyspa" element={<BeautySpa />} />
+                <Route path="/courierservice" element={<CourierService />} />
+                <Route path="/contractors" element={<Contractors />} />
+                <Route path="/weddingplanning" element={<WeddingPlanning />} />
+                <Route path="/renthire" element={<RentHire />} />
+                <Route path="/homedecor" element={<HomeDecor />} />
+                <Route path="/petshops" element={<PetShops />} />
+                <Route path="/estateagent" element={<EstateAgent />} />
+                <Route path="/eventorganisers" element={<EventOrganisers />} />
+                <Route path="/education" element={<Education />} />
+                <Route path="/drivingschools" element={<DrivingSchools />} />
+                <Route path="/dentists" element={<Dentists />} />
+                <Route path="/pghostels" element={<PGHostels />} />
+                <Route path="/popularcategories" element={<PopularCategories />} />
+                <Route path="/loans" element={<Loans />} />
+                <Route path="/gym" element={<Gym />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/cookies" element={<Cookies />} />

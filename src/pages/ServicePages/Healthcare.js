@@ -1,17 +1,39 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Card, Button, Badge } from 'react-bootstrap';
+import { Container, Row, Col, Card, Form, Button, Badge, InputGroup } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { FaMapMarkerAlt, FaStar, FaPhone, FaGlobe, FaFilm } from 'react-icons/fa';
-import './About.css';
-import BannerWithBreadcrumb from '../components/BannerWithBreadcrumb';
-import { businessApi } from '../services/api';
-import { getImageUrl } from '../constants/Constants';
+import { 
+    FaSearch, 
+    FaMapMarkerAlt, 
+    FaStar, 
+    FaClock, 
+    FaPhone, 
+    FaGlobe,
+    FaFilter,
+    FaSort,
+    FaUserMd,
+    FaStethoscope,
+    FaHeartbeat,
+    FaTooth,
+    FaEye,
+    FaBrain,
+    FaBaby
+} from 'react-icons/fa';
+import '../About.css';
+import { businessApi } from '../../services/api';
+import { getImageUrl } from '../../constants/Constants';
 import { useNavigate } from 'react-router-dom';
+import BannerWithBreadcrumb from '../../components/BannerWithBreadcrumb';
 
-const Entertainment = () => {
+const Healthcare = () => {
+    const [searchTerm, setSearchTerm] = useState('');
+    const [selectedSpecialty, setSelectedSpecialty] = useState('');
+    const [selectedInsurance, setSelectedInsurance] = useState('');
+    const [selectedRating, setSelectedRating] = useState('');
+    const [sortBy, setSortBy] = useState('name');
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -20,7 +42,7 @@ const Entertainment = () => {
             setError(null);
             try {
                 const allBusinesses = await businessApi.fetchAll();
-                setBusinesses(allBusinesses.filter(b => (b.category || '').toLowerCase() === 'entertainment'));
+                setBusinesses(allBusinesses.filter(b => (b.category || '').toLowerCase() === 'healthcare'));
             } catch (err) {
                 setError(err.message || 'Failed to load businesses');
             } finally {
@@ -30,17 +52,57 @@ const Entertainment = () => {
         fetchBusinesses();
     }, []);
 
-    const sortedProviders = [...businesses];
+    
+    const filteredProviders = businesses.filter(provider => {
+        const matchesSearch = provider.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            provider.description?.toLowerCase().includes(searchTerm.toLowerCase());
+        // You can add specialty/insurance/rating filters if your data supports it
+        return matchesSearch;
+    });
+
+    const sortedProviders = [...filteredProviders].sort((a, b) => {
+        switch (sortBy) {
+            case 'name':
+                return a.name.localeCompare(b.name);
+            case 'rating':
+                return (b.rating || 0) - (a.rating || 0);
+            case 'reviews':
+                return (b.reviews || 0) - (a.reviews || 0);
+            default:
+                return 0;
+        }
+    });
+
+    const getSpecialtyIcon = (specialty) => {
+        switch (specialty.toLowerCase()) {
+            case 'primary care':
+                return <FaUserMd />;
+            case 'cardiology':
+                return <FaHeartbeat />;
+            case 'dentistry':
+                return <FaTooth />;
+            case 'orthopedics':
+                return <FaStethoscope />;
+            case 'pediatrics':
+                return <FaBaby />;
+            case 'ophthalmology':
+                return <FaEye />;
+            default:
+                return <FaUserMd />;
+        }
+    };
 
     return (
         <div className="about-page">
             <BannerWithBreadcrumb
-                title="Entertainment"
+                title="Healthcare"
                 breadcrumbItems={[
                     { label: 'Home', link: '/' },
-                    { label: 'Entertainment' }
+                    { label: 'Healthcare' }
                 ]}
             />
+
+            {/* Provider Listings */}
             <section className="content-section">
                 <Container>
                     <Row className="justify-content-center">
@@ -71,7 +133,7 @@ const Entertainment = () => {
                                                     />
                                                     <div className="restaurant-overlay">
                                                         <Badge bg="primary" className="cuisine-badge">
-                                                            <FaFilm /> Entertainment
+                                                            <FaUserMd /> Healthcare
                                                         </Badge>
                                                     </div>
                                                 </div>
@@ -133,4 +195,4 @@ const Entertainment = () => {
     );
 };
 
-export default Entertainment; 
+export default Healthcare; 

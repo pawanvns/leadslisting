@@ -8,6 +8,8 @@ import { ROUTES, MESSAGES } from '../constants/Constants';
 import { useAuth } from '../context/AuthContext';
 import { getImageUrl } from '../constants/Constants';
 import { API_BASE_URL } from '../services/api';
+import ServiceCategoriesGrid from './ServiceCategoriesGrid';
+import BusinessSlider from './BusinessSlider';
 
 const BusinessList = () => {
     const navigate = useNavigate();
@@ -245,6 +247,11 @@ const BusinessList = () => {
                     ))}
                 </Row>
             )}
+
+            {/* Slider for verified businesses at the bottom */}
+            <div className="mt-5">
+                <BusinessSlider />
+            </div>
         </Container>
     );
 };

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import DashboardLayout from './DashboardLayout';
 import { Card, Row, Col, ListGroup, Badge, Spinner, Alert, Container, Button } from 'react-bootstrap';
 import { FaBuilding, FaHourglassHalf, FaEnvelope, FaStar ,FaBars,FaTimes} from 'react-icons/fa';
 import { API_BASE_URL } from '../services/api';
@@ -12,6 +13,7 @@ const DashboardOverview = () => {
   const [error, setError] = useState('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+ 
   useEffect(() => {
     fetch(`${API_BASE_URL}/dashboard_overview.php`)
       .then(res => res.json())
@@ -30,96 +32,29 @@ const DashboardOverview = () => {
   if (!stats) return null;
 
   return (
+    <DashboardLayout>
     <div className="dashboard-page">
-    <button
-        className="mobile-sidebar-toggle-btn d-md-none"
-        style={{
-          position: 'fixed',
-          top: 20,
-          left: 20,
-          zIndex: 2100,
-          background: 'white',
-          border: 'none',
-          borderRadius: 8,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-          fontSize: 28,
-          width: 48,
-          height: 48,
-          display: window.innerWidth > 768 ? 'none' : 'block',
-        }}
-        onClick={() => setIsMobileSidebarOpen(true)}
-      >
-        <FaBars />
-      </button>
-       {/* Sidebar Overlay for Mobile */}
-       {isMobileSidebarOpen && window.innerWidth <= 768 && (
-        <>
-          <div
-            className="sidebar-backdrop"
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100vh',
-              background: 'rgba(0,0,0,0.4)',
-              zIndex: 1999,
-            }}
-            onClick={() => setIsMobileSidebarOpen(false)}
-          />
-          <div
-            className="sidebar-overlay"
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              height: '100vh',
-              width: '80vw',
-              maxWidth: 300,
-              background: '#222',
-              color: 'white',
-              zIndex: 2000,
-              boxShadow: '2px 0 16px rgba(0,0,0,0.2)',
-              transition: 'transform 0.3s',
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <button
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'white',
-                fontSize: 28,
-                alignSelf: 'flex-end',
-                margin: 16,
-                zIndex: 2001,
-              }}
-              onClick={() => setIsMobileSidebarOpen(false)}
-            >
-              <FaTimes />
-            </button>
-            <Sidebar
-              collapsed={false}
-              onLinkClick={() => setIsMobileSidebarOpen(false)}
-            />
-          </div>
-        </>
-      )}
+   
+   
+   
 
       <Container fluid>
         <Row>
           {/* Sidebar */}
-          <Col md={3} lg={2} className={`sidebar-container d-none d-md-block ${sidebarCollapsed ? 'collapsed' : ''}`}>
-            <Sidebar collapsed={sidebarCollapsed} />
-          </Col>
+          
 
           {/* Mobile Sidebar (off-canvas) */}
-         
-          {sidebarCollapsed && <div className="overlay d-md-none" onClick={() => setSidebarCollapsed(false)}></div>}
+          {sidebarCollapsed && (
+  <div className="mobile-sidebar d-md-none">
+    <button className="close-btn" onClick={() => setSidebarCollapsed(false)}>
+      <FaTimes />
+    </button>
+    <Sidebar collapsed={false} />
+  </div>
+)}
 
           {/* Main Content */}
-          <Col md={9} lg={10} className="main-content">
+          <Col md={12} lg={12} className="main-content">
             
             {/* Header Section (like Dashboard.js) */}
             <div className="dashboard-header">
@@ -208,10 +143,13 @@ const DashboardOverview = () => {
               </Col>
             </Row>
           </Col>
+
+
         </Row>
       </Container>
     </div>
+    </DashboardLayout>
   );
 };
 
-export default DashboardOverview; 
+export default DashboardOverview;

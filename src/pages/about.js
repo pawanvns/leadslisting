@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { Container, Row, Col, Card, Badge } from 'react-bootstrap';
 import { 
     FaUsers, 
@@ -495,6 +496,12 @@ const About = () => {
             </section>
 
             {/* CTA Section */}
+
+
+          
+
+
+
             <section className="cta-section">
                 <Container>
                     <Row className="justify-content-center">

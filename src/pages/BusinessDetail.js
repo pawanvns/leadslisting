@@ -86,7 +86,7 @@ const BusinessDetail = () => {
                     url: img.src,
                     caption: img.alt || ''
                   }))
-                  .slice(0, 6) // Sirf pehli 2 images
+                  .filter(img => img.url && typeof img.url === 'string' && img.url.trim() !== '')
               );
             }
           });
@@ -366,7 +366,7 @@ const BusinessDetail = () => {
                   )}
                 </Tab>
                 <Tab eventKey="location" title="Location">
-                  <Location />
+                  <Location address={business.address} />
                 </Tab>
               </Tabs>
             </Card.Body>

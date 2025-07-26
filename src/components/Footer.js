@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import BusinessListingBot from '../components/BusinessListingBot';
 import { Container, Row, Col, Form, Button, InputGroup } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import {
@@ -146,6 +147,8 @@ const Footer = () => {
                                     <li><Link to="/about">About Us</Link></li>
                                     <li><Link to="/">Browse Businesses</Link></li>
                                     <li><Link to="/add-business">Add Business</Link></li>
+                                    <li><Link to="/download-visiting-cards">Generate Visiting Card</Link></li>
+                                    <li><Link to="/tutors-scraper">Tutors Scraper (CSV)</Link></li>
                                     <li><Link to="/contact">Contact</Link></li>
                                     <li><Link to="/faq">FAQ</Link></li>
                                 </ul>
@@ -162,12 +165,13 @@ const Footer = () => {
                             >
                                 <h4 className="footer-title">Services</h4>
                                 <ul className="footer-links">
-                                    <li><Link to="/restaurants">Restaurants</Link></li>
-                                    <li><Link to="/healthcare">Healthcare</Link></li>
-                                    <li><Link to="/retail">Retail</Link></li>
-                                    <li><Link to="/services">Professional Services</Link></li>
-                                    <li><Link to="/entertainment">Entertainment</Link></li>
-                                    <li><Link to="/automotive">Automotive</Link></li>
+                                    <li><Link to="/Restaurants">Restaurants</Link></li>
+                                    <li><Link to="/Hotels">Hotels</Link></li>
+                                    <li><Link to="/services/BeautySpa">Beauty Spa</Link></li>
+                                    <li><Link to="/services/Dentists">Dentists</Link></li>
+                                    <li><Link to="/services/WeddingPlanning">Wedding Planning</Link></li>
+                                    <li><Link to="/services/RentHire">Rent & Hire</Link></li>
+                                    <li><Link to="/services-grid">All Services Grid</Link></li>
                                 </ul>
                             </motion.div>
                         </Col>
@@ -260,6 +264,18 @@ const Footer = () => {
             </div>
 
             {/* Footer Bottom */}
+
+{/* Business Listing Assistant Bot Section */}
+            <section className="business-bot-section">
+                <Container>
+                    <Row className="justify-content-center">
+                        <Col lg={8} className="text-center">
+                            <BusinessListingBot />
+                        </Col>
+                    </Row>
+                </Container>
+            </section>
+
             <div className="footer-bottom">
                 <Container>
                     <Row className="align-items-center">
@@ -301,6 +317,19 @@ const Footer = () => {
                 </p>
             </div>
         </footer>
+
+
+  
+
+
+
+
+
+
+
+
+
+
     );
 };
 
