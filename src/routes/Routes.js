@@ -12,29 +12,52 @@ import ViewBusiness from '../pages/ViewBusiness';
 import Dashboard from '../pages/Dashboard';
 import Login from '../pages/login';
 import FAQ from '../pages/faq';
-import Restaurants from '../pages/ServicePages/Restaurants';
-import Healthcare from '../pages/ServicePages/Healthcare';
-import Retail from '../pages/ServicePages/Retail';
-import Entertainment from '../pages/ServicePages/Entertainment';
-import Automotive from '../pages/ServicePages/Automotive';
-import Hotels from '../pages/ServicePages/Hotels';
-import Hospitals from '../pages/ServicePages/Hospitals';
-import BeautySpa from '../pages/ServicePages/BeautySpa';
-import CourierService from '../pages/ServicePages/CourierService';
-import Contractors from '../pages/ServicePages/Contractors';
-import WeddingPlanning from '../pages/ServicePages/WeddingPlanning';
-import RentHire from '../pages/ServicePages/RentHire';
-import HomeDecor from '../pages/ServicePages/HomeDecor';
-import PetShops from '../pages/ServicePages/PetShops';
-import EstateAgent from '../pages/ServicePages/EstateAgent';
-import EventOrganisers from '../pages/ServicePages/EventOrganisers';
-import Education from '../pages/ServicePages/Education';
-import DrivingSchools from '../pages/ServicePages/DrivingSchools';
-import Dentists from '../pages/ServicePages/Dentists';
-import PGHostels from '../pages/ServicePages/PGHostels';
+import Restaurants from '../pages/Restaurants';
+import Hotels from '../pages/Hotels';
+import Hospitals from '../pages/Hospitals';
+import BeautySpa from '../pages/BeautySpa';
+import CourierService from '../pages/CourierService';
+import Contractors from '../pages/Contractors';
+import WeddingPlanning from '../pages/WeddingPlanning';
+import PetShops from '../pages/PetShops';
+import EstateAgent from '../pages/EstateAgent';
+import EventOrganisers from '../pages/EventOrganisers';
+import Education from '../pages/Education';
+import DrivingSchools from '../pages/DrivingSchools';
+import Dentists from '../pages/Dentists';
+//import PGHostels from '../pages/PGHostels';
 import PopularCategories from '../pages/PopularCategories';
-import Loans from '../pages/ServicePages/Loans';
-import Gym from '../pages/ServicePages/Gym';
+import Loans from '../pages/Loans';
+import Gym from '../pages/Gym';
+import Electrician from '../pages/Electrician';
+import Carpenter from '../pages/Carpenter';
+import Plumber from '../pages/Plumber';
+import ACService from '../pages/ACService';
+import CCTVHomeServices from '../pages/CCTvHomeServices';
+import PropertyAgents from '../pages/PropertyAgents';
+import Brokers from '../pages/Brokers';
+import Institutes from '../pages/Institutes';
+import Tutors from '../pages/Tutors';
+import CoachingClasses from '../pages/CoachingClasses';
+import TrainingCenters from '../pages/TrainingCenters';
+import CarBikeHire from '../pages/CarBikeHire';
+import DriverOnCall from '../pages/DriverOnCall';
+import EquipmentRentals from '../pages/EquipmentRentals';
+import Trainers from '../pages/Trainers';
+import SportsCoaches from '../pages/SportsCoaches';
+import WellnessPrograms from '../pages/WellnessPrograms';
+import LoanConsultants from '../pages/LoanConsultants';
+import FinancialServices from '../pages/FinancialServices';
+import PropertyLoans from '../pages/PropertyLoans';
+import InteriorDecorators from '../pages/InteriorDecorators';
+import Painters from '../pages/Painters';
+import HomeFurnishing from '../pages/HomeFurnishing';
+import Salons from '../pages/Salons';
+import Massage from '../pages/Massage';
+import YogaStudios from '../pages/YogaStudios';
+import Photographers from '../pages/Photographers';
+import PGHostels from '../pages/PGHostels';
+import PackersMovers from '../pages/PackersMovers';
 import Privacy from '../pages/privacy';
 import Terms from '../pages/terms';
 import Cookies from '../pages/cookies';
@@ -113,29 +136,52 @@ const AppRoutes = () => {
                 <Route path="/download-visiting-cards" element={<DownloadVisitingCards />} />
                 <Route path="/services-grid" element={<ServiceCategoriesGridPage />} />
                 <Route path="/restaurants" element={<Restaurants />} />
-                <Route path="/healthcare" element={<Healthcare />} />
-                <Route path="/retail" element={<Retail />} />
-              
-                <Route path="/entertainment" element={<Entertainment />} />
-                <Route path="/automotive" element={<Automotive />} />
-                <Route path="/hotels" element={<Hotels />} />
-                <Route path="/hospitals" element={<Hospitals />} />
-                <Route path="/beautyspa" element={<BeautySpa />} />
-                <Route path="/courierservice" element={<CourierService />} />
-                <Route path="/contractors" element={<Contractors />} />
-                <Route path="/weddingplanning" element={<WeddingPlanning />} />
-                <Route path="/renthire" element={<RentHire />} />
-                <Route path="/homedecor" element={<HomeDecor />} />
-                <Route path="/petshops" element={<PetShops />} />
-                <Route path="/estateagent" element={<EstateAgent />} />
-                <Route path="/eventorganisers" element={<EventOrganisers />} />
-                <Route path="/education" element={<Education />} />
-                <Route path="/drivingschools" element={<DrivingSchools />} />
-                <Route path="/dentists" element={<Dentists />} />
+                <Route path="/electrician" element={<Electrician />} />
+                <Route path="/carpenter" element={<Carpenter />} />
+                <Route path="/plumber" element={<Plumber />} />
+                <Route path="/acservice" element={<ACService />} />
+                <Route path="/cctvhomeservices" element={<CCTVHomeServices />} />
+                <Route path="/propertyagents" element={<PropertyAgents />} />
+                <Route path="/brokers" element={<Brokers />} />
                 <Route path="/pghostels" element={<PGHostels />} />
-                <Route path="/popularcategories" element={<PopularCategories />} />
-                <Route path="/loans" element={<Loans />} />
+                <Route path="/estateagent" element={<EstateAgent />} />
+                <Route path="/hospitals" element={<Hospitals />} />
+                <Route path="/clinics" element={<Hospitals />} />
+                <Route path="/dentists" element={<Dentists />} />
+                <Route path="/gynecologists" element={<Hospitals />} />
+                <Route path="/healthpractitioners" element={<Hospitals />} />
+                <Route path="/beautyspa" element={<BeautySpa />} />
+                <Route path="/salons" element={<Salons />} />
+                <Route path="/massage" element={<Massage />} />
+                <Route path="/yogastudios" element={<YogaStudios />} />
+                <Route path="/interiordecorators" element={<InteriorDecorators />} />
+                <Route path="/contractors" element={<Contractors />} />
+                <Route path="/painters" element={<Painters />} />
+                <Route path="/homefurnishing" element={<HomeFurnishing />} />
+                <Route path="/eventorganisers" element={<EventOrganisers />} />
+                <Route path="/weddingplanning" element={<WeddingPlanning />} />
+                <Route path="/photographers" element={<Photographers />} />
+                <Route path="/education" element={<Education />} />
+                <Route path="/institutes" element={<Institutes />} />
+                <Route path="/tutors" element={<Tutors />} />
+                <Route path="/coachingclasses" element={<CoachingClasses />} />
+                <Route path="/trainingcenters" element={<TrainingCenters />} />
+                <Route path="/carbikehire" element={<CarBikeHire />} />
+                <Route path="/driveroncall" element={<DriverOnCall />} />
+                <Route path="/equipmentrentals" element={<EquipmentRentals />} />
                 <Route path="/gym" element={<Gym />} />
+                <Route path="/trainers" element={<Trainers />} />
+                <Route path="/sportscoaches" element={<SportsCoaches />} />
+                <Route path="/wellnessprograms" element={<WellnessPrograms />} />
+                <Route path="/loans" element={<Loans />} />
+                <Route path="/loanconsultants" element={<LoanConsultants />} />
+                <Route path="/financialservices" element={<FinancialServices />} />
+                <Route path="/propertyloans" element={<PropertyLoans />} />
+                <Route path="/petshops" element={<PetShops />} />
+                <Route path="/packersmovers" element={<PackersMovers />} />
+                <Route path="/courierservice" element={<CourierService />} />
+                <Route path="/popularcategories" element={<PopularCategories />} />
+                <Route path="/drivingschools" element={<DrivingSchools />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/cookies" element={<Cookies />} />

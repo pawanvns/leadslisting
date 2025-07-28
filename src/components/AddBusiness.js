@@ -9,6 +9,10 @@ import { Row, Col } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import './AddBusiness.css';
 import { FaUser, FaEnvelope, FaMapMarkerAlt, FaCity, FaFlag, FaGlobe, FaPhone, FaListAlt, FaFileImage, FaAlignLeft, FaHashtag } from 'react-icons/fa';
+import { Typeahead } from 'react-bootstrap-typeahead';
+import 'react-bootstrap-typeahead/css/Typeahead.css';
+import { indianStates, majorIndianCities } from '../constants/IndianLocations';
+import { businessCategories } from '../constants/BusinessCategories';
 import { useDropzone } from 'react-dropzone';
 
 
@@ -206,47 +210,70 @@ const AddBusiness = () => {
                                     </Form.Control.Feedback>
                                 </Form.Group>
                             </Col>
-                            <Col md={6}>
-                                <Form.Group className="mb-3">
-                                    <Form.Label>City</Form.Label>
-                                    <div className="input-group">
-                                        <span className="input-group-text">
-                                            <FaCity />
-                                        </span>
-                                        <Form.Control
-                                            type="text"
-                                            name="city"
-                                            value={formData.city}
-                                            onChange={e => setFormData({ ...formData, city: e.target.value })}
-                                            isInvalid={!!errors.city}
-                                            placeholder="City"
-                                        />
-                                    </div>
-                                    <Form.Control.Feedback type="invalid">
-                                        {errors.city}
-                                    </Form.Control.Feedback>
-                                </Form.Group>
-                            </Col>
-                        </Row>
-                        <Row>
-                            <Col md={6}>
+                             <Col md={6}>
                                 <Form.Group className="mb-3">
                                     <Form.Label>State</Form.Label>
                                     <div className="input-group">
                                         <span className="input-group-text">
                                             <FaFlag />
                                         </span>
-                                        <Form.Control
+                                        {/* <Form.Control
                                             type="text"
                                             name="state"
                                             value={formData.state}
                                             onChange={handleChange}
                                             isInvalid={!!errors.state}
                                             placeholder="State"
-                                        />
+                                        /> */}
+                                         {/* Autocomplete for state */}
+                                       <Typeahead
+                                         id="state-typeahead"
+                                         labelKey="state"
+                                         onChange={selected => setFormData({ ...formData, state: selected[0] || '' })}
+                                         options={indianStates}
+                                         placeholder="Start typing state..."
+                                         selected={formData.state ? [formData.state] : []}
+                                         className="mb-2"
+                                       />
                                     </div>
+
+                                    
                                     <Form.Control.Feedback type="invalid">
                                         {errors.state}
+                                    </Form.Control.Feedback>
+                                </Form.Group>
+                            </Col>
+                            
+                        </Row>
+                        <Row>
+                           <Col md={6}>
+                                <Form.Group className="mb-3">
+                                    <Form.Label>City</Form.Label>
+                                    <div className="input-group">
+                                        <span className="input-group-text">
+                                            <FaCity />
+                                        </span>
+                                        {/* <Form.Control
+                                            type="text"
+                                            name="city"
+                                            value={formData.city}
+                                            onChange={e => setFormData({ ...formData, city: e.target.value })}
+                                            isInvalid={!!errors.city}
+                                            placeholder="City"
+                                        /> */}
+                                       {/* Autocomplete for city */}
+                                       <Typeahead
+                                         id="city-typeahead"
+                                         labelKey="city"
+                                         onChange={selected => setFormData({ ...formData, city: selected[0] || '' })}
+                                         options={majorIndianCities}
+                                         placeholder="Start typing city..."
+                                         selected={formData.city ? [formData.city] : []}
+                                         className="mb-2"
+                                       />
+                                    </div>
+                                    <Form.Control.Feedback type="invalid">
+                                        {errors.city}
                                     </Form.Control.Feedback>
                                 </Form.Group>
                             </Col>
@@ -289,6 +316,7 @@ const AddBusiness = () => {
                                             isInvalid={!!errors.phone}
                                             placeholder="Phone"
                                         />
+                                      
                                     </div>
                                     <Form.Control.Feedback type="invalid">
                                         {errors.phone}
@@ -302,14 +330,24 @@ const AddBusiness = () => {
                                         <span className="input-group-text">
                                             <FaListAlt />
                                         </span>
-                                        <Form.Control
+                                        {/* <Form.Control
                                             type="text"
                                             name="category"
                                             value={formData.category}
                                             onChange={e => setFormData({ ...formData, category: e.target.value })}
                                             isInvalid={!!errors.category}
                                             placeholder="Category"
-                                        />
+                                        /> */}
+                                       {/* Autocomplete for category */}
+                                       <Typeahead
+                                         id="category-typeahead"
+                                         labelKey="category"
+                                         onChange={selected => setFormData({ ...formData, category: selected[0] || '' })}
+                                         options={businessCategories}
+                                         placeholder="Start typing category..."
+                                         selected={formData.category ? [formData.category] : []}
+                                         className="mb-2"
+                                       />
                                     </div>
                                     <Form.Control.Feedback type="invalid">
                                         {errors.category}
